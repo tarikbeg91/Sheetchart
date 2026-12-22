@@ -840,6 +840,70 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
 .cd-3d-wrap.cd-3d-fullscreen .cd-3d-fs-btn { top:max(10px, env(safe-area-inset-top)); right:10px; background:rgba(220,38,38,0.92); border-color:rgba(255,255,255,0.34); padding:7px 13px; font-size:0.84em; }
 .cd-3d-wrap.cd-3d-fullscreen .cd-3d-top-badge { top:max(10px, env(safe-area-inset-top)); left:10px; font-size:0.72em; padding:4px 8px; max-width:calc(100% - 138px); }
 .cd-3d-wrap.cd-3d-fullscreen .cd-3d-inspector { top:calc(max(10px, env(safe-area-inset-top)) + 34px); }
+/* ===== Client Presentation Mode (Clean Showroom 3D View) ===== */
+.cd-3d-client-bar { display:none; position:fixed; bottom:max(14px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:100001; background:rgba(15,23,42,0.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.22); border-radius:20px; padding:10px 14px; gap:8px; flex-direction:column; align-items:center; width:min(540px, calc(100vw - 20px)); box-sizing:border-box; box-shadow:0 16px 40px rgba(15,23,42,0.38); }
+.cd-3d-client-row { display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap; width:100%; }
+.cd-3d-client-swatch { width:26px; height:26px; border-radius:50%; border:2px solid rgba(255,255,255,0.45); cursor:pointer; padding:0; flex-shrink:0; transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease; touch-action:manipulation; box-shadow:0 2px 6px rgba(0,0,0,0.25); }
+.cd-3d-client-swatch:hover { transform:scale(1.1); }
+.cd-3d-client-swatch.cd-on { border-color:#ffffff; transform:scale(1.16); box-shadow:0 0 0 3px #2dd4bf, 0 4px 12px rgba(0,0,0,0.3); }
+.cd-3d-client-btn { background:rgba(255,255,255,0.14); color:#f8fafc; border:1px solid rgba(255,255,255,0.22); border-radius:999px; padding:7px 13px; font-size:0.78em; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; touch-action:manipulation; transition:background .14s ease, border-color .14s ease; line-height:1.15; }
+.cd-3d-client-btn:hover { background:rgba(255,255,255,0.24); }
+.cd-3d-client-btn.cd-on { background:#0f766e; border-color:#2dd4bf; color:#ffffff; }
+.cd-3d-client-btn.cd-client-exit { background:rgba(220,38,38,0.88); border-color:rgba(255,255,255,0.28); color:#ffffff; }
+.cd-3d-client-btn.cd-client-exit:hover { background:rgba(185,28,28,0.96); }
+.cd-3d-client-title { display:none; position:fixed; top:max(14px, env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:100001; background:rgba(255,255,255,0.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(15,23,42,0.1); color:#0f172a; border-radius:999px; padding:6px 16px; font-size:0.8em; font-weight:700; letter-spacing:0.01em; pointer-events:none; box-shadow:0 4px 16px rgba(15,23,42,0.1); max-width:calc(100vw - 32px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-top-badge,
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-fs-btn,
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-fs-bar,
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-dock-shell,
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-inspector,
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-asm-hud { display:none !important; }
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-client-bar { display:flex !important; }
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-client-title.cd-has-name { display:block !important; }
+.cd-3d-wrap.cd-3d-client-mode .cd-3d-stage { background:linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); }
+
+/* ===== Workshop Hinge & Shelf Marking Chart Modal ===== */
+.cd-mc-modal { display:none; position:fixed; inset:0; z-index:100050; background:rgba(15,23,42,0.72); backdrop-filter:blur(4px); overflow-y:auto; padding:12px; box-sizing:border-box; }
+.cd-mc-modal.cd-show { display:block; }
+.cd-mc-sheet { max-width:980px; margin:0 auto 24px; background:#ffffff; border-radius:12px; box-shadow:0 20px 50px rgba(15,23,42,0.35); overflow:hidden; color:#0f172a; font-family:inherit; }
+.cd-mc-toolbar { position:sticky; top:0; z-index:10; background:#0f172a; color:#ffffff; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; border-bottom:2px solid #0f766e; }
+.cd-mc-toolbar-title { font-size:0.95em; font-weight:800; display:flex; align-items:center; gap:6px; }
+.cd-mc-toolbar-btns { display:flex; gap:6px; flex-wrap:wrap; }
+.cd-mc-btn { border:none; border-radius:7px; padding:7px 12px; font-size:0.8em; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:5px; touch-action:manipulation; }
+.cd-mc-btn-print { background:#0ea5e9; color:#ffffff; }
+.cd-mc-btn-wa { background:#16a34a; color:#ffffff; }
+.cd-mc-btn-close { background:#dc2626; color:#ffffff; }
+.cd-mc-body { padding:14px; }
+.cd-mc-head { border:1.5px solid #cbd5e1; background:#f8fafc; border-radius:9px; padding:10px 12px; margin-bottom:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.cd-mc-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(125px, 1fr)); gap:8px; margin-bottom:12px; }
+.cd-mc-kpi { background:#f0fdfa; border:1px solid #99f6e4; border-radius:8px; padding:7px 10px; text-align:center; }
+.cd-mc-kpi-val { font-size:1.15em; font-weight:800; color:#0f766e; line-height:1.15; }
+.cd-mc-kpi-lbl { font-size:0.7em; color:#334155; font-weight:600; margin-top:2px; }
+.cd-mc-note { background:#fffbeb; border:1px solid #fcd34d; color:#78350f; border-radius:8px; padding:8px 11px; font-size:0.76em; font-weight:600; margin-bottom:14px; line-height:1.45; }
+.cd-mc-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(430px, 1fr)); gap:12px; }
+@media (max-width: 600px) { .cd-mc-grid { grid-template-columns:1fr; } .cd-mc-card-inner { grid-template-columns:1fr !important; } }
+.cd-mc-card { border:1.5px solid #94a3b8; border-radius:10px; background:#ffffff; overflow:hidden; break-inside:avoid; page-break-inside:avoid; }
+.cd-mc-card-head { background:#f1f5f9; border-bottom:1px solid #cbd5e1; padding:8px 11px; display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
+.cd-mc-card-title { font-size:0.86em; font-weight:800; color:#0f172a; }
+.cd-mc-card-meta { font-size:0.71em; font-weight:700; color:#0f766e; background:#ccfbf1; border:1px solid #5eead4; border-radius:5px; padding:2px 7px; white-space:nowrap; }
+.cd-mc-card-meta.cd-mc-warn { background:#fef3c7; border-color:#f59e0b; color:#92400e; }
+.cd-mc-card-meta.cd-mc-corner { background:#ffedd5; border-color:#fb923c; color:#9a3412; }
+.cd-mc-card-inner { display:grid; grid-template-columns:148px 1fr; gap:10px; padding:10px; align-items:start; }
+.cd-mc-svg-wrap { background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:4px; text-align:center; }
+.cd-mc-tbl { width:100%; border-collapse:collapse; font-size:0.74em; margin-bottom:7px; }
+.cd-mc-tbl th { background:#e2e8f0; color:#0f172a; font-weight:800; padding:4px 6px; border:1px solid #cbd5e1; text-align:left; }
+.cd-mc-tbl td { padding:4px 6px; border:1px solid #cbd5e1; color:#1e293b; font-weight:600; }
+.cd-mc-tbl-sec { font-size:0.72em; font-weight:800; color:#334155; margin:0 0 3px; display:flex; align-items:center; gap:4px; }
+.cd-mc-empty { padding:24px; text-align:center; color:#475569; font-size:0.9em; font-weight:600; background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:10px; }
+@media print {
+  body.cd-printing-markchart > *:not(#cdMarkChartModal) { display:none !important; }
+  body.cd-printing-markchart #cdMarkChartModal { display:block !important; position:static !important; background:#ffffff !important; padding:0 !important; overflow:visible !important; }
+  body.cd-printing-markchart .cd-mc-sheet { max-width:none !important; box-shadow:none !important; border-radius:0 !important; margin:0 !important; }
+  body.cd-printing-markchart .cd-mc-toolbar { display:none !important; }
+  body.cd-printing-markchart .cd-mc-body { padding:4mm !important; }
+  body.cd-printing-markchart .cd-mc-grid { grid-template-columns:repeat(2, 1fr) !important; gap:4mm !important; }
+  body.cd-printing-markchart .cd-mc-card { break-inside:avoid !important; page-break-inside:avoid !important; border-color:#334155 !important; }
+}
 .cd-2d-wrap { position:relative; width:100%; margin:10px 0; }
 .cd-2d-fs-btn { position:absolute; top:10px; right:10px; z-index:6; background:rgba(15,23,42,0.86); color:#ffffff; border:1px solid rgba(255,255,255,0.22); border-radius:8px; padding:6px 11px; font-size:0.78em; font-weight:700; cursor:pointer; font-family:inherit; box-shadow:0 3px 10px rgba(15,23,42,0.2); touch-action:manipulation; }
 .cd-2d-fs-hint { display:none; position:fixed; top:max(10px, env(safe-area-inset-top)); left:10px; z-index:6; background:rgba(255,255,255,0.92); color:#0f172a; border:1px solid #cbd5e1; border-radius:8px; padding:5px 9px; font-size:0.72em; font-weight:700; pointer-events:none; box-shadow:0 2px 8px rgba(15,23,42,0.1); max-width:calc(100vw - 142px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -1001,6 +1065,95 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
 .cd-fin-clr { display:none; padding:3px 6px; border-radius:5px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; font-size:.72em; font-weight:800; cursor:pointer; }
 .cd-fin-clr.cd-show { display:inline-flex; align-items:center; }
 .cd-3d-mini-sel { background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; border-radius:5px; padding:3px 5px; font-size:.9em; font-weight:600; font-family:inherit; max-width:128px; }
+/* ===== Professional Hardware Supplies Chart ===== */
+#hardwareItemsSection { background:#ffffff; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; box-shadow:0 4px 16px rgba(15,23,42,0.06); margin-top:14px; box-sizing:border-box; }
+.hw-head-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-bottom:10px; border-bottom:2px solid #e2e8f0; margin-bottom:12px; }
+#hardwareItemsSection .hw-head-bar h2 { margin:0 !important; font-size:1.08em; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:7px; text-align:left; }
+.hw-head-actions { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.hw-act-btn { border:none; border-radius:8px; padding:7px 11px; font-size:0.78em; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:4px; touch-action:manipulation; transition:transform .12s ease, opacity .12s ease; }
+.hw-act-btn:hover { opacity:0.92; transform:translateY(-1px); }
+.hw-act-print { background:#0284c7; color:#ffffff; }
+.hw-act-wa { background:#16a34a; color:#ffffff; }
+.hw-act-clear { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
+.hw-kpi-strip { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:11px; }
+@media (max-width: 560px) { .hw-kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+.hw-kpi { background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:8px 10px; text-align:center; }
+.hw-kpi.hw-kpi-auto { background:#fffbeb; border-color:#fcd34d; }
+.hw-kpi.hw-kpi-man { background:#f0fdfa; border-color:#5eead4; }
+.hw-kpi.hw-kpi-done { background:#f0fdf4; border-color:#86efac; }
+.hw-kpi-val { font-size:1.22em; font-weight:800; color:#0f172a; line-height:1.15; }
+.hw-kpi-auto .hw-kpi-val { color:#b45309; }
+.hw-kpi-man .hw-kpi-val { color:#0f766e; }
+.hw-kpi-done .hw-kpi-val { color:#15803d; }
+.hw-kpi-lbl { font-size:0.71em; font-weight:700; color:#475569; margin-top:2px; }
+.hw-prog-wrap { background:#e2e8f0; border-radius:999px; height:6px; overflow:hidden; margin-bottom:12px; }
+.hw-prog-fill { height:100%; width:0%; background:linear-gradient(90deg, #0f766e, #16a34a); border-radius:999px; transition:width .2s ease; }
+.hw-presets-box { background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:8px 10px; margin-bottom:11px; }
+.hw-presets-lbl { font-size:0.73em; font-weight:800; color:#334155; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.hw-presets-row { display:flex; gap:5px; flex-wrap:wrap; }
+.hw-chip { background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:999px; padding:5px 10px; font-size:0.73em; font-weight:700; cursor:pointer; font-family:inherit; touch-action:manipulation; transition:all .12s ease; }
+.hw-chip:hover { background:#0f766e; color:#ffffff; border-color:#0f766e; }
+.hw-add-card { background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:10px; padding:10px; margin-bottom:11px; }
+.hw-add-grid { display:grid; grid-template-columns:2fr 0.9fr 1fr 1.6fr auto; gap:8px; align-items:end; }
+@media (max-width: 720px) { .hw-add-grid { grid-template-columns:1fr 1fr; } .hw-add-grid .hw-field-name, .hw-add-grid .hw-field-note, .hw-add-grid .hw-field-btn { grid-column:1 / -1; } }
+.hw-add-card label { font-size:0.76em !important; font-weight:800; color:#0f766e; margin-bottom:3px !important; display:block; }
+.hw-add-card input, .hw-add-card select { width:100% !important; margin:0 !important; padding:8px 9px !important; border:1px solid #94a3b8 !important; border-radius:8px !important; background:#ffffff !important; color:#0f172a !important; font-size:0.86em !important; font-weight:600; box-sizing:border-box; }
+.hw-add-card input:focus, .hw-add-card select:focus { outline:none; border-color:#0f766e !important; box-shadow:0 0 0 2px rgba(15,118,110,0.2); }
+.hw-add-submit { background:#0f766e !important; color:#ffffff !important; border:none !important; border-radius:8px !important; padding:9px 16px !important; font-size:0.86em !important; font-weight:800 !important; cursor:pointer; white-space:nowrap; width:100%; }
+.hw-add-submit:hover { background:#0d9488 !important; }
+.hw-filter-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.hw-tabs { display:flex; gap:5px; flex-wrap:wrap; }
+.hw-tab { background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:999px; padding:4px 11px; font-size:0.73em; font-weight:700; cursor:pointer; font-family:inherit; touch-action:manipulation; }
+.hw-tab.hw-on { background:#0f172a; color:#ffffff; border-color:#0f172a; }
+.hw-table-wrap { border:1.5px solid #94a3b8; border-radius:10px; overflow-x:auto; background:#ffffff; }
+#hardwareItemsTable { width:100%; border-collapse:collapse; margin:0 !important; font-size:0.84em; }
+#hardwareItemsTable thead th { background:#0f172a !important; color:#f8fafc !important; font-weight:800; padding:9px 8px; border-bottom:2px solid #0f766e; text-align:left; white-space:nowrap; font-size:0.82em; letter-spacing:0.01em; }
+#hardwareItemsTable tbody td { padding:7px 8px; border-bottom:1px solid #e2e8f0; color:#0f172a; vertical-align:middle; }
+#hardwareItemsTable tbody tr:last-child td { border-bottom:none; }
+#hardwareItemsTable tbody tr.hw-row-auto { background:#fffdf2; }
+#hardwareItemsTable tbody tr.hw-row-manual:nth-child(even) { background:#f8fafc; }
+#hardwareItemsTable tbody tr.hw-row-bought { background:#f0fdf4 !important; opacity:0.76; }
+#hardwareItemsTable tbody tr.hw-row-bought .hw-item-title { text-decoration:line-through; color:#15803d; }
+#hardwareItemsTable tbody tr.hw-group-row td { background:#e2e8f0 !important; color:#0f172a !important; font-weight:800; font-size:0.76em; padding:5px 10px; border-top:1.5px solid #94a3b8; border-bottom:1px solid #94a3b8; letter-spacing:0.02em; }
+.hw-check { width:18px; height:18px; accent-color:#16a34a; cursor:pointer; margin:0; }
+.hw-num { font-weight:800; color:#64748b; font-size:0.82em; text-align:center; width:28px; }
+.hw-item-title { font-weight:800; color:#0f172a; line-height:1.25; }
+.hw-badge-auto { display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; border-radius:999px; font-size:0.68em; font-weight:800; padding:1px 6px; margin-left:5px; vertical-align:middle; }
+.hw-badge-man { display:inline-block; background:#ccfbf1; color:#0f766e; border:1px solid #5eead4; border-radius:999px; font-size:0.68em; font-weight:800; padding:1px 6px; margin-left:5px; vertical-align:middle; }
+.hw-qty-stepper { display:inline-flex; align-items:center; border:1px solid #cbd5e1; border-radius:7px; overflow:hidden; background:#ffffff; }
+.hw-qty-stepper button { background:#e2e8f0; color:#0f172a; border:none; width:24px; height:26px; font-weight:900; font-size:0.95em; cursor:pointer; padding:0; line-height:1; }
+.hw-qty-stepper button:hover { background:#cbd5e1; }
+.hw-qty-stepper input { width:48px !important; text-align:center; border:none !important; margin:0 !important; padding:3px 2px !important; font-weight:800; font-size:0.9em; background:transparent !important; color:#0f172a !important; -moz-appearance:textfield; }
+.hw-qty-stepper input::-webkit-outer-spin-button, .hw-qty-stepper input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.hw-qty-auto-val { display:inline-block; background:#fef3c7; color:#78350f; border:1px solid #fcd34d; border-radius:6px; padding:3px 8px; font-weight:800; font-size:0.9em; min-width:36px; text-align:center; }
+.hw-unit-pill { display:inline-block; border-radius:999px; padding:2px 8px; font-size:0.74em; font-weight:800; white-space:nowrap; border:1px solid transparent; }
+.hw-unit-sheet { background:#dbeafe; color:#1e40af; border-color:#93c5fd; }
+.hw-unit-mtr { background:#ede9fe; color:#5b21b6; border-color:#c4b5fd; }
+.hw-unit-kg, .hw-unit-ltr { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+.hw-unit-pcs, .hw-unit-pair { background:#ccfbf1; color:#0f766e; border-color:#5eead4; }
+.hw-unit-box, .hw-unit-pkt { background:#ffedd5; color:#9a3412; border-color:#fdba74; }
+.hw-note-inp { width:100% !important; min-width:95px; border:1px solid transparent !important; border-radius:6px !important; padding:4px 6px !important; margin:0 !important; font-size:0.84em !important; background:transparent !important; color:#334155 !important; box-sizing:border-box; }
+.hw-note-inp:hover, .hw-note-inp:focus { background:#ffffff !important; border-color:#94a3b8 !important; outline:none; }
+.hw-del-btn { background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; border-radius:6px; width:28px; height:28px; cursor:pointer; font-weight:900; font-size:0.85em; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+.hw-del-btn:hover { background:#dc2626; color:#ffffff; }
+.hw-empty-state { padding:20px 12px !important; text-align:center !important; color:#64748b !important; font-weight:600; background:#f8fafc; }
+.hw-print-meta { display:none; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.78em; color:#334155; padding:6px 0 8px; border-bottom:1px solid #cbd5e1; margin-bottom:8px; }
+@media print {
+  body.cd-printing-hwchart * { visibility:hidden !important; }
+  body.cd-printing-hwchart #hardwareItemsSection,
+  body.cd-printing-hwchart #hardwareItemsSection * { visibility:visible !important; }
+  body.cd-printing-hwchart #hardwareItemsSection { position:fixed !important; left:0 !important; top:0 !important; width:100% !important; border:none !important; box-shadow:none !important; margin:0 !important; padding:8mm !important; background:#ffffff !important; }
+  body.cd-printing-hwchart .hw-head-actions,
+  body.cd-printing-hwchart .hw-presets-box,
+  body.cd-printing-hwchart .hw-add-card,
+  body.cd-printing-hwchart .hw-filter-bar,
+  body.cd-printing-hwchart #hardwareItemsSection details,
+  body.cd-printing-hwchart #hardwareItemsTable .no-print,
+  body.cd-printing-hwchart .hw-qty-stepper button { display:none !important; }
+  body.cd-printing-hwchart .hw-print-meta { display:flex !important; }
+  body.cd-printing-hwchart .hw-table-wrap { border:1.5px solid #0f172a !important; }
+  body.cd-printing-hwchart #hardwareItemsTable tbody tr.hw-row-bought { opacity:1 !important; }
+}
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -2387,6 +2540,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
           <button type="button" class="cd-btn" style="background:#0284c7;color:#fff;padding:5px 10px;font-size:0.8em;" onclick="cdToggleDetails()" id="cdDetailBtn">📏 डिटेल लेबल: चालू</button>
           <button type="button" id="cdFbInlineToggleBtn" class="cd-btn" style="display:none;background:#475569;color:#fff;padding:5px 10px;font-size:0.8em;" onclick="cdToggleFreeBoxFsPanel()" title="शेल्फ़ / पार्टीशन / दराज़ टूल छुपाएँ या दिखाएँ">🛠️ टूल: बंद</button>
           <button type="button" class="cd-btn" style="background:#16a34a;color:#fff;padding:5px 10px;font-size:0.8em;" onclick="cdExport2dMasterOneImage('whatsapp')" title="2D तीनों व्यू + पूरी लिस्ट 1 HD इमेज में WhatsApp पर भेजें">💬 WhatsApp 2D HD</button>
+          <button type="button" class="cd-btn" style="background:#b45309;color:#fff;padding:5px 10px;font-size:0.8em;" onclick="cdOpenMarkingChart()" title="कारपेंटर के लिए हर दरवाज़े के कब्जे व शेल्फ़ के निशान का प्रिंट चार्ट">📏 हिंज/शेल्फ़ चार्ट</button>
           <button type="button" class="cd-btn" style="background:#7c3aed;color:#fff;padding:5px 10px;font-size:0.8em;" onclick="cdExportAllInOneCombo('whatsapp')" title="2D + 3D सभी एंगल 1 HD इमेज में शेयर/डाउनलोड">🌟 2D+3D सब HD</button>
         </div>
       </div>
@@ -2699,6 +2853,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
               <button type="button" class="cd-3d-fs-pill" onclick="cdZoom3d(0)" title="कैमरा रीसेट">🔄</button>
               <button type="button" class="cd-3d-fs-pill" onclick="cdZoom3d(1)" title="ज़ूम इन">🔍+</button>
               <button type="button" id="cd3dFsFinBtn" class="cd-3d-fs-pill" onclick="cdCycle3dFinish()">🎨 टीक</button>
+              <button type="button" class="cd-3d-fs-pill" style="background:#0f766e;border-color:#2dd4bf;color:#fff;" onclick="cdToggle3dClientMode(true)" title="क्लाइंट को दिखाने के लिए साफ 3D व्यू">👔 क्लाइंट</button>
             </div>
             <div class="cd-3d-fs-row" id="cd3dFsAsmRow" style="display:none;background:rgba(124,58,237,0.32);border-radius:8px;padding:3px 5px;">
               <button type="button" id="cd3dFsAsmPlayBtn" class="cd-3d-fs-pill cd-on" onclick="cdToggle3dAsmPlay()">⏸️</button>
@@ -2730,6 +2885,26 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
               <button type="button" class="cd-3d-fs-pill cd-fs-pill-hd" onclick="cdExport3dMultiAngleSheet('download')" title="बंद + खुले दरवाज़े + अलग पीस + सामने + साइड + टॉप + नीचे सब 1 HD शीट में">🧩 हर एंगल HD</button>
               <button type="button" class="cd-3d-fs-pill cd-fs-pill-wa" onclick="cdExport3dMultiAngleSheet('whatsapp')" title="सभी 3D एंगल 1 HD इमेज में WhatsApp शेयर">💬 WA (हर एंगल)</button>
               <button type="button" class="cd-3d-fs-pill cd-fs-pill-combo" onclick="cdExportAllInOneCombo('whatsapp')" title="2D + 3D सभी एंगल 1 HD इमेज में">🌟 2D+3D</button>
+            </div>
+          </div>
+          <div id="cd3dClientTitle" class="cd-3d-client-title"></div>
+          <div id="cd3dClientBar" class="cd-3d-client-bar" aria-label="Client Presentation Controls">
+            <div class="cd-3d-client-row">
+              <button type="button" class="cd-3d-client-swatch cd-on" data-cfinish="teak" title="टीक" style="background:#c58c52;" onclick="cdSet3dFinish('teak', this)"></button>
+              <button type="button" class="cd-3d-client-swatch" data-cfinish="walnut" title="वॉलनट" style="background:#5c3a21;" onclick="cdSet3dFinish('walnut', this)"></button>
+              <button type="button" class="cd-3d-client-swatch" data-cfinish="oak" title="ओक" style="background:#d9b991;" onclick="cdSet3dFinish('oak', this)"></button>
+              <button type="button" class="cd-3d-client-swatch" data-cfinish="white" title="सफ़ेद" style="background:#f8fafc;" onclick="cdSet3dFinish('white', this)"></button>
+              <button type="button" class="cd-3d-client-swatch" data-cfinish="cashmere" title="कैशमियर" style="background:#d8cfc4;" onclick="cdSet3dFinish('cashmere', this)"></button>
+              <button type="button" class="cd-3d-client-swatch" data-cfinish="charcoal" title="चारकोल" style="background:#334155;" onclick="cdSet3dFinish('charcoal', this)"></button>
+              <button type="button" class="cd-3d-client-swatch" data-cfinish="sage" title="सेज ग्रीन" style="background:#7d9382;" onclick="cdSet3dFinish('sage', this)"></button>
+              <button type="button" class="cd-3d-client-swatch" data-cfinish="navy" title="रॉयल नेवी" style="background:#1e3a5f;" onclick="cdSet3dFinish('navy', this)"></button>
+            </div>
+            <div class="cd-3d-client-row">
+              <button type="button" id="cd3dClientOpenBtn" class="cd-3d-client-btn" onclick="cdToggle3dOpenQuick()">🚪 दरवाज़े खोलें</button>
+              <button type="button" class="cd-3d-client-btn cd-on" data-ccam="iso" onclick="cdSet3dCamera('iso')">आइसो</button>
+              <button type="button" class="cd-3d-client-btn" data-ccam="front" onclick="cdSet3dCamera('front')">सामने</button>
+              <button type="button" class="cd-3d-client-btn" data-ccam="side" onclick="cdSet3dCamera('side')">साइड</button>
+              <button type="button" class="cd-3d-client-btn cd-client-exit" onclick="cdToggle3dClientMode(false)">✕ बाहर</button>
             </div>
           </div>
         <div id="cd3dDockShell" class="cd-3d-dock-shell">
@@ -2783,6 +2958,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
                 <button type="button" class="cd-3d-pill" onclick="cdSet3dCamera('bottom', this)">नीचे</button>
                 <button type="button" class="cd-3d-pill" onclick="cdToggle3dOpenQuick()" style="background:#dbeafe;color:#1e3a8a;">🚪 दरवाज़े खोलें/बंद</button>
                 <button type="button" id="cd3dDockAsmBtn" class="cd-3d-pill" onclick="cdToggle3dAssembly()" style="background:#7c3aed;color:#fff;" title="एक-एक पीस किस तरह जुड़ेंगे, एनीमेशन देखें">🧱 1-1 पीस जुड़ते देखें</button>
+                <button type="button" class="cd-3d-pill" onclick="cdToggle3dClientMode(true)" style="background:#0f172a;color:#fff;" title="ग्राहक को दिखाने के लिए बिना बटन/माप का साफ 3D व्यू">👔 क्लाइंट मोड</button>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
                 <button type="button" class="cd-3d-pill" onclick="cdCapture3dHd('download')" style="background:#0f766e;color:#fff;">📸 3D HD</button>
@@ -2852,6 +3028,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
 
       <div class="cd-btn-group" style="margin-top:16px; background:#f1f5f9; padding:15px; border-radius:8px;">
         <button class="cd-btn" style="background:#3b82f6; color:#fff;" onclick="cdDownloadPDF()">📄 डिज़ाइन PDF डाउनलोड</button>
+        <button class="cd-btn" style="background:#b45309; color:#fff;" onclick="cdOpenMarkingChart()">📏 हिंज व शेल्फ़ चार्ट</button>
         <button class="cd-btn" style="background:#e67e22; color:#fff;" onclick="cdExport2dMasterOneImage('download')">🖼️ 1-इमेज 2D (सब HD)</button>
         <button class="cd-btn" style="background:#ea580c; color:#fff;" onclick="cdExport3dMultiAngleSheet('download')">🧩 3D हर एंगल HD</button>
         <button class="cd-btn" style="background:#16a34a; color:#fff;" onclick="cdExportAllInOneCombo('whatsapp')">💬 WhatsApp HD (2D+3D सब)</button>
@@ -2859,6 +3036,20 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
         <button class="cd-btn cd-btn-secondary" onclick="cdCopyList()">📋 लिस्ट कॉपी करें</button>
       </div>
     </div>
+  </div>
+</div>
+
+<div id="cdMarkChartModal" class="cd-mc-modal" role="dialog" aria-modal="true" aria-label="हिंज व शेल्फ़ मार्किंग चार्ट" onclick="if(event.target===this)cdCloseMarkingChart()">
+  <div class="cd-mc-sheet">
+    <div class="cd-mc-toolbar">
+      <div class="cd-mc-toolbar-title">📏 हिंज व शेल्फ़ मार्किंग चार्ट (वर्कशॉप शीट)</div>
+      <div class="cd-mc-toolbar-btns">
+        <button type="button" class="cd-mc-btn cd-mc-btn-print" onclick="cdPrintMarkingChart()">🖨️ प्रिंट / PDF</button>
+        <button type="button" class="cd-mc-btn cd-mc-btn-wa" onclick="cdCopyMarkingChartText()">💬 WhatsApp कॉपी</button>
+        <button type="button" class="cd-mc-btn cd-mc-btn-close" onclick="cdCloseMarkingChart()">✕ बंद</button>
+      </div>
+    </div>
+    <div id="cdMarkChartBody" class="cd-mc-body"></div>
   </div>
 </div>
 
@@ -18079,6 +18270,677 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+// ===== Workshop Hinge & Shelf Marking Chart (Print-Ready Carpenter Sheet) =====
+function cdMcEsc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function cdMcFmtCm(cmVal) {
+  const cm = Math.round((parseFloat(cmVal) || 0) * 10) / 10;
+  const u = window.currentUnit || 'cm';
+  if (u === 'mm') return `${Math.round(cm * 10)} mm (${cm.toFixed(1)} cm)`;
+  if (u === 'in') return `${(cm / 2.54).toFixed(2)}" (${cm.toFixed(1)} cm)`;
+  return `${cm.toFixed(1)} cm`;
+}
+
+function cdMcFmtShortCm(cmVal) {
+  const cm = Math.round((parseFloat(cmVal) || 0) * 10) / 10;
+  const u = window.currentUnit || 'cm';
+  if (u === 'mm') return `${Math.round(cm * 10)}mm`;
+  if (u === 'in') return `${(cm / 2.54).toFixed(1)}"`;
+  return `${cm.toFixed(1)}`;
+}
+
+function cdMcCalcBoxShelvesFromBaseCm(mCfg, boxOpts) {
+  boxOpts = boxOpts || {};
+  const uFac = cdUnitFactorToCm();
+  const H = Math.max(20, (parseFloat(boxOpts.H !== undefined ? boxOpts.H : mCfg.H) || 0) * uFac);
+  const T = Math.max(0.6, (parseFloat(mCfg.T) || cdFromCm(1.8)) * uFac);
+  const effSkirtType = mCfg._resolvedSkirtType || mCfg.skirtType || 'none';
+  const skirtH = effSkirtType === 'none' ? 0 : Math.max(0, (parseFloat(mCfg.skirtH) || 0) * uFac);
+  const isSep = effSkirtType === 'separate' && skirtH > 0;
+  const isInt = effSkirtType === 'integrated' && skirtH > 0;
+  const carcassBotOffset = isSep ? skirtH : 0; // height from floor to carcass bottom
+  const innerBotFromFloor = isSep ? (skirtH + T) : (isInt ? (skirtH + T) : T);
+  const innerTopFromFloor = boxOpts.noTop ? H : (H - T);
+  const usableH = Math.max(1, innerTopFromFloor - innerBotFromFloor);
+  const layout = boxOpts.layout || mCfg._wingABoxLayout || mCfg._lowerBoxLayout || mCfg._mainBoxLayout || null;
+
+  const drawers = boxOpts.noDrawers ? 0 : Math.max(0, parseInt(mCfg.drawers) || 0);
+  const shelves = (boxOpts.shelves !== undefined) ? Math.max(0, parseInt(boxOpts.shelves) || 0) : Math.max(0, parseInt(mCfg.shelves) || 0);
+  const dPos = mCfg.drawerPos || (layout && layout.drawerPos) || 'bottom';
+  const dLayout = mCfg.drawerLayout || (layout && layout.drawerLayout) || 'stack';
+  const dRows = (dLayout === 'side' && drawers > 1) ? 1 : drawers;
+  const rawDH = (layout && layout.drawerEffH > 0)
+    ? (layout.drawerEffH * uFac)
+    : ((mCfg.drawerH > 0 ? mCfg.drawerH * uFac : (usableH / Math.max(1, dRows))));
+  const dH = dRows > 0 ? Math.min(rawDH, usableH / dRows) : 0;
+
+  let openBot = innerBotFromFloor;
+  let openTop = innerTopFromFloor;
+  const sepShelves = [];
+
+  if (drawers > 0) {
+    const bankH = dRows * dH;
+    let bankBot = innerBotFromFloor;
+    let bankTop = Math.min(innerTopFromFloor, innerBotFromFloor + bankH);
+    if (bankH >= usableH - T * 0.5) {
+      bankBot = innerBotFromFloor;
+      bankTop = innerTopFromFloor;
+    } else if (dPos === 'top') {
+      bankTop = innerTopFromFloor;
+      bankBot = innerTopFromFloor - bankH;
+    } else if (dPos === 'middle') {
+      const maxOff = Math.max(0, usableH - bankH);
+      const midOff = (layout && layout.drawerBankOffsetBot > 0)
+        ? Math.min(maxOff, layout.drawerBankOffsetBot * uFac)
+        : ((parseFloat(mCfg.drawerMidBotGap) > 0)
+          ? Math.min(maxOff, parseFloat(mCfg.drawerMidBotGap) * uFac)
+          : maxOff / 2);
+      bankBot = innerBotFromFloor + midOff;
+      bankTop = bankBot + bankH;
+    }
+    const hasBelow = (bankBot - innerBotFromFloor) > T * 0.5;
+    const hasAbove = (innerTopFromFloor - bankTop) > T * 0.5;
+    if (dPos === 'middle' && hasBelow && hasAbove) {
+      sepShelves.push({ yCenter: bankBot - T / 2, label: 'दराज़ नीचे सेपरेटर' });
+      sepShelves.push({ yCenter: bankTop + T / 2, label: 'दराज़ ऊपर सेपरेटर' });
+      openBot = bankTop + T;
+      openTop = innerTopFromFloor;
+    } else if (hasBelow || hasAbove || shelves > 0 || (mCfg.hangerRod && !boxOpts.noHanger)) {
+      const isTopSep = (dPos === 'top' || (dPos === 'middle' && hasBelow && !hasAbove));
+      if (isTopSep) {
+        sepShelves.push({ yCenter: bankBot - T / 2, label: 'दराज़ सेपरेटर शेल्फ़' });
+        openBot = innerBotFromFloor;
+        openTop = bankBot - T;
+      } else {
+        sepShelves.push({ yCenter: bankTop + T / 2, label: 'दराज़ सेपरेटर शेल्फ़' });
+        openBot = bankTop + T;
+        openTop = innerTopFromFloor;
+      }
+    }
+  }
+
+  const shelvesOut = sepShelves.slice();
+  const openSpan = Math.max(0, openTop - openBot);
+  if (shelves > 0 && openSpan > T * (shelves + 0.5)) {
+    for (let i = 1; i <= shelves; i++) {
+      const yc = openBot + (openSpan * i) / (shelves + 1);
+      shelvesOut.push({ yCenter: yc, label: `शेल्फ़ ${i}` });
+    }
+  }
+  shelvesOut.sort((a, b) => a.yCenter - b.yCenter);
+
+  // Also calculate clear gap below each shelf
+  let prevTop = innerBotFromFloor;
+  shelvesOut.forEach(sh => {
+    const shBot = sh.yCenter - T / 2;
+    sh.gapBelowCm = Math.max(0, Math.round((shBot - prevTop) * 10) / 10);
+    sh.yCenter = Math.round(sh.yCenter * 10) / 10;
+    sh.fromCarcassBotCm = Math.max(0, Math.round((sh.yCenter - carcassBotOffset) * 10) / 10);
+    prevTop = sh.yCenter + T / 2;
+  });
+
+  return {
+    H, T, skirtH, isSep, isInt,
+    innerBotFromFloor, innerTopFromFloor,
+    carcassBotOffset,
+    shelves: shelvesOut,
+    topClearCm: Math.max(0, Math.round((innerTopFromFloor - prevTop) * 10) / 10)
+  };
+}
+
+function cdMcMakeDoorCard(opts) {
+  const doorWCm = Math.max(5, Math.round((parseFloat(opts.doorWCm) || 0) * 10) / 10);
+  const doorHCm = Math.max(10, Math.round((parseFloat(opts.doorHCm) || 0) * 10) / 10);
+  const doorBotFromFloorCm = parseFloat(opts.doorBotFromFloorCm) || 0;
+  const shelfHalfTCm = Math.max(0.5, (parseFloat(opts.Tcm) || 1.8) * 0.5);
+  const allShelves = Array.isArray(opts.shelves) ? opts.shelves : [];
+  const relevantShelves = [];
+  allShelves.forEach(sh => {
+    const relY = sh.yCenter - doorBotFromFloorCm;
+    if (relY >= 0 && relY <= doorHCm) {
+      relevantShelves.push({
+        label: sh.label || 'शेल्फ़',
+        fromFloorCm: Math.round(sh.yCenter * 10) / 10,
+        fromDoorBotCm: Math.round(relY * 10) / 10,
+        gapBelowCm: sh.gapBelowCm !== undefined ? sh.gapBelowCm : null
+      });
+    }
+  });
+  const shelfRelYs = relevantShelves.map(s => s.fromDoorBotCm);
+  const hPlan = window.cdCalcDoorHinges
+    ? window.cdCalcDoorHinges(doorHCm, shelfRelYs, { shelfHalfTCm })
+    : { count: doorHCm > 150 ? 3 : 2, positions: [10, Math.round((doorHCm - 10) * 10) / 10], shiftedCount: 0 };
+  const clearCm = Math.max(3.5, 4.5 + shelfHalfTCm - 0.9);
+  const edge = Math.min(10, Math.max(5, doorHCm * 0.14));
+  const span = Math.max(0, doorHCm - 2 * edge);
+  const hinges = hPlan.positions.map((posCm, idx) => {
+    const botCm = Math.round(posCm * 10) / 10;
+    const topCm = Math.max(0, Math.round((doorHCm - botCm) * 10) / 10);
+    const rawY = edge + (span * idx) / Math.max(1, hPlan.positions.length - 1);
+    const shifted = Math.abs(posCm - rawY) > 0.35;
+    const nearShelf = shelfRelYs.some(sy => Math.abs(botCm - sy) < clearCm);
+    return { num: idx + 1, botCm, topCm, shifted, nearShelf };
+  });
+
+  return {
+    kind: opts.kind || 'door',
+    group: opts.group || '',
+    title: opts.title || 'दरवाज़ा',
+    doorWCm,
+    doorHCm,
+    side: opts.side === 'right' ? 'right' : 'left',
+    hingeType: opts.hingeType || 'ओवरले',
+    isCorner180: !!opts.isCorner180,
+    cupEdgeMm: opts.cupEdgeMm || 21.5,
+    hinges,
+    shiftedCount: hPlan.shiftedCount || 0,
+    shelves: relevantShelves,
+    topClearCm: opts.topClearCm
+  };
+}
+
+function cdMcCollectDoorsFromSingleModule(mCfg, groupLabel, opts) {
+  opts = opts || {};
+  const uFac = cdUnitFactorToCm();
+  const cards = [];
+  const Tcm = Math.max(0.6, (parseFloat(mCfg.T) || cdFromCm(1.8)) * uFac);
+  const gapCm = Math.max(0, (isNaN(parseFloat(mCfg.doorGap)) ? 2 : parseFloat(mCfg.doorGap)) / 10);
+
+  // FreeBox module or standalone FreeBox
+  if (mCfg.isFreeBoxMode && mCfg.tree) {
+    const FL = cdComputeFreeBoxLayout(mCfg);
+    const skirtCm = mCfg.skirtType === 'none' ? 0 : Math.max(0, (parseFloat(mCfg.skirtH) || 0) * uFac);
+    const baseOffCm = (mCfg.skirtType === 'separate' || mCfg.skirtType === 'integrated') ? (skirtCm + Tcm) : Tcm;
+    const shelves = (FL.boards || [])
+      .filter(b => b.kind === 'shelf')
+      .map(b => ({ yCenter: baseOffCm + (b.y + b.h / 2) * uFac, label: 'शेल्फ़' }))
+      .sort((a, b) => a.yCenter - b.yCenter);
+    let prevTop = baseOffCm;
+    shelves.forEach((sh, i) => {
+      sh.label = `शेल्फ़ ${i + 1}`;
+      sh.gapBelowCm = Math.max(0, Math.round((sh.yCenter - Tcm / 2 - prevTop) * 10) / 10);
+      prevTop = sh.yCenter + Tcm / 2;
+    });
+    const doorsN = Math.max(0, parseInt(mCfg.doors) || 0);
+    const isInside = (mCfg.doorStyle === 'inside' || mCfg.doorPlacement === 'inside');
+    if (doorsN === 0) {
+      if (shelves.length) {
+        cards.push({
+          kind: 'shelfOnly',
+          group: groupLabel,
+          title: `${groupLabel} — शेल्फ़ मार्किंग (बिना दरवाज़ा)`,
+          doorWCm: Math.round(FL.W * uFac * 10) / 10,
+          doorHCm: Math.round(FL.H * uFac * 10) / 10,
+          side: 'left',
+          hingeType: 'बिना दरवाज़ा',
+          isCorner180: false,
+          hinges: [],
+          shiftedCount: 0,
+          shelves: shelves.map(s => ({ label: s.label, fromFloorCm: Math.round(s.yCenter * 10) / 10, fromDoorBotCm: Math.round(s.yCenter * 10) / 10, gapBelowCm: s.gapBelowCm }))
+        });
+      }
+      return cards;
+    }
+    const doorHCm = isInside
+      ? Math.max(10, (FL.Hi !== undefined ? FL.Hi : (FL.Hc - 2 * FL.T)) * uFac - 2 * gapCm)
+      : Math.max(10, (FL.Hc || FL.H) * uFac - 2 * gapCm);
+    const doorWCm = isInside
+      ? Math.max(8, (FL.Wi * uFac - (doorsN + 1) * gapCm) / doorsN)
+      : Math.max(8, (FL.W * uFac - doorsN * gapCm) / doorsN);
+    const doorBotFromFloorCm = isInside ? baseOffCm : (mCfg.skirtType === 'separate' ? skirtCm : 0);
+    for (let i = 0; i < doorsN; i++) {
+      const side = (mCfg.doorSides && mCfg.doorSides[i]) ? mCfg.doorSides[i] : (i % 2 === 0 ? 'left' : 'right');
+      cards.push(cdMcMakeDoorCard({
+        group: groupLabel,
+        title: `${groupLabel} — दरवाज़ा ${i + 1}`,
+        doorWCm, doorHCm, doorBotFromFloorCm, Tcm,
+        side: side === 'slide' ? 'left' : side,
+        hingeType: isInside ? 'इनसाइड (0mm/16mm)' : 'ओवरले (फुल)',
+        shelves
+      }));
+    }
+    return cards;
+  }
+
+  // Standard / Loft / L-Corner Module
+  const hasPerModLoft = !!mCfg.isLoftMode;
+  const loftHVal = hasPerModLoft ? (parseFloat(mCfg.loftH) || cdFromCm(40)) : 0;
+  const lowerHVal = hasPerModLoft ? Math.max(cdFromCm(40), (parseFloat(mCfg.H) || 0) - loftHVal) : (parseFloat(mCfg.H) || 0);
+  const shInfo = cdMcCalcBoxShelvesFromBaseCm(mCfg, { H: lowerHVal, layout: mCfg._wingABoxLayout || mCfg._lowerBoxLayout || mCfg._mainBoxLayout });
+  const doorsN = Math.max(0, parseInt(mCfg.doors) || 0);
+  const dPlace = mCfg.doorPlacement || 'overlay';
+  const isInside = dPlace === 'inside';
+  const isSlide = dPlace === 'slide';
+  const layout = mCfg._wingABoxLayout || mCfg._lowerBoxLayout || mCfg._mainBoxLayout || null;
+
+  if (doorsN === 0 || isSlide) {
+    if (shInfo.shelves.length) {
+      cards.push({
+        kind: 'shelfOnly',
+        group: groupLabel,
+        title: `${groupLabel} — शेल्फ़ मार्किंग (${isSlide ? 'स्लाइडिंग' : 'खुला बॉक्स'})`,
+        doorWCm: Math.round((parseFloat(mCfg.W) || 0) * uFac * 10) / 10,
+        doorHCm: Math.round(shInfo.H * 10) / 10,
+        side: 'left',
+        hingeType: isSlide ? 'स्लाइडिंग (कब्जा नहीं)' : 'बिना दरवाज़ा',
+        isCorner180: false,
+        hinges: [],
+        shiftedCount: 0,
+        shelves: shInfo.shelves.map(s => ({ label: s.label, fromFloorCm: s.yCenter, fromDoorBotCm: s.yCenter, gapBelowCm: s.gapBelowCm })),
+        topClearCm: shInfo.topClearCm
+      });
+    }
+    return cards;
+  }
+
+  const dCover = mCfg.doorCover || 'skirt';
+  const dBotGapCm = Math.max(0, (parseFloat(mCfg.doorBottomGap) || 0) * uFac);
+  const isFullCover = (dCover === 'full');
+  const doorBotFromFloorCm = isInside
+    ? shInfo.innerBotFromFloor
+    : (isFullCover ? dBotGapCm : (shInfo.skirtH > 0 ? shInfo.skirtH : dBotGapCm));
+  const doorTopFromFloorCm = isInside ? shInfo.innerTopFromFloor : shInfo.H;
+  const doorHCm = Math.max(10, doorTopFromFloorCm - doorBotFromFloorCm - 2 * gapCm);
+  const jInfo = (typeof cdResolveJoinery === 'function')
+    ? cdResolveJoinery(mCfg.joinery, mCfg.customCorners, mCfg.customTopRails)
+    : { leftPanel: true, rightPanel: true };
+  const innerW = Math.max(10, (parseFloat(mCfg.W) || 0) * uFac - (jInfo.leftPanel ? Tcm : 0) - (jInfo.rightPanel ? Tcm : 0));
+  const eqDoorW = isInside
+    ? Math.max(8, (innerW - (doorsN + 1) * gapCm) / doorsN)
+    : Math.max(8, ((parseFloat(mCfg.W) || 0) * uFac - doorsN * gapCm) / doorsN);
+  const dSides = Array.isArray(mCfg.doorSides) ? mCfg.doorSides : [];
+
+  for (let i = 0; i < doorsN; i++) {
+    const rW = (layout && Array.isArray(layout.doorRects) && layout.doorRects[i] && !isInside)
+      ? Math.max(8, layout.doorRects[i].w * uFac)
+      : eqDoorW;
+    const rawSide = dSides[i] || (i % 2 === 0 ? 'left' : 'right');
+    if (rawSide === 'slide') continue;
+    cards.push(cdMcMakeDoorCard({
+      group: groupLabel,
+      title: `${groupLabel} — दरवाज़ा ${i + 1}`,
+      doorWCm: rW,
+      doorHCm,
+      doorBotFromFloorCm,
+      Tcm,
+      side: rawSide === 'right' ? 'right' : 'left',
+      hingeType: isInside ? 'इनसाइड हिंज' : 'फुल ओवरले',
+      shelves: shInfo.shelves,
+      topClearCm: shInfo.topClearCm
+    }));
+  }
+
+  // Per-module loft doors
+  if (hasPerModLoft && loftHVal > cdFromCm(15)) {
+    const lHCm = Math.max(10, loftHVal * uFac - 2 * gapCm);
+    const lBotCm = lowerHVal * uFac + gapCm;
+    for (let i = 0; i < doorsN; i++) {
+      const rW = (layout && Array.isArray(layout.doorRects) && layout.doorRects[i] && !isInside)
+        ? Math.max(8, layout.doorRects[i].w * uFac)
+        : eqDoorW;
+      const rawSide = dSides[i] || (i % 2 === 0 ? 'left' : 'right');
+      cards.push(cdMcMakeDoorCard({
+        group: `${groupLabel} लॉफ्ट`,
+        title: `${groupLabel} — लॉफ्ट दरवाज़ा ${i + 1}`,
+        doorWCm: rW,
+        doorHCm: lHCm,
+        doorBotFromFloorCm: lBotCm,
+        Tcm,
+        side: rawSide === 'right' ? 'right' : 'left',
+        hingeType: isInside ? 'इनसाइड हिंज' : 'फुल ओवरले',
+        shelves: []
+      }));
+    }
+  }
+  return cards;
+}
+
+function cdMcCollectAllDoors() {
+  const cfg = cdCurrentCfg;
+  if (!cfg) return { cards: [], totalHinges: 0, cornerHinges: 0, totalShelves: 0, shiftedDoors: 0 };
+  const uFac = cdUnitFactorToCm();
+  const cards = [];
+
+  if (cfg.isModuleMode && Array.isArray(cfg.modules)) {
+    cfg.modules.forEach((m, idx) => {
+      if (!m) return;
+      const tag = `M${idx + 1}`;
+      cards.push(...cdMcCollectDoorsFromSingleModule(m, tag));
+    });
+
+    // Corner Boxes C1 / C2
+    if (cfg.roomCfg && cfg.roomCfg.shape && cfg.roomCfg.shape !== 'straight' && typeof cdGetRoomLayoutMetrics === 'function') {
+      const rl = cdGetRoomLayoutMetrics(cfg.roomCfg, cfg.modules);
+      const boxes = (rl && Array.isArray(rl.cornerBoxes)) ? rl.cornerBoxes : [];
+      const rlPlan = (cfg._roomLoftPlan && cfg._roomLoftPlan.enabled) ? cfg._roomLoftPlan : null;
+      boxes.forEach(cb => {
+        const cl = rlPlan && Array.isArray(rlPlan.cornerLofts) ? rlPlan.cornerLofts.find(x => x.id === cb.id) : null;
+        const lowH = cl ? cl.lowerH : cb.H;
+        const Tcm = Math.max(0.6, (cb.T || cdFromCm(1.8)) * uFac);
+        const skCm = Math.max(0, (cb.skirtH || 0) * uFac);
+        const gapCm = Math.max(0, (cb.gap || cdFromCm(0.2)) * uFac);
+        const dHCm = Math.max(10, lowH * uFac - skCm - 2 * gapCm);
+        const innerBot = skCm + Tcm;
+        const innerTop = lowH * uFac - Tcm;
+        const shelves = [];
+        if (Array.isArray(cb.shelfYsFromBot) && cb.shelfYsFromBot.length) {
+          let prev = innerBot;
+          cb.shelfYsFromBot.forEach((vy, si) => {
+            const yc = vy * uFac;
+            shelves.push({ yCenter: Math.round(yc * 10) / 10, label: `शेल्फ़ ${si + 1}`, gapBelowCm: Math.max(0, Math.round((yc - Tcm / 2 - prev) * 10) / 10) });
+            prev = yc + Tcm / 2;
+          });
+        } else if ((cb.shelves || 0) > 0) {
+          const span = Math.max(0, innerTop - innerBot);
+          let prev = innerBot;
+          for (let si = 1; si <= cb.shelves; si++) {
+            const yc = innerBot + (span * si) / (cb.shelves + 1);
+            shelves.push({ yCenter: Math.round(yc * 10) / 10, label: `शेल्फ़ ${si}`, gapBelowCm: Math.max(0, Math.round((yc - Tcm / 2 - prev) * 10) / 10) });
+            prev = yc + Tcm / 2;
+          }
+        }
+        const isLeft = cb.pos === 'backLeft';
+        cards.push(cdMcMakeDoorCard({
+          group: `${cb.id} कॉर्नर`,
+          title: `${cb.id} कॉर्नर — दरवाज़ा 1 (180° हिंज)`,
+          doorWCm: cb.door1W * uFac,
+          doorHCm: dHCm,
+          doorBotFromFloorCm: skCm + gapCm,
+          Tcm,
+          side: isLeft ? 'right' : 'left',
+          hingeType: '180° कॉर्नर हिंज',
+          isCorner180: true,
+          shelves
+        }));
+        cards.push(cdMcMakeDoorCard({
+          group: `${cb.id} कॉर्नर`,
+          title: `${cb.id} कॉर्नर — दरवाज़ा 2 (180° हिंज)`,
+          doorWCm: cb.door2W * uFac,
+          doorHCm: dHCm,
+          doorBotFromFloorCm: skCm + gapCm,
+          Tcm,
+          side: isLeft ? 'left' : 'right',
+          hingeType: '180° कॉर्नर हिंज',
+          isCorner180: true,
+          shelves
+        }));
+        if (cl && cl.loftH > cdFromCm(15)) {
+          const lHCm = Math.max(10, cl.loftH * uFac - 2 * gapCm);
+          cards.push(cdMcMakeDoorCard({
+            group: `${cb.id} लॉफ्ट`,
+            title: `${cb.id} कॉर्नर लॉफ्ट — डोर 1`,
+            doorWCm: cl.door1W * uFac, doorHCm: lHCm, doorBotFromFloorCm: lowH * uFac + gapCm, Tcm,
+            side: isLeft ? 'right' : 'left', hingeType: '180° कॉर्नर हिंज', isCorner180: true, shelves: []
+          }));
+          cards.push(cdMcMakeDoorCard({
+            group: `${cb.id} लॉफ्ट`,
+            title: `${cb.id} कॉर्नर लॉफ्ट — डोर 2`,
+            doorWCm: cl.door2W * uFac, doorHCm: lHCm, doorBotFromFloorCm: lowH * uFac + gapCm, Tcm,
+            side: isLeft ? 'left' : 'right', hingeType: '180° कॉर्नर हिंज', isCorner180: true, shelves: []
+          }));
+        }
+      });
+    }
+
+    // Room-wide Loft doors (straight / L / C)
+    if (cfg._roomLoftPlan && cfg._roomLoftPlan.enabled && Array.isArray(cfg._roomLoftPlan.spans)) {
+      const lp = cfg._roomLoftPlan;
+      lp.spans.forEach(sp => {
+        const spTcm = Math.max(0.6, (sp.T || cdFromCm(1.8)) * uFac);
+        const lowHcm = (sp.lowerH || 0) * uFac;
+        const lHCm = Math.max(10, lp.loftH * uFac);
+        (sp.doors || []).forEach(dm => {
+          if (!dm || !(dm.doors > 0)) return;
+          const gapCm = Math.max(0, (parseFloat(dm.doorGap) || 0) * uFac);
+          const isOv = (dm.doorPlacement || 'overlay') === 'overlay';
+          const dWCm = isOv
+            ? Math.max(8, (dm.W * uFac - dm.doors * gapCm) / dm.doors)
+            : Math.max(8, (dm.W * uFac - (dm.doors + 1) * gapCm) / dm.doors);
+          const dHCm = Math.max(10, lHCm - 2 * gapCm);
+          for (let k = 0; k < dm.doors; k++) {
+            const side = (dm.doorSides && dm.doorSides[k]) ? dm.doorSides[k] : (k % 2 === 0 ? 'left' : 'right');
+            cards.push(cdMcMakeDoorCard({
+              group: 'रूम लॉफ्ट',
+              title: `लॉफ्ट M${dm.idx + 1} — दरवाज़ा ${k + 1}`,
+              doorWCm: dWCm, doorHCm: dHCm, doorBotFromFloorCm: lowHcm + gapCm, Tcm: spTcm,
+              side: side === 'right' ? 'right' : 'left',
+              hingeType: isOv ? 'फुल ओवरले' : 'इनसाइड हिंज',
+              shelves: []
+            }));
+          }
+        });
+      });
+    }
+  } else {
+    cards.push(...cdMcCollectDoorsFromSingleModule(cfg, cfg.isFreeBoxMode ? 'फ्री-बॉक्स' : 'अलमारी'));
+  }
+
+  let totalHinges = 0;
+  let cornerHinges = 0;
+  let totalShelves = 0;
+  let shiftedDoors = 0;
+  cards.forEach(c => {
+    totalHinges += c.hinges.length;
+    if (c.isCorner180) cornerHinges += c.hinges.length;
+    totalShelves += c.shelves.length;
+    if (c.shiftedCount > 0) shiftedDoors++;
+  });
+  return { cards, totalHinges, cornerHinges, totalShelves, shiftedDoors };
+}
+
+function cdMcBuildDoorSvg(card) {
+  const vbW = 140, vbH = 220;
+  const maxDw = 76, maxDh = 176;
+  const scale = Math.min(maxDw / Math.max(10, card.doorWCm), maxDh / Math.max(20, card.doorHCm));
+  const dw = Math.max(36, Math.round(card.doorWCm * scale));
+  const dh = Math.max(82, Math.round(card.doorHCm * scale));
+  const dx = Math.round((vbW - dw) / 2) + (card.side === 'right' ? -6 : 6);
+  const dy = Math.round((vbH - dh) / 2);
+  const hSideX = card.side === 'right' ? (dx + dw - 6) : (dx + 6);
+  const edgeLineX = card.side === 'right' ? (dx + dw) : dx;
+  const lblX = card.side === 'right' ? (dx + dw + 5) : (dx - 5);
+  const lblAnchor = card.side === 'right' ? 'start' : 'end';
+
+  let svg = `<svg viewBox="0 0 ${vbW} ${vbH}" width="136" height="214" style="display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">`;
+  // Door panel
+  svg += `<rect x="${dx}" y="${dy}" width="${dw}" height="${dh}" rx="2" fill="${card.kind === 'shelfOnly' ? '#f8fafc' : (card.isCorner180 ? '#fff7ed' : '#fef9c3')}" stroke="${card.isCorner180 ? '#c2410c' : '#334155'}" stroke-width="1.5" />`;
+  // Highlight hinge edge
+  if (card.hinges.length) {
+    svg += `<line x1="${edgeLineX}" y1="${dy}" x2="${edgeLineX}" y2="${dy + dh}" stroke="#dc2626" stroke-width="3" />`;
+  }
+  // Shelves inside door span (dashed blue)
+  card.shelves.forEach(sh => {
+    const sy = dy + dh - (sh.fromDoorBotCm / Math.max(1, card.doorHCm)) * dh;
+    if (sy >= dy + 2 && sy <= dy + dh - 2) {
+      svg += `<line x1="${dx + 2}" y1="${sy.toFixed(1)}" x2="${dx + dw - 2}" y2="${sy.toFixed(1)}" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,2" />`;
+      const slx = card.side === 'right' ? (dx - 3) : (dx + dw + 3);
+      const sla = card.side === 'right' ? 'end' : 'start';
+      svg += `<text x="${slx}" y="${(sy + 3).toFixed(1)}" font-size="7.5" font-weight="700" fill="#0369a1" text-anchor="${sla}">${cdMcFmtShortCm(sh.fromDoorBotCm)}</text>`;
+    }
+  });
+  // Hinge cup circles (35mm)
+  card.hinges.forEach(hg => {
+    const hy = dy + dh - (hg.botCm / Math.max(1, card.doorHCm)) * dh;
+    svg += `<circle cx="${hSideX}" cy="${hy.toFixed(1)}" r="4.2" fill="${hg.shifted ? '#f59e0b' : '#dc2626'}" stroke="#7f1d1d" stroke-width="1" />`;
+    svg += `<circle cx="${hSideX}" cy="${hy.toFixed(1)}" r="1.2" fill="#ffffff" />`;
+    svg += `<text x="${lblX}" y="${(hy + 2.8).toFixed(1)}" font-size="8" font-weight="800" fill="${hg.shifted ? '#b45309' : '#b91c1c'}" text-anchor="${lblAnchor}">${cdMcFmtShortCm(hg.botCm)}</text>`;
+  });
+  // Width label top
+  svg += `<text x="${dx + dw / 2}" y="${dy - 6}" font-size="8.5" font-weight="800" fill="#0f172a" text-anchor="middle">${cdMcFmtShortCm(card.doorWCm)}</text>`;
+  // Height label bottom
+  svg += `<text x="${dx + dw / 2}" y="${dy + dh + 13}" font-size="8" font-weight="700" fill="#475569" text-anchor="middle">H: ${cdMcFmtShortCm(card.doorHCm)} ${window.currentUnit || 'cm'}</text>`;
+  svg += `<text x="${dx + dw / 2}" y="${dy + dh + 22}" font-size="6.8" font-weight="700" fill="#64748b" text-anchor="middle">▲ नीचे से माप ▲</text>`;
+  svg += `</svg>`;
+  return svg;
+}
+
+window.cdOpenMarkingChart = function() {
+  if (!cdCurrentCfg) {
+    if (typeof cdGenerate === 'function') cdGenerate();
+  }
+  const modal = document.getElementById('cdMarkChartModal');
+  const body = document.getElementById('cdMarkChartBody');
+  if (!modal || !body) return;
+  const data = cdMcCollectAllDoors();
+  const pm = (typeof cdGetProjectMeta === 'function') ? cdGetProjectMeta() : {};
+  const todayStr = new Date().toLocaleDateString('hi-IN');
+  const u = window.currentUnit || 'cm';
+
+  let html = `<div class="cd-mc-head">
+    <div>
+      <div style="font-size:1.05em;font-weight:800;color:#0f172a;">📏 ${cdMcEsc(pm.projectName || pm.clientName || 'वार्डरोब वर्कशॉप मार्किंग शीट')}</div>
+      <div style="font-size:0.78em;color:#475569;margin-top:2px;">${pm.clientName ? 'ग्राहक: <b>' + cdMcEsc(pm.clientName) + '</b> • ' : ''}इकाई: <b>${cdMcEsc(u)}</b> • तारीख: <b>${cdMcEsc(todayStr)}</b></div>
+    </div>
+    <div style="font-size:0.75em;color:#0f766e;font-weight:700;text-align:right;">
+      🔴 लाल गोला = 35mm कब्ज़ा कप (नीचे से)<br>
+      🔵 नीली लाइन = शेल्फ़ की ऊँचाई
+    </div>
+  </div>`;
+
+  html += `<div class="cd-mc-kpis">
+    <div class="cd-mc-kpi"><div class="cd-mc-kpi-val">${data.cards.filter(c => c.kind !== 'shelfOnly').length}</div><div class="cd-mc-kpi-lbl">कुल दरवाज़े</div></div>
+    <div class="cd-mc-kpi"><div class="cd-mc-kpi-val">${data.totalHinges}</div><div class="cd-mc-kpi-lbl">कुल कब्जे (हिंज)</div></div>
+    <div class="cd-mc-kpi"><div class="cd-mc-kpi-val">${data.cornerHinges}</div><div class="cd-mc-kpi-lbl">180° कॉर्नर हिंज</div></div>
+    <div class="cd-mc-kpi"><div class="cd-mc-kpi-val">${data.totalShelves}</div><div class="cd-mc-kpi-lbl">शेल्फ़ मार्क्स</div></div>
+  </div>`;
+
+  html += `<div class="cd-mc-note">
+    💡 <b>मानक ड्रिल गाइड:</b> 35mm हिंज कप का केंद्र दरवाज़े के किनारे से <b>21.5 mm (2.15 cm)</b> अंदर (यानी कप कट किनारे से <b>~4 mm</b> छोड़कर)। सभी कब्जे की मार्किंग <b>दरवाज़े के निचले सिरे (Bottom)</b> और <b>ऊपरी सिरे (Top)</b> दोनों से दी गई है।${data.shiftedDoors > 0 ? ` <span style="color:#b45309;">⚡ ${data.shiftedDoors} दरवाज़े पर कब्जा शेल्फ़ से टकराने से बचाने के लिए अपने आप खिसकाया गया है।</span>` : ''}
+  </div>`;
+
+  if (!data.cards.length) {
+    html += `<div class="cd-mc-empty">इस डिज़ाइन में अभी कोई कब्जे वाला दरवाज़ा या शेल्फ़ नहीं है। पहले दरवाज़े या शेल्फ़ जोड़ें और फिर चार्ट खोलें।</div>`;
+  } else {
+    html += `<div class="cd-mc-grid">`;
+    data.cards.forEach(card => {
+      const sideTxt = card.kind === 'shelfOnly' ? 'शेल्फ़ गाइड' : (card.side === 'right' ? 'दाएँ (Right)' : 'बाएँ (Left)');
+      const badgeCls = card.isCorner180 ? 'cd-mc-corner' : (card.shiftedCount > 0 ? 'cd-mc-warn' : '');
+      html += `<div class="cd-mc-card">
+        <div class="cd-mc-card-head">
+          <div class="cd-mc-card-title">${cdMcEsc(card.title)}</div>
+          <span class="cd-mc-card-meta ${badgeCls}">${cdMcFmtShortCm(card.doorWCm)} × ${cdMcFmtShortCm(card.doorHCm)} ${cdMcEsc(u)} • ${cdMcEsc(card.hingeType)}</span>
+        </div>
+        <div class="cd-mc-card-inner">
+          <div class="cd-mc-svg-wrap">
+            ${cdMcBuildDoorSvg(card)}
+            <div style="font-size:0.7em;font-weight:700;color:#334155;margin-top:2px;">साइड: ${sideTxt}</div>
+          </div>
+          <div>`;
+
+      if (card.hinges.length) {
+        html += `<div class="cd-mc-tbl-sec">🔴 कब्ज़ा (35mm कप — ${card.hinges.length} नग)</div>
+        <table class="cd-mc-tbl">
+          <thead><tr><th>#</th><th>नीचे से</th><th>ऊपर से</th><th>स्थिति</th></tr></thead>
+          <tbody>`;
+        card.hinges.forEach(h => {
+          html += `<tr>
+            <td>${h.num}</td>
+            <td><b>${cdMcFmtCm(h.botCm)}</b></td>
+            <td>${cdMcFmtCm(h.topCm)}</td>
+            <td style="color:${h.shifted ? '#b45309' : '#15803d'};">${h.shifted ? '⚡ शेल्फ़ से बचाया' : '✓ साफ'}</td>
+          </tr>`;
+        });
+        html += `</tbody></table>`;
+      }
+
+      if (card.shelves.length) {
+        html += `<div class="cd-mc-tbl-sec">🔵 शेल्फ़ की ऊँचाई (${card.shelves.length} नग)</div>
+        <table class="cd-mc-tbl">
+          <thead><tr><th>नाम</th><th>नीचे से सेंटर</th><th>नीचे खाली गैप</th></tr></thead>
+          <tbody>`;
+        card.shelves.forEach(sh => {
+          html += `<tr>
+            <td>${cdMcEsc(sh.label)}</td>
+            <td><b>${cdMcFmtCm(sh.fromDoorBotCm)}</b></td>
+            <td>${sh.gapBelowCm !== null ? cdMcFmtCm(sh.gapBelowCm) : '—'}</td>
+          </tr>`;
+        });
+        html += `</tbody></table>`;
+      } else {
+        html += `<div style="font-size:0.72em;color:#64748b;padding:4px 0;">इस दरवाज़े के अंदर कोई शेल्फ़ नहीं है।</div>`;
+      }
+
+      html += `</div></div></div>`;
+    });
+    html += `</div>`;
+  }
+
+  body.innerHTML = html;
+  modal.classList.add('cd-show');
+  document.body.style.overflow = 'hidden';
+};
+
+window.cdCloseMarkingChart = function() {
+  const modal = document.getElementById('cdMarkChartModal');
+  if (modal) modal.classList.remove('cd-show');
+  document.body.classList.remove('cd-printing-markchart');
+  document.body.style.overflow = '';
+};
+
+window.cdPrintMarkingChart = function() {
+  document.body.classList.add('cd-printing-markchart');
+  const cleanup = () => {
+    document.body.classList.remove('cd-printing-markchart');
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  setTimeout(() => {
+    try { window.print(); } catch (e) {}
+    setTimeout(cleanup, 1200);
+  }, 60);
+};
+
+window.cdCopyMarkingChartText = function() {
+  const data = cdMcCollectAllDoors();
+  if (!data.cards.length) {
+    cdNotify('पहले दरवाज़े या शेल्फ़ वाला डिज़ाइन बनाएँ', 'error');
+    return;
+  }
+  const u = window.currentUnit || 'cm';
+  const lines = [`📏 हिंज व शेल्फ़ मार्किंग चार्ट (${u})`, `35mm कप सेंटर: किनारे से 21.5mm (4mm गैप)`, '────────────────────'];
+  data.cards.forEach(c => {
+    lines.push(`\n▸ ${c.title} [${cdMcFmtShortCm(c.doorWCm)}×${cdMcFmtShortCm(c.doorHCm)} ${u} | ${c.hingeType}]`);
+    if (c.hinges.length) {
+      lines.push(`  कब्जे (${c.hinges.length}): ` + c.hinges.map(h => `#${h.num} नीचे से ${cdMcFmtShortCm(h.botCm)} (ऊपर से ${cdMcFmtShortCm(h.topCm)})${h.shifted ? '*' : ''}`).join(' | '));
+    }
+    if (c.shelves.length) {
+      lines.push(`  शेल्फ़ (${c.shelves.length}): ` + c.shelves.map(s => `${s.label} @ ${cdMcFmtShortCm(s.fromDoorBotCm)}${s.gapBelowCm !== null ? ' (गैप ' + cdMcFmtShortCm(s.gapBelowCm) + ')' : ''}`).join(' | '));
+    }
+  });
+  lines.push(`\nकुल दरवाज़े: ${data.cards.filter(c => c.kind !== 'shelfOnly').length} | कुल कब्जे: ${data.totalHinges} (180°: ${data.cornerHinges})`);
+  const txt = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      cdNotify('✅ मार्किंग चार्ट WhatsApp के लिए कॉपी हो गया!', 'success');
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); cdNotify('✅ मार्किंग चार्ट कॉपी हो गया!', 'success'); } catch (e) {}
+      document.body.removeChild(ta);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); cdNotify('✅ मार्किंग चार्ट कॉपी हो गया!', 'success'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const mc = document.getElementById('cdMarkChartModal');
+      if (mc && mc.classList.contains('cd-show')) window.cdCloseMarkingChart();
+    }
+  });
+}
+
 })();
 </script>
 <!-- ===== CABINET-DESIGNER-V18-END ===== -->
@@ -18464,61 +19326,116 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div class="input-group" id="hardwareItemsSection">
-            <h2 data-lang-key="hwTitle" style="margin-bottom: 10px; text-align: left;">🧰 आवश्यक सामान (हार्डवेयर/सप्लाई)</h2>
-
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; align-items:flex-end;">
-                <div style="flex:2 1 160px; min-width:140px;">
-                    <label data-lang-key="hwItemNameLabel" style="font-size:0.82em; margin-bottom:3px; display:block;">आइटम का नाम</label>
-                    <input type="text" id="hwItemName" list="hardwareNameSuggestions" data-lang-placeholder-key="hwItemNamePlaceholder" placeholder="जैसे: हिंज, हैंडल, स्क्रू..." style="margin-bottom:0; width:100%;">
-                    <datalist id="hardwareNameSuggestions"></datalist>
-                </div>
-                <div style="flex:1 1 80px; min-width:70px;">
-                    <label data-lang-key="hwQtyLabel" style="font-size:0.82em; margin-bottom:3px; display:block;">मात्रा</label>
-                    <input type="number" id="hwItemQty" step="any" placeholder="0" style="margin-bottom:0; width:100%;">
-                </div>
-                <div style="flex:1 1 90px; min-width:80px;">
-                    <label data-lang-key="hwUnitLabel" style="font-size:0.82em; margin-bottom:3px; display:block;">यूनिट</label>
-                    <select id="hwItemUnit" style="margin-bottom:0; width:100%;">
-                        <option value="pcs" data-lang-key="hwUnitPcs">पीस</option>
-                        <option value="pair" data-lang-key="hwUnitPair">जोड़ी</option>
-                        <option value="box" data-lang-key="hwUnitBox">बॉक्स</option>
-                        <option value="kg" data-lang-key="hwUnitKg">किलो</option>
-                        <option value="ltr" data-lang-key="hwUnitLtr">लीटर</option>
-                        <option value="mtr" data-lang-key="hwUnitMtr">मीटर</option>
-                        <option value="pkt" data-lang-key="hwUnitPkt">पैकेट</option>
-                    </select>
-                </div>
-                <div style="flex:2 1 140px; min-width:120px;">
-                    <label data-lang-key="hwNoteLabel" style="font-size:0.82em; margin-bottom:3px; display:block;">नोट (वैकल्पिक)</label>
-                    <input type="text" id="hwItemNote" data-lang-placeholder-key="hwNotePlaceholder" placeholder="जैसे: सॉफ्ट-क्लोज़" style="margin-bottom:0; width:100%;">
-                </div>
-                <div style="flex:0 0 auto;">
-                    <button onclick="addHardwareItem()" data-lang-key="hwAddBtn" style="white-space:nowrap;">+ जोड़ें</button>
+            <div class="hw-head-bar">
+                <h2 data-lang-key="hwTitle">🧰 आवश्यक सामान (हार्डवेयर/सप्लाई)</h2>
+                <div class="hw-head-actions">
+                    <button type="button" class="hw-act-btn hw-act-print" onclick="printHardwareChart()" title="हार्डवेयर सप्लाई चार्ट प्रिंट / PDF">🖨️ प्रिंट चार्ट</button>
+                    <button type="button" class="hw-act-btn hw-act-wa" onclick="copyHardwareChartText()" title="दुकानदार को भेजने के लिए WhatsApp लिस्ट कॉपी करें">💬 WhatsApp कॉपी</button>
+                    <button type="button" class="hw-act-btn hw-act-clear" onclick="clearManualHardwareItems()" title="सिर्फ़ मैनुअल आइटम हटाएं">🗑️ साफ करें</button>
                 </div>
             </div>
 
-            <div style="overflow-x:auto;">
+            <div class="hw-print-meta" id="hwPrintMeta">
+                <span>📋 हार्डवेयर व सप्लाई खरीद चार्ट</span>
+                <span id="hwPrintDate"></span>
+            </div>
+
+            <div class="hw-kpi-strip" id="hwKpiStrip">
+                <div class="hw-kpi"><div class="hw-kpi-val" id="hwKpiTotal">0</div><div class="hw-kpi-lbl">कुल आइटम</div></div>
+                <div class="hw-kpi hw-kpi-auto"><div class="hw-kpi-val" id="hwKpiAuto">0</div><div class="hw-kpi-lbl">ऑटो (शीट/टेप/ग्लू)</div></div>
+                <div class="hw-kpi hw-kpi-man"><div class="hw-kpi-val" id="hwKpiMan">0</div><div class="hw-kpi-lbl">हार्डवेयर (मैनुअल)</div></div>
+                <div class="hw-kpi hw-kpi-done"><div class="hw-kpi-val" id="hwKpiDone">0</div><div class="hw-kpi-lbl">खरीदे गए ✓</div></div>
+            </div>
+            <div class="hw-prog-wrap" title="खरीदारी प्रगति"><div class="hw-prog-fill" id="hwProgFill"></div></div>
+
+            <div class="hw-presets-box">
+                <div class="hw-presets-lbl">
+                    <span>⚡ जल्दी जोड़ें (कॉमन कारपेंटर सामान पर टैप करें):</span>
+                </div>
+                <div class="hw-presets-row">
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('सॉफ्ट-क्लोज़ हिंज (0mm)','pcs','फुल ओवरले')">+ 0mm हिंज</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('इनसाइड हिंज (16mm)','pcs','इनसाइड डोर')">+ 16mm हिंज</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('180° कॉर्नर हिंज','pcs','कॉर्नर बॉक्स')">+ 180° हिंज</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('टेलिस्कोपिक चैनल','pair','सॉफ्ट-क्लोज़')">+ चैनल (जोड़ी)</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('हैंडल','pcs','')">+ हैंडल</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('प्रोफ़ाइल हैंडल','mtr','एल्युमिनियम')">+ प्रोफ़ाइल</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('वुड स्क्रू (1.5 inch)','box','')">+ स्क्रू बॉक्स</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('अलमारी लॉक','pcs','')">+ लॉक</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('मैग्नेट कैचर','pcs','')">+ मैग्नेट</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('हैंगर रॉड','mtr','ओवल/राउंड')">+ हैंगर रॉड</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('मिनिफिक्स','pcs','')">+ मिनिफिक्स</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('डॉवेल पिन','pkt','')">+ डॉवेल</button>
+                    <button type="button" class="hw-chip" onclick="quickFillHardware('मास्किंग टेप','pcs','')">+ टेप</button>
+                </div>
+            </div>
+
+            <div class="hw-add-card">
+                <div class="hw-add-grid">
+                    <div class="hw-field-name">
+                        <label data-lang-key="hwItemNameLabel">आइटम का नाम</label>
+                        <input type="text" id="hwItemName" list="hardwareNameSuggestions" data-lang-placeholder-key="hwItemNamePlaceholder" placeholder="जैसे: हिंज, हैंडल, स्क्रू..." onkeydown="if(event.key==='Enter'){event.preventDefault();addHardwareItem();}">
+                        <datalist id="hardwareNameSuggestions"></datalist>
+                    </div>
+                    <div>
+                        <label data-lang-key="hwQtyLabel">मात्रा</label>
+                        <input type="number" id="hwItemQty" step="any" min="0" placeholder="1" onkeydown="if(event.key==='Enter'){event.preventDefault();addHardwareItem();}">
+                    </div>
+                    <div>
+                        <label data-lang-key="hwUnitLabel">यूनिट</label>
+                        <select id="hwItemUnit">
+                            <option value="pcs" data-lang-key="hwUnitPcs">पीस</option>
+                            <option value="pair" data-lang-key="hwUnitPair">जोड़ी</option>
+                            <option value="box" data-lang-key="hwUnitBox">बॉक्स</option>
+                            <option value="kg" data-lang-key="hwUnitKg">किलो</option>
+                            <option value="ltr" data-lang-key="hwUnitLtr">लीटर</option>
+                            <option value="mtr" data-lang-key="hwUnitMtr">मीटर</option>
+                            <option value="pkt" data-lang-key="hwUnitPkt">पैकेट</option>
+                        </select>
+                    </div>
+                    <div class="hw-field-note">
+                        <label data-lang-key="hwNoteLabel">नोट (वैकल्पिक)</label>
+                        <input type="text" id="hwItemNote" data-lang-placeholder-key="hwNotePlaceholder" placeholder="जैसे: सॉफ्ट-क्लोज़" onkeydown="if(event.key==='Enter'){event.preventDefault();addHardwareItem();}">
+                    </div>
+                    <div class="hw-field-btn">
+                        <button type="button" class="hw-add-submit" onclick="addHardwareItem()" data-lang-key="hwAddBtn">+ जोड़ें</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hw-filter-bar">
+                <div class="hw-tabs" id="hwFilterTabs">
+                    <button type="button" class="hw-tab hw-on" data-hwfilter="all" onclick="setHardwareFilter('all')">सभी</button>
+                    <button type="button" class="hw-tab" data-hwfilter="auto" onclick="setHardwareFilter('auto')">📦 ऑटो मटेरियल</button>
+                    <button type="button" class="hw-tab" data-hwfilter="manual" onclick="setHardwareFilter('manual')">🔩 हार्डवेयर</button>
+                    <button type="button" class="hw-tab" data-hwfilter="pending" onclick="setHardwareFilter('pending')">⏳ बाकी</button>
+                    <button type="button" class="hw-tab" data-hwfilter="bought" onclick="setHardwareFilter('bought')">✅ लिया गया</button>
+                </div>
+            </div>
+
+            <div class="hw-table-wrap">
             <table id="hardwareItemsTable">
                 <thead>
                     <tr>
+                        <th style="width:34px; text-align:center;" title="खरीदा गया टिक करें">✓</th>
+                        <th style="width:30px; text-align:center;">#</th>
                         <th data-lang-key="hwColItemName">आइटम का नाम</th>
-                        <th data-lang-key="hwColQty">मात्रा</th>
-                        <th data-lang-key="hwColUnit">यूनिट</th>
+                        <th style="text-align:center; width:112px;" data-lang-key="hwColQty">मात्रा</th>
+                        <th style="text-align:center; width:80px;" data-lang-key="hwColUnit">यूनिट</th>
                         <th data-lang-key="hwColNote">नोट</th>
-                        <th class="no-print" data-lang-key="tableRemove">हटाएं</th>
+                        <th class="no-print" style="text-align:center; width:44px;" data-lang-key="tableRemove">हटाएं</th>
                     </tr>
                 </thead>
-                <tbody><tr><td colspan="5" style="text-align:center;color:#999;" data-lang-key="hwEmptyRow">अभी कोई सामान नहीं जोड़ा गया</td></tr></tbody>
+                <tbody><tr><td colspan="7" class="hw-empty-state" data-lang-key="hwEmptyRow">अभी कोई सामान नहीं जोड़ा गया</td></tr></tbody>
             </table>
             </div>
 
-            <details style="margin-top:12px; font-size:0.85em;">
-                <summary data-lang-key="glueCoverageSummary" style="cursor:pointer; color:#555;">⚙️ फेविकोल कवरेज सेटिंग (एडवांस्ड)</summary>
+            <details style="margin-top:12px; font-size:0.84em; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:7px 10px;">
+                <summary data-lang-key="glueCoverageSummary" style="cursor:pointer; color:#334155; font-weight:700;">⚙️ फेविकोल कवरेज सेटिंग (एडवांस्ड)</summary>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
                     <span data-lang-key="glueCoverageText">1 किलो फेविकोल में यह साइज़ की 1 शीट सुनमिका कवर होती है:</span>
                     <input type="number" id="glueCoverageWidth" value="122" step="any" style="width:70px; margin-bottom:0;" onchange="updateGlueCoverageSetting()"> ×
                     <input type="number" id="glueCoverageLength" value="244" step="any" style="width:70px; margin-bottom:0;" onchange="updateGlueCoverageSetting()"> cm
-                    <span data-lang-key="glueCoverageDefaultNote" style="color:#888;">(डिफ़ॉल्ट: 4×8 फीट शीट)</span>
+                    <span data-lang-key="glueCoverageDefaultNote" style="color:#64748b;">(डिफ़ॉल्ट: 4×8 फीट शीट)</span>
                 </div>
             </details>
         </div>
@@ -25671,16 +26588,22 @@ function saveGeneratedOffcuts(materialId) {
             doc.text(getLangString("pdfHardwareSectionTitle"), margin, yPos);
             yPos += 10;
 
-            const hwTableBody = hardwareItems.map(item => [
-                item.name, item.qty, getHardwareUnitLabel(item.unit), item.note || '-'
+            const hwTableBody = hardwareItems.map((item, idx) => [
+                String(idx + 1),
+                item.name + (item.isAuto ? ' (Auto)' : ''),
+                String(item.qty),
+                getHardwareUnitLabel(item.unit),
+                item.note || '-'
             ]);
             doc.autoTable({
                 startY: yPos,
-                head: [[getLangString("pdfHardwareItemNameHeader"), getLangString("pdfHardwareQtyHeader"), getLangString("pdfHardwareUnitHeader"), getLangString("pdfHardwareNoteHeader")]],
+                head: [['#', getLangString("pdfHardwareItemNameHeader"), getLangString("pdfHardwareQtyHeader"), getLangString("pdfHardwareUnitHeader"), getLangString("pdfHardwareNoteHeader")]],
                 body: hwTableBody,
-                theme: 'grid',
-                headStyles: { fillColor: [44, 62, 80], ...(pdfFontName ? {font: pdfFontName} : {}) },
-                styles: { ...(pdfFontName ? {font: pdfFontName} : {}) }
+                theme: 'striped',
+                headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], ...(pdfFontName ? {font: pdfFontName} : {}) },
+                alternateRowStyles: { fillColor: [248, 250, 252] },
+                columnStyles: { 0: { cellWidth: 10, halign: 'center' }, 2: { cellWidth: 20, halign: 'center' }, 3: { cellWidth: 22, halign: 'center' } },
+                styles: { fontSize: 9.5, ...(pdfFontName ? {font: pdfFontName} : {}) }
             });
         }
 
@@ -26141,6 +27064,146 @@ function saveGeneratedOffcuts(materialId) {
         dl.innerHTML = hardwareSuggestions.map(n => `<option value="${String(n).replace(/"/g, '&quot;')}"></option>`).join('');
     }
 
+    let hardwareActiveFilter = 'all';
+
+    function escHwHtml(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getHwUnitBadgeClass(unitVal) {
+        const u = String(unitVal || '').toLowerCase();
+        if (u === 'sheet' || u.includes('शीट') || u.includes('sheet')) return 'hw-unit-sheet';
+        if (u === 'mtr' || u.includes('मीटर') || u.includes('mtr')) return 'hw-unit-mtr';
+        if (u === 'kg' || u === 'ltr' || u.includes('किलो') || u.includes('लीटर')) return 'hw-unit-kg';
+        if (u === 'box' || u === 'pkt' || u.includes('बॉक्स') || u.includes('पैकेट') || u.includes('packet')) return 'hw-unit-box';
+        return 'hw-unit-pcs';
+    }
+
+    function quickFillHardware(name, unit, note) {
+        const nameEl = document.getElementById('hwItemName');
+        const qtyEl = document.getElementById('hwItemQty');
+        const unitEl = document.getElementById('hwItemUnit');
+        const noteEl = document.getElementById('hwItemNote');
+        if (nameEl) nameEl.value = name || '';
+        if (unitEl && unit) unitEl.value = unit;
+        if (noteEl) noteEl.value = note || '';
+        if (qtyEl) {
+            if (!qtyEl.value) qtyEl.value = '1';
+            qtyEl.focus();
+            if (typeof qtyEl.select === 'function') qtyEl.select();
+        }
+    }
+
+    function setHardwareFilter(filterKey) {
+        hardwareActiveFilter = filterKey || 'all';
+        document.querySelectorAll('#hwFilterTabs .hw-tab').forEach(btn => {
+            btn.classList.toggle('hw-on', btn.dataset.hwfilter === hardwareActiveFilter);
+        });
+        renderHardwareList();
+    }
+
+    function stepHardwareQty(id, delta) {
+        const item = hardwareItems.find(h => h.id === id);
+        if (!item || item.isAuto) return;
+        const next = Math.max(0.5, Math.round(((parseFloat(item.qty) || 0) + delta) * 100) / 100);
+        item.qty = next;
+        saveHardwareItemsToStorage();
+        renderHardwareList();
+    }
+
+    function toggleHardwareBought(id, checked) {
+        const item = hardwareItems.find(h => h.id === id);
+        if (!item) return;
+        item.bought = !!checked;
+        if (!item.isAuto) saveHardwareItemsToStorage();
+        renderHardwareList();
+    }
+
+    function clearManualHardwareItems() {
+        const manualCount = hardwareItems.filter(h => !h.isAuto).length;
+        if (manualCount === 0) {
+            showNotification('हटाने के लिए कोई मैनुअल हार्डवेयर आइटम नहीं है।', 'info');
+            return;
+        }
+        hardwareItems = hardwareItems.filter(h => h.isAuto);
+        saveHardwareItemsToStorage();
+        renderHardwareList();
+        showNotification(`✅ ${manualCount} मैनुअल आइटम हटाए गए`, 'success');
+    }
+
+    function printHardwareChart() {
+        const dt = document.getElementById('hwPrintDate');
+        if (dt) dt.textContent = `तारीख: ${new Date().toLocaleDateString('hi-IN')}`;
+        document.body.classList.add('cd-printing-hwchart');
+        const cleanup = () => {
+            document.body.classList.remove('cd-printing-hwchart');
+            window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup);
+        setTimeout(() => {
+            try { window.print(); } catch (e) {}
+            setTimeout(cleanup, 1200);
+        }, 60);
+    }
+
+    function copyHardwareChartText() {
+        if (!hardwareItems.length) {
+            showNotification('लिस्ट खाली है — पहले कोई सामान जोड़ें।', 'warning');
+            return;
+        }
+        const autoItems = hardwareItems.filter(h => h.isAuto);
+        const manItems = hardwareItems.filter(h => !h.isAuto);
+        const lines = ['🧰 हार्डवेयर व सप्लाई खरीद चार्ट', '────────────────────'];
+        if (autoItems.length) {
+            lines.push('\n📦 ऑटो मटेरियल (शीट / टेप / ग्लू):');
+            autoItems.forEach((it, i) => {
+                lines.push(`${it.bought ? '✅' : '▫️'} ${i + 1}. ${it.name} — ${it.qty} ${getHardwareUnitLabel(it.unit)}${it.note ? ' (' + it.note + ')' : ''}`);
+            });
+        }
+        if (manItems.length) {
+            lines.push('\n🔩 हार्डवेयर व सप्लाई:');
+            manItems.forEach((it, i) => {
+                lines.push(`${it.bought ? '✅' : '▫️'} ${i + 1}. ${it.name} — ${it.qty} ${getHardwareUnitLabel(it.unit)}${it.note ? ' (' + it.note + ')' : ''}`);
+            });
+        }
+        const boughtCount = hardwareItems.filter(h => h.bought).length;
+        lines.push(`\nकुल आइटम: ${hardwareItems.length} | खरीदे गए: ${boughtCount}`);
+        const txt = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => {
+                showNotification('✅ हार्डवेयर चार्ट WhatsApp के लिए कॉपी हो गया!', 'success');
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = txt; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); showNotification('✅ हार्डवेयर चार्ट कॉपी हो गया!', 'success'); } catch (e) {}
+                document.body.removeChild(ta);
+            });
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = txt; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showNotification('✅ हार्डवेयर चार्ट कॉपी हो गया!', 'success'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+    }
+
+    function updateHardwareKpis() {
+        const total = hardwareItems.length;
+        const autoN = hardwareItems.filter(h => h.isAuto).length;
+        const manN = total - autoN;
+        const doneN = hardwareItems.filter(h => h.bought).length;
+        const elT = document.getElementById('hwKpiTotal');
+        const elA = document.getElementById('hwKpiAuto');
+        const elM = document.getElementById('hwKpiMan');
+        const elD = document.getElementById('hwKpiDone');
+        const elP = document.getElementById('hwProgFill');
+        if (elT) elT.textContent = String(total);
+        if (elA) elA.textContent = String(autoN);
+        if (elM) elM.textContent = String(manN);
+        if (elD) elD.textContent = String(doneN);
+        if (elP) elP.style.width = total > 0 ? `${Math.round((doneN / total) * 100)}%` : '0%';
+    }
+
     function addHardwareItem() {
         const nameEl = document.getElementById('hwItemName');
         const qtyEl = document.getElementById('hwItemQty');
@@ -26154,7 +27217,7 @@ function saveGeneratedOffcuts(materialId) {
         }
         hardwareItems.push({
             id: 'hw-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-            name: name, qty: qty, unit: unitEl.value, note: noteEl.value.trim(), isAuto: false
+            name: name, qty: qty, unit: unitEl.value, note: noteEl.value.trim(), isAuto: false, bought: false
         });
         saveHardwareSuggestion(name);
         saveHardwareItemsToStorage();
@@ -26172,9 +27235,10 @@ function saveGeneratedOffcuts(materialId) {
     function updateHardwareItemField(id, field, value) {
         const item = hardwareItems.find(h => h.id === id);
         if (!item) return;
-        if (field === 'qty') item.qty = parseFloat(value) || 0;
+        if (field === 'qty') item.qty = Math.max(0, parseFloat(value) || 0);
         else item[field] = value;
-        saveHardwareItemsToStorage();
+        if (!item.isAuto) saveHardwareItemsToStorage();
+        updateHardwareKpis();
     }
 
     // हार्डवेयर आइटम की यूनिट कोड (जैसे 'kg') को मौजूदा भाषा में सही टेक्स्ट में बदलता है।
@@ -26187,30 +27251,72 @@ function saveGeneratedOffcuts(materialId) {
 
     function renderHardwareList() {
         const tbody = document.querySelector('#hardwareItemsTable tbody');
+        updateHardwareKpis();
         if (!tbody) return;
         tbody.innerHTML = '';
-        if (hardwareItems.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#999;">${getLangString('hwEmptyRow')}</td></tr>`;
+
+        const filtered = hardwareItems.filter(it => {
+            if (hardwareActiveFilter === 'auto') return !!it.isAuto;
+            if (hardwareActiveFilter === 'manual') return !it.isAuto;
+            if (hardwareActiveFilter === 'bought') return !!it.bought;
+            if (hardwareActiveFilter === 'pending') return !it.bought;
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            const msg = hardwareItems.length === 0
+                ? getLangString('hwEmptyRow')
+                : 'इस फ़िल्टर में कोई आइटम नहीं है।';
+            tbody.innerHTML = `<tr><td colspan="7" class="hw-empty-state">${msg}</td></tr>`;
             return;
         }
-        hardwareItems.forEach(item => {
+
+        const buildRow = (item, serialNum) => {
             const tr = document.createElement('tr');
-            if (item.isAuto) tr.style.background = '#fff8e1';
+            tr.className = (item.isAuto ? 'hw-row-auto' : 'hw-row-manual') + (item.bought ? ' hw-row-bought' : '');
+            const unitLabel = getHardwareUnitLabel(item.unit);
+            const badgeCls = getHwUnitBadgeClass(item.unit);
             const qtyCell = item.isAuto
-                ? `${item.qty}`
-                : `<input type="number" value="${item.qty}" step="any" style="width:70px; margin-bottom:0;" onchange="updateHardwareItemField('${item.id}','qty',this.value)">`;
+                ? `<span class="hw-qty-auto-val">${escHwHtml(item.qty)}</span>`
+                : `<div class="hw-qty-stepper"><button type="button" onclick="stepHardwareQty('${escHwHtml(item.id)}', -1)">−</button><input type="number" value="${escHwHtml(item.qty)}" step="any" min="0" onchange="updateHardwareItemField('${escHwHtml(item.id)}','qty',this.value)"><button type="button" onclick="stepHardwareQty('${escHwHtml(item.id)}', 1)">+</button></div>`;
+            const noteCell = item.isAuto
+                ? `<span style="color:#475569;font-size:0.86em;">${escHwHtml(item.note || '—')}</span>`
+                : `<input type="text" class="hw-note-inp" value="${escHwHtml(item.note || '')}" placeholder="नोट जोड़ें..." onchange="updateHardwareItemField('${escHwHtml(item.id)}','note',this.value)">`;
             const removeCell = item.isAuto
-                ? ''
-                : `<button onclick="removeHardwareItem('${item.id}')" class="no-print" style="background:#e74c3c;color:#fff;border:none;border-radius:4px;padding:4px 10px;cursor:pointer;">✕</button>`;
+                ? `<span style="color:#94a3b8;font-size:0.78em;">—</span>`
+                : `<button type="button" class="hw-del-btn" onclick="removeHardwareItem('${escHwHtml(item.id)}')" title="हटाएं">✕</button>`;
             tr.innerHTML = `
-                <td>${item.name}${item.isAuto ? ` <small style="color:#e67e22;">${getLangString('hwAutoTag')}</small>` : ''}</td>
+                <td style="text-align:center;"><input type="checkbox" class="hw-check" ${item.bought ? 'checked' : ''} onchange="toggleHardwareBought('${escHwHtml(item.id)}', this.checked)"></td>
+                <td class="hw-num">${serialNum}</td>
+                <td><span class="hw-item-title">${escHwHtml(item.name)}</span>${item.isAuto ? `<span class="hw-badge-auto">ऑटो</span>` : `<span class="hw-badge-man">हार्डवेयर</span>`}</td>
                 <td style="text-align:center;">${qtyCell}</td>
-                <td style="text-align:center;">${getHardwareUnitLabel(item.unit)}</td>
-                <td>${item.note || ''}</td>
+                <td style="text-align:center;"><span class="hw-unit-pill ${badgeCls}">${escHwHtml(unitLabel)}</span></td>
+                <td>${noteCell}</td>
                 <td class="no-print" style="text-align:center;">${removeCell}</td>
             `;
-            tbody.appendChild(tr);
-        });
+            return tr;
+        };
+
+        const autoList = filtered.filter(i => i.isAuto);
+        const manList = filtered.filter(i => !i.isAuto);
+        const showGroups = (hardwareActiveFilter === 'all' && autoList.length > 0 && manList.length > 0);
+        let serial = 1;
+
+        if (showGroups) {
+            const g1 = document.createElement('tr');
+            g1.className = 'hw-group-row';
+            g1.innerHTML = `<td colspan="7">📦 ऑटो-कैल्कुलेटेड मटेरियल (${autoList.length})</td>`;
+            tbody.appendChild(g1);
+            autoList.forEach(item => tbody.appendChild(buildRow(item, serial++)));
+
+            const g2 = document.createElement('tr');
+            g2.className = 'hw-group-row';
+            g2.innerHTML = `<td colspan="7">🔩 हार्डवेयर व सप्लाई (${manList.length})</td>`;
+            tbody.appendChild(g2);
+            manList.forEach(item => tbody.appendChild(buildRow(item, serial++)));
+        } else {
+            filtered.forEach(item => tbody.appendChild(buildRow(item, serial++)));
+        }
     }
 
     function updateGlueCoverageSetting() {
@@ -26307,20 +27413,27 @@ function saveGeneratedOffcuts(materialId) {
         if (hardwareItems.length === 0) return;
         const wrap = document.createElement('div');
         wrap.style.marginTop = '20px';
-        wrap.style.paddingTop = '10px';
-        wrap.style.borderTop = '2px solid #ddd';
+        wrap.style.paddingTop = '12px';
+        wrap.style.borderTop = '2px solid #0f766e';
         const heading = document.createElement('h3');
         heading.textContent = getLangString('hwTitle');
+        heading.style.margin = '0 0 8px 0';
+        heading.style.color = '#0f172a';
         wrap.appendChild(heading);
         const table = document.createElement('table');
-        table.innerHTML = `<thead><tr><th>${getLangString('hwColItemName')}</th><th>${getLangString('hwColQty')}</th><th>${getLangString('hwColUnit')}</th><th>${getLangString('hwColNote')}</th></tr></thead>`;
+        table.style.width = '100%';
+        table.style.borderCollapse = 'collapse';
+        table.style.fontSize = '0.88em';
+        table.innerHTML = `<thead><tr style="background:#0f172a;color:#fff;"><th style="padding:6px 8px;border:1px solid #cbd5e1;width:30px;text-align:center;">#</th><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">${getLangString('hwColItemName')}</th><th style="padding:6px 8px;border:1px solid #cbd5e1;width:72px;text-align:center;">${getLangString('hwColQty')}</th><th style="padding:6px 8px;border:1px solid #cbd5e1;width:82px;text-align:center;">${getLangString('hwColUnit')}</th><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">${getLangString('hwColNote')}</th></tr></thead>`;
         const tbody = document.createElement('tbody');
-        hardwareItems.forEach(item => {
+        hardwareItems.forEach((item, idx) => {
             const row = tbody.insertRow();
-            row.insertCell().textContent = item.name;
-            row.insertCell().textContent = item.qty;
-            row.insertCell().textContent = getHardwareUnitLabel(item.unit);
-            row.insertCell().textContent = item.note || '';
+            row.style.background = item.isAuto ? '#fffbeb' : (idx % 2 === 1 ? '#f8fafc' : '#ffffff');
+            const c0 = row.insertCell(); c0.textContent = String(idx + 1); c0.style.cssText = 'padding:5px 8px;border:1px solid #cbd5e1;text-align:center;font-weight:700;color:#64748b;';
+            const c1 = row.insertCell(); c1.textContent = item.name + (item.isAuto ? ' (ऑटो)' : ''); c1.style.cssText = 'padding:5px 8px;border:1px solid #cbd5e1;font-weight:700;color:#0f172a;';
+            const c2 = row.insertCell(); c2.textContent = item.qty; c2.style.cssText = 'padding:5px 8px;border:1px solid #cbd5e1;text-align:center;font-weight:800;';
+            const c3 = row.insertCell(); c3.textContent = getHardwareUnitLabel(item.unit); c3.style.cssText = 'padding:5px 8px;border:1px solid #cbd5e1;text-align:center;';
+            const c4 = row.insertCell(); c4.textContent = item.note || '—'; c4.style.cssText = 'padding:5px 8px;border:1px solid #cbd5e1;color:#475569;';
         });
         table.appendChild(tbody);
         wrap.appendChild(table);
@@ -31865,11 +32978,16 @@ function registerPWA(){
   function sync3dFsButtons() {
     const fsBtn = document.getElementById('cd3dFsBtn');
     if (fsBtn) fsBtn.textContent = st.isFullscreen ? '✕ बंद करें' : '⛶ फुल स्क्रीन';
+    const isOpen = st.openTarget > 0.35;
     const openBtn = document.getElementById('cd3dFsOpenBtn');
     if (openBtn) {
-      const isOpen = st.openTarget > 0.35;
       openBtn.classList.toggle('cd-on', isOpen);
       openBtn.textContent = isOpen ? '🚪 बंद' : '🚪 खोलें';
+    }
+    const cOpenBtn = document.getElementById('cd3dClientOpenBtn');
+    if (cOpenBtn) {
+      cOpenBtn.classList.toggle('cd-on', isOpen);
+      cOpenBtn.textContent = isOpen ? '🚪 दरवाज़े बंद करें' : '🚪 दरवाज़े खोलें';
     }
     const expBtn = document.getElementById('cd3dFsExpBtn');
     if (expBtn) {
@@ -31882,13 +33000,53 @@ function registerPWA(){
     document.querySelectorAll('#cd3dFsBar button[data-fs3dcam]').forEach(b => {
       b.classList.toggle('cd-on', b.dataset.fs3dcam === (st.lastCamPreset || 'iso'));
     });
+    const curFinish = (document.getElementById('cdDoorFinish')?.value) || st.finishKey || 'teak';
+    document.querySelectorAll('#cd3dClientBar .cd-3d-client-swatch').forEach(b => {
+      b.classList.toggle('cd-on', b.dataset.cfinish === curFinish);
+    });
+    document.querySelectorAll('#cd3dClientBar .cd-3d-client-btn[data-ccam]').forEach(b => {
+      b.classList.toggle('cd-on', b.dataset.ccam === (st.lastCamPreset || 'iso'));
+    });
+    const cTitle = document.getElementById('cd3dClientTitle');
+    if (cTitle) {
+      const pm = (typeof window.cdGetProjectMeta === 'function') ? window.cdGetProjectMeta() : {};
+      const titleTxt = String(pm.projectName || pm.clientName || '').trim();
+      cTitle.textContent = titleTxt;
+      cTitle.classList.toggle('cd-has-name', !!titleTxt);
+    }
   }
+
+  window.cdToggle3dClientMode = function(forceState) {
+    const wrap = document.getElementById('cd3dWrap');
+    if (!wrap) return;
+    const next = (typeof forceState === 'boolean') ? forceState : !st.isClientMode;
+    st.isClientMode = next;
+    wrap.classList.toggle('cd-3d-client-mode', next);
+    if (next) {
+      if (st.asmMode && typeof window.cdToggle3dAssembly === 'function') window.cdToggle3dAssembly(false);
+      if (st.expTarget > 0 && typeof window.cdSet3dExplode === 'function') window.cdSet3dExplode(0);
+      if (!st.isFullscreen) {
+        window.cdToggle3dFullscreen(true);
+      } else {
+        const refit = () => { resize3d(); applyCameraPreset(st.lastCamPreset || 'iso'); };
+        requestAnimationFrame(refit);
+        window.setTimeout(refit, 100);
+      }
+    } else if (st.isFullscreen) {
+      window.cdToggle3dFullscreen(false);
+    }
+    sync3dFsButtons();
+  };
 
   window.cdToggle3dFullscreen = function(forceState, opts) {
     const wrap = document.getElementById('cd3dWrap');
     if (!wrap) return;
     const next = (typeof forceState === 'boolean') ? forceState : !st.isFullscreen;
     const preserveStageFs = !!(opts && opts.preserveStageFs);
+    if (!next && st.isClientMode) {
+      st.isClientMode = false;
+      wrap.classList.remove('cd-3d-client-mode');
+    }
     if (next === st.isFullscreen && wrap.classList.contains('cd-3d-fullscreen') === next && !(next && preserveStageFs)) return;
     if (next && !preserveStageFs && typeof window.cdToggle2dFullscreen === 'function') {
       window.cdToggle2dFullscreen(false, { preserveStageFs: true });
@@ -31921,8 +33079,9 @@ function registerPWA(){
       }
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && st.isFullscreen) {
-        window.cdToggle3dFullscreen(false);
+      if (e.key === 'Escape' && (st.isClientMode || st.isFullscreen)) {
+        if (st.isClientMode) window.cdToggle3dClientMode(false);
+        else window.cdToggle3dFullscreen(false);
       }
     });
   }
