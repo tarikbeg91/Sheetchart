@@ -955,6 +955,22 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
 .cd-edge-btn { padding:0; height:16px; font-size:.6em; font-weight:bold; border:1px solid #ccc; background:#f0f0f0; color:#555; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center; transition:all .15s; }
 .cd-edge-btn:hover { background:#e0e0e0; }
 .cd-edge-btn.cd-on { background:#4A90E2; color:#fff; border-color:#357ABD; }
+.cd-mica-bar { background:#fff7ed; border:1.5px solid #fdba74; border-radius:9px; padding:9px 10px; margin:8px 0 10px; display:flex; flex-direction:column; gap:7px; font-size:0.8em; }
+.cd-mica-bar-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.cd-mica-bar-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:7px; align-items:end; }
+.cd-mica-bar label { display:block; font-size:0.88em; font-weight:800; color:#9a3412; margin-bottom:2px; }
+.cd-mica-bar select { width:100%; padding:5px 7px; border:1px solid #f59e0b; border-radius:6px; background:#fff; color:#0f172a; font-size:0.95em; font-weight:600; font-family:inherit; margin:0; box-sizing:border-box; }
+.cd-mica-act { border:none; border-radius:6px; padding:6px 10px; font-size:0.92em; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.cd-mica-act-apply { background:#ea580c; color:#fff; }
+.cd-mica-act-clr { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
+.cd-mica-badge { font-size:0.86em; font-weight:700; color:#0f766e; background:#ccfbf1; border:1px solid #5eead4; border-radius:999px; padding:2px 9px; }
+.cd-mica-group { display:inline-flex; gap:3px; justify-content:center; align-items:center; }
+.cd-mica-btn { min-width:29px; height:22px; padding:0 4px; font-size:0.72em; font-weight:800; border-radius:5px; cursor:pointer; border:1.5px solid #cbd5e1; background:#f1f5f9; color:#64748b; display:inline-flex; align-items:center; justify-content:center; transition:all .12s; touch-action:manipulation; }
+.cd-mica-btn.cd-m-outer { background:#f59e0b; color:#ffffff; border-color:#b45309; }
+.cd-mica-btn.cd-m-inner { background:#0f766e; color:#ffffff; border-color:#0f5132; }
+.cd-mica-btn.cd-m-custom { background:#2563eb; color:#ffffff; border-color:#1e40af; }
+.cd-mica-legend { font-size:0.8em; color:#475569; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.cd-mica-dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:3px; vertical-align:middle; }
 .cd-del-btn { background:#e74c3c; color:#fff; border:none; border-radius:4px; width:24px; height:24px; cursor:pointer; font-size:.85em; display:flex; align-items:center; justify-content:center; margin:0 auto; }
 .cd-del-btn:hover { background:#c0392b; }
 .cd-add-row-btn { width:100%; margin-top:8px; padding:8px; background:#eaf4ff; border:1px dashed #4A90E2; color:#2980b9; border-radius:6px; font-weight:600; cursor:pointer; font-size:.9em; }
@@ -2999,8 +3015,44 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
         <div id="cdEstimateSummary" style="margin-top:8px;"></div>
       </div>
 
+      <div id="cdAutoMicaBar" class="cd-mica-bar">
+        <div class="cd-mica-bar-head">
+          <b style="color:#9a3412;">🎨 ऑटो सनमाइका नियम (T = बाहर / साइड-1 • B = अंदर / साइड-2)</b>
+          <span id="cdMicaSummaryBadge" class="cd-mica-badge">तैयार</span>
+        </div>
+        <div class="cd-mica-bar-grid">
+          <div>
+            <label>बाहर वाला सनमाइका (Design):</label>
+            <select id="cdAutoMicaOuter" onchange="cdSaveMicaPrefs(); cdApplyAutoSunmica(true);"></select>
+          </div>
+          <div>
+            <label>अंदर वाला सनमाइका (Liner):</label>
+            <select id="cdAutoMicaInner" onchange="cdSaveMicaPrefs(); cdApplyAutoSunmica(true);"></select>
+          </div>
+          <div>
+            <label>सिंगल अलमारी खुली साइड:</label>
+            <select id="cdAutoMicaSideMode" onchange="cdSaveMicaPrefs(); cdApplyAutoSunmica(true);">
+              <option value="both">दोनों साइड खुली (2 तरफ़)</option>
+              <option value="left">सिर्फ़ बाईं खुली (दाईं दीवार)</option>
+              <option value="right">सिर्फ़ दाईं खुली (बाईं दीवार)</option>
+              <option value="none">दोनों दीवार / बंद (अंदर 1 तरफ़)</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="cd-mica-act cd-mica-act-apply" onclick="cdApplyAutoSunmica(true)" title="सभी पुर्ज़ों पर नियम के हिसाब से T/B लगाएँ">✨ नियम लागू करें</button>
+            <button type="button" class="cd-mica-act cd-mica-act-clr" onclick="cdClearAllPartMica()" title="सभी पुर्ज़ों से T/B सनमाइका हटाएँ">✕ सब हटाएँ</button>
+          </div>
+        </div>
+        <div class="cd-mica-legend">
+          <span><i class="cd-mica-dot" style="background:#f59e0b;"></i><b>बा</b> = बाहर</span>
+          <span><i class="cd-mica-dot" style="background:#0f766e;"></i><b>अं</b> = अंदर</span>
+          <span><i class="cd-mica-dot" style="background:#e2e8f0;border:1px solid #94a3b8;"></i><b>—</b> = खाली</span>
+          <span>| किसी भी पुर्ज़े के <b>T</b> या <b>B</b> बटन पर टैप करके बदलें या हटाएँ</span>
+        </div>
+      </div>
+
       <div class="cd-legend">
-        💡 <b>टिप:</b> किसी भी सेल पर क्लिक करके सीधे बदलें। एज टेप L1/L2/W1/W2 पर टैप करके चालू/बंद करें।
+        💡 <b>टिप:</b> किसी भी सेल पर क्लिक करके सीधे बदलें। एज टेप L1/L2/W1/W2 और सनमाइका T/B पर टैप करके चालू/बंद या अलग-अलग करें।
       </div>
       <div class="cd-parts-wrap">
         <table class="cd-parts-table">
@@ -3008,11 +3060,12 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             <tr>
               <th style="width:26px;">#</th>
               <th>नाम</th>
-              <th style="width:70px;">चौड़ाई</th>
-              <th style="width:70px;">लंबाई</th>
-              <th style="width:50px;">संख्या</th>
-              <th style="width:56px; text-align:center;">एज टेप</th>
-              <th style="width:30px;"></th>
+              <th style="width:66px;">चौड़ाई</th>
+              <th style="width:66px;">लंबाई</th>
+              <th style="width:46px;">संख्या</th>
+              <th style="width:52px; text-align:center;">एज टेप</th>
+              <th style="width:68px; text-align:center;" title="T = बाहर / साइड-1, B = अंदर / साइड-2">सनमाइका T/B</th>
+              <th style="width:28px;"></th>
             </tr>
           </thead>
           <tbody id="cdPartsBody"></tbody>
@@ -13113,7 +13166,9 @@ window.cdGenerate = function() {
       projectMeta: cdGetProjectMeta()
     };
     cdLastParts = allParts;
-    cdOriginalParts = JSON.parse(JSON.stringify(allParts));
+    if (typeof window.cdPopulateAutoMicaDropdowns === 'function') window.cdPopulateAutoMicaDropdowns();
+    if (typeof window.cdApplyAutoSunmica === 'function') window.cdApplyAutoSunmica(false);
+    cdOriginalParts = JSON.parse(JSON.stringify(cdLastParts));
     cdRenderPartsTable();
     cdRenderHardware();
     cdDrawSvgPreview();
@@ -13294,6 +13349,8 @@ window.cdGenerate = function() {
     }
   }
   cdOriginalParts = JSON.parse(JSON.stringify(cdLastParts));
+  if (typeof window.cdPopulateAutoMicaDropdowns === 'function') window.cdPopulateAutoMicaDropdowns();
+  if (typeof window.cdApplyAutoSunmica === 'function') window.cdApplyAutoSunmica(false);
   cdRenderPartsTable();
   cdRenderHardware();
   cdDrawSvgPreview();
@@ -13793,11 +13850,18 @@ function cdRenderPartsTable() {
   let total = 0;
 
   if (cdLastParts.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;padding:20px;">कोई पुर्ज़ा नहीं</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#999;padding:20px;">कोई पुर्ज़ा नहीं</td></tr>';
     tfoot.innerHTML = '';
     document.getElementById('cdPartCount').textContent = '(0 पुर्ज़े)';
+    if (typeof window.cdUpdateMicaSummary === 'function') window.cdUpdateMicaSummary();
     return;
   }
+
+  const micaBtnMeta = (val, sideLbl) => {
+    if (val === 'outer') return { cls: 'cd-m-outer', txt: sideLbl + ':बा', ttl: `${sideLbl}: बाहर वाला सनमाइका (टैप करके बदलें)` };
+    if (val === 'inner') return { cls: 'cd-m-inner', txt: sideLbl + ':अं', ttl: `${sideLbl}: अंदर वाला सनमाइका (टैप करके बदलें)` };
+    return { cls: '', txt: sideLbl + ':—', ttl: `${sideLbl}: खाली / नहीं लगाना (टैप करके लगाएँ)` };
+  };
 
   cdLastParts.forEach((p, i) => {
     total += p.qty;
@@ -13842,6 +13906,19 @@ function cdRenderPartsTable() {
     });
     tdE.appendChild(eGroup); tr.appendChild(tdE);
 
+    const tdM = document.createElement('td'); tdM.style.textAlign = 'center';
+    const mGroup = document.createElement('div'); mGroup.className = 'cd-mica-group';
+    const mT = micaBtnMeta(p.sunmicaT || '', 'T');
+    const bT = document.createElement('button');
+    bT.type = 'button'; bT.className = 'cd-mica-btn ' + mT.cls; bT.textContent = mT.txt; bT.title = mT.ttl;
+    bT.onclick = function() { window.cdTogglePartMica(i, 'T'); };
+    const mB = micaBtnMeta(p.sunmicaB || '', 'B');
+    const bB = document.createElement('button');
+    bB.type = 'button'; bB.className = 'cd-mica-btn ' + mB.cls; bB.textContent = mB.txt; bB.title = mB.ttl;
+    bB.onclick = function() { window.cdTogglePartMica(i, 'B'); };
+    mGroup.appendChild(bT); mGroup.appendChild(bB);
+    tdM.appendChild(mGroup); tr.appendChild(tdM);
+
     const tdDel = document.createElement('td');
     const delBtn = document.createElement('button');
     delBtn.type = 'button'; delBtn.className = 'cd-del-btn'; delBtn.innerHTML = '✕';
@@ -13855,8 +13932,9 @@ function cdRenderPartsTable() {
     tbody.appendChild(tr);
   });
 
-  tfoot.innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="2"></td></tr>';
+  tfoot.innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="3"></td></tr>';
   document.getElementById('cdPartCount').textContent = '(' + cdLastParts.length + ' प्रकार, कुल ' + total + ' पीस)';
+  if (typeof window.cdUpdateMicaSummary === 'function') window.cdUpdateMicaSummary();
 }
 
 function cdUpdateCopyTextArea() {
@@ -13883,7 +13961,13 @@ function cdUpdateCopyTextArea() {
     const DL = cfg._doorLayout;
     header = `${projLine}दरवाज़ा व चौखट ${cdRoundUnit(DL.W)}×${cdRoundUnit(DL.H)} ${u} | पल्ला: ${cdRoundUnit(DL.leafW)}×${cdRoundUnit(DL.leafH)}×${cdRoundUnit(DL.doorThick)} ${u} | ${DL.sheetMm}mm शीट: ${cdRoundUnit(DL.sheetW)}×${cdRoundUnit(DL.sheetH)} ${u} | चपटी ${cdRoundUnit(DL.chaptiW)}${u} + फ्रेम ${cdRoundUnit(DL.sidePattiW)}/${cdRoundUnit(DL.midPattiW)}${u}\n`;
   }
-  const lines = cdLastParts.map((p, i) => `${i + 1}. ${p.name}: ${p.width} × ${p.length} ${u} × ${p.qty}${p.edges ? ' (टेप ' + p.edges + ')' : ''}${p.material && String(p.material).includes('दरवाज़ा फ्रेम') ? ' [18mm ब्लॉकबोर्ड]' : (p.material && String(p.material).includes('अलग प्लिंथ') ? ' [अलग शीट: ब्लॉकबोर्ड]' : '')}`);
+  const fmtMicaTag = (p) => {
+    const t = p.sunmicaT ? (p.sunmicaT === 'outer' ? 'बा' : 'अं') : '';
+    const b = p.sunmicaB ? (p.sunmicaB === 'outer' ? 'बा' : 'अं') : '';
+    if (!t && !b) return '';
+    return ` [माइका: ${[t ? 'T:' + t : '', b ? 'B:' + b : ''].filter(Boolean).join(',')}]`;
+  };
+  const lines = cdLastParts.map((p, i) => `${i + 1}. ${p.name}: ${p.width} × ${p.length} ${u} × ${p.qty}${p.edges ? ' (टेप ' + p.edges + ')' : ''}${fmtMicaTag(p)}${p.material && String(p.material).includes('दरवाज़ा फ्रेम') ? ' [18mm ब्लॉकबोर्ड]' : (p.material && String(p.material).includes('अलग प्लिंथ') ? ' [अलग शीट: ब्लॉकबोर्ड]' : '')}`);
   const hwText = document.getElementById('cdHardwareList')?.innerText?.replace(/\n+/g, ', ') || '';
   const est = cfg._lastEstimate || cdComputeEstimateMetrics(cfg, cdLastParts);
   const estLine = est ? `\nमाप (W×H): ${Number(est.frontWft.toFixed(2))}×${Number(est.frontHft.toFixed(2))} ft = ${est.billableFrontSqFt.toFixed(2)} Sq.Ft | शीट/बोर्ड: ${est.mainSqFt.toFixed(1)} Sq.Ft (~${est.mainSheets} शीट)` + (est.doorCoreSqFt > 0 ? `, 18mm ब्लॉकबोर्ड फ्रेम ${est.doorCoreSqFt.toFixed(1)} Sq.Ft (~${est.doorCoreSheets} शीट)` : '') + (est.plinthSqFt > 0 ? `, अलग प्लिंथ ${est.plinthSqFt.toFixed(1)} Sq.Ft (~${est.plinthSheets} शीट)` : '') + (est.backSqFt > 0 ? `, बैक ${est.backSqFt.toFixed(1)} Sq.Ft` : '') + (est.grandTotal > 0 ? ` | कुल अनुमान: ₹${est.grandTotal.toLocaleString('en-IN')}` : '') : '';
@@ -13894,7 +13978,7 @@ function cdUpdateTotal() {
   let total = 0;
   cdLastParts.forEach(p => total += p.qty);
   document.getElementById('cdPartCount').textContent = '(' + cdLastParts.length + ' प्रकार, कुल ' + total + ' पीस)';
-  document.getElementById('cdPartsFoot').innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="2"></td></tr>';
+  document.getElementById('cdPartsFoot').innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="3"></td></tr>';
   cdRenderHardware();
   cdUpdateCopyTextArea();
 }
@@ -18110,6 +18194,13 @@ window.cdSendToLayout = function() {
 
   if (typeof window.addCabinetPartsDirect === 'function') {
     const rlCur = cdCurrentCfg && cdCurrentCfg._radiusLayout;
+    const outerSelId = parseInt(document.getElementById('cdAutoMicaOuter')?.value || '') || null;
+    const innerSelId = parseInt(document.getElementById('cdAutoMicaInner')?.value || '') || null;
+    const resolveMicaId = (slot) => {
+      if (slot === 'outer') return outerSelId;
+      if (slot === 'inner') return innerSelId;
+      return null;
+    };
     const added = window.addCabinetPartsDirect(cdLastParts.map(p => {
       let autoShape = p.shape ? JSON.parse(JSON.stringify(p.shape)) : null;
       if (!autoShape && rlCur && p.name && p.name.includes('मेन सब-टॉप')) {
@@ -18130,6 +18221,8 @@ window.cdSendToLayout = function() {
         edges: p.edges || '',
         materialId: resolvePartMatId(p),
         materialLabel: p.material || '',
+        sunmicaTop: resolveMicaId(p.sunmicaT),
+        sunmicaBottom: resolveMicaId(p.sunmicaB),
         shape: autoShape
       };
     }));
@@ -18269,6 +18362,273 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+// ===== Auto Sunmica (T/B) Rule Engine — Exact Carpenter Rules =====
+const CD_MICA_PREF_KEY = 'sheetchart_cd_mica_prefs_v1';
+
+function cdLoadMicaPrefs() {
+  try {
+    const raw = localStorage.getItem(CD_MICA_PREF_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) { return {}; }
+}
+
+window.cdSaveMicaPrefs = function() {
+  try {
+    const prefs = {
+      outerId: document.getElementById('cdAutoMicaOuter')?.value || '',
+      innerId: document.getElementById('cdAutoMicaInner')?.value || '',
+      sideMode: document.getElementById('cdAutoMicaSideMode')?.value || 'both'
+    };
+    localStorage.setItem(CD_MICA_PREF_KEY, JSON.stringify(prefs));
+  } catch (e) {}
+};
+
+window.cdPopulateAutoMicaDropdowns = function() {
+  const outerEl = document.getElementById('cdAutoMicaOuter');
+  const innerEl = document.getElementById('cdAutoMicaInner');
+  const sideEl = document.getElementById('cdAutoMicaSideMode');
+  if (!outerEl || !innerEl) return;
+  const prefs = cdLoadMicaPrefs();
+  const prevOuter = outerEl.value || prefs.outerId || '';
+  const prevInner = innerEl.value || prefs.innerId || '';
+  const mats = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : [];
+  const fill = (el, val) => {
+    el.innerHTML = '';
+    const optNone = document.createElement('option');
+    optNone.value = ''; optNone.textContent = '— खाली / नहीं लगाना —';
+    el.appendChild(optNone);
+    mats.forEach(m => {
+      if (!m) return;
+      const opt = document.createElement('option');
+      opt.value = String(m.id);
+      opt.textContent = `${m.name} (${m.thickness}mm)`;
+      el.appendChild(opt);
+    });
+    if (val && el.querySelector(`option[value="${val}"]`)) el.value = String(val);
+    else el.value = '';
+  };
+  fill(outerEl, prevOuter);
+  fill(innerEl, prevInner);
+  if (sideEl && prefs.sideMode && ['both', 'left', 'right', 'none'].includes(prefs.sideMode)) {
+    sideEl.value = prefs.sideMode;
+  }
+};
+
+function cdGetExposedEdgeMap(cfg) {
+  const res = { singleMode: 'both', modExposed: {} };
+  const sideEl = document.getElementById('cdAutoMicaSideMode');
+  res.singleMode = (sideEl && sideEl.value) ? sideEl.value : 'both';
+  if (!cfg || !cfg.isModuleMode || !Array.isArray(cfg.modules)) return res;
+
+  const mods = cfg.modules;
+  const shape = (cfg.roomCfg && cfg.roomCfg.shape) || 'straight';
+  let c1On = false, c2On = false;
+  if (shape !== 'straight' && typeof cdGetRoomLayoutMetrics === 'function') {
+    try {
+      const rl = cdGetRoomLayoutMetrics(cfg.roomCfg, mods);
+      const boxes = (rl && Array.isArray(rl.cornerBoxes)) ? rl.cornerBoxes : [];
+      c1On = boxes.some(b => b.id === 'C1');
+      c2On = boxes.some(b => b.id === 'C2');
+    } catch (e) {}
+  }
+
+  // Group module indices by wall so we know exact outer free ends vs inner joints
+  const byWall = { A: [], B: [], C: [] };
+  mods.forEach((m, idx) => {
+    const w = (shape === 'straight') ? 'A' : (m.wall || 'A');
+    if (!byWall[w]) byWall[w] = [];
+    byWall[w].push(idx);
+  });
+
+  if (shape === 'straight') {
+    const list = byWall.A;
+    list.forEach((mIdx, pos) => {
+      const isFirst = pos === 0;
+      const isLast = pos === list.length - 1;
+      const allowL = (res.singleMode === 'both' || res.singleMode === 'left');
+      const allowR = (res.singleMode === 'both' || res.singleMode === 'right');
+      res.modExposed[mIdx] = {
+        left: isFirst && allowL,
+        right: isLast && allowR
+      };
+    });
+  } else {
+    // Wall A: right end joins C1 if c1On
+    byWall.A.forEach((mIdx, pos) => {
+      res.modExposed[mIdx] = {
+        left: (pos === 0),
+        right: (pos === byWall.A.length - 1 && !c1On)
+      };
+    });
+    // Wall B: left joins C1 if c1On, right joins C2 if c2On
+    byWall.B.forEach((mIdx, pos) => {
+      res.modExposed[mIdx] = {
+        left: (pos === 0 && !c1On),
+        right: (pos === byWall.B.length - 1 && !c2On)
+      };
+    });
+    // Wall C: left joins C2 if c2On, right is free room end
+    byWall.C.forEach((mIdx, pos) => {
+      res.modExposed[mIdx] = {
+        left: (pos === 0 && !c2On),
+        right: (pos === byWall.C.length - 1)
+      };
+    });
+  }
+  return res;
+}
+
+function cdClassifyPartSunmica(p, cfg, exposedMap) {
+  const name = String(p.name || '').trim();
+  const uFac = cdUnitFactorToCm();
+  const minCm = Math.min(parseFloat(p.width) || 0, parseFloat(p.length) || 0) * uFac;
+
+  // Detect module height & loft presence for the 160cm Top rule
+  let targetMod = cfg;
+  let modIdx = (typeof p.modIdx === 'number' && p.modIdx >= 0) ? p.modIdx : -1;
+  if (modIdx < 0) {
+    const mm = name.match(/\bM(\d+)\b/);
+    if (mm) modIdx = parseInt(mm[1], 10) - 1;
+  }
+  if (cfg && cfg.isModuleMode && Array.isArray(cfg.modules) && modIdx >= 0 && cfg.modules[modIdx]) {
+    targetMod = cfg.modules[modIdx];
+  }
+  const hasRoomLoft = !!(cfg && cfg._roomLoftPlan && cfg._roomLoftPlan.enabled);
+  const hasModLoft = !!(targetMod && targetMod.isLoftMode);
+  const hasAnyLoft = hasRoomLoft || hasModLoft;
+  const cabHeightCm = ((parseFloat(targetMod && targetMod.H) || parseFloat(cfg && cfg.H) || 0) * uFac);
+
+  // 1. Drawer parts (check BEFORE generic front/side/bottom!)
+  if (name.includes('दराज़') || name.includes('ड्रॉअर') || name.toLowerCase().includes('drawer')) {
+    if (name.includes('बॉटम') || name.includes('तला')) {
+      return { T: 'inner', B: '' }; // 1 side
+    }
+    if (name.includes('बैक') || name.includes('पीछे') || name.includes('अंदर का फ्रंट')) {
+      return { T: 'inner', B: '' }; // Drawer front-inner & back 2 pcs -> 1 side
+    }
+    if (name.includes('हिंज L-पट्टी')) {
+      return minCm <= 2.8 ? { T: 'outer', B: 'inner' } : { T: 'outer', B: '' };
+    }
+    if (name.includes('साइड') || name.includes('डिवाइडर')) {
+      return { T: 'inner', B: 'inner' }; // Drawer inside sides -> 2 side
+    }
+    if (name.includes('माथा') || name.includes('फ्रंट')) {
+      return { T: 'outer', B: 'inner' }; // Drawer matha -> 2 side
+    }
+    return { T: 'inner', B: 'inner' };
+  }
+
+  // 2. Doors (Main, Loft, Corner 180°)
+  if (name.includes('दरवाज़ा') || name.includes('डोर') || name.includes('पल्ला') || name.toLowerCase().includes('door')) {
+    return { T: 'outer', B: 'inner' }; // 2 side
+  }
+
+  // 3. Back panel
+  if (name.includes('बैक') || name.toLowerCase().includes('back')) {
+    return { T: 'inner', B: '' }; // 1 side
+  }
+
+  // 4. Shelf & Partition (incl. Separator, Corner L-shelf, Hanger top shelf)
+  if (name.includes('शेल्फ़') || name.includes('शेल्फ') || name.includes('पार्टीशन') || name.includes('सेपरेटर') || name.includes('डिवाइडर')) {
+    return { T: 'inner', B: 'inner' }; // 2 side
+  }
+
+  // 5. Rail / Patti / Skirting / Face-frame patti (5cm / rail -> 1 side, 2cm -> 2 side)
+  if (name.includes('रेल') || name.includes('पट्टी') || name.includes('स्कर्टिंग') || name.includes('प्लिंथ') || name.includes('हैंडल')) {
+    if (minCm > 0 && minCm <= 2.8) {
+      return { T: 'outer', B: 'inner' }; // 2cm patti -> 2 side!
+    }
+    return { T: 'outer', B: '' }; // Rail / 5cm handle patti / skirting -> 1 side!
+  }
+
+  // 6. Top panel (<= 160 cm and NO loft -> 2 side; else 1 side!)
+  if (name.includes('टॉप') || name.toLowerCase().includes('top')) {
+    const isLoftTop = name.includes('लॉफ्ट');
+    if (!isLoftTop && !hasAnyLoft && cabHeightCm > 0 && cabHeightCm <= 160) {
+      return { T: 'outer', B: 'inner' }; // 2 side when short & no loft!
+    }
+    return { T: 'inner', B: '' }; // 1 side when >160cm or loft exists
+  }
+
+  // 7. Bottom panel
+  if (name.includes('बॉटम') || name.includes('तला') || name.toLowerCase().includes('bottom')) {
+    return { T: 'inner', B: '' }; // 1 side
+  }
+
+  // 8. Side panels (Exposed outer end -> 2 side; Joint between 2 modules / wall -> 1 side!)
+  if (name.includes('साइड') || name.toLowerCase().includes('side')) {
+    const isLeft = name.includes(' L') || name.includes('बायाँ') || name.includes('बाएँ') || name.toLowerCase().includes('left');
+    const isRight = name.includes(' R') || name.includes('दायाँ') || name.includes('दाएँ') || name.toLowerCase().includes('right');
+    if (cfg && cfg.isModuleMode && modIdx >= 0 && exposedMap.modExposed[modIdx]) {
+      const ex = exposedMap.modExposed[modIdx];
+      const isExp = isLeft ? ex.left : (isRight ? ex.right : (ex.left || ex.right));
+      return isExp ? { T: 'outer', B: 'inner' } : { T: 'inner', B: '' };
+    }
+    if (name.includes('कॉर्नर') || name.includes('C1') || name.includes('C2')) {
+      return { T: 'outer', B: 'inner' };
+    }
+    // Single wardrobe side panel
+    const sm = exposedMap.singleMode || 'both';
+    if (sm === 'both') return { T: 'outer', B: 'inner' };
+    if (sm === 'left') return isRight ? { T: 'inner', B: '' } : { T: 'outer', B: 'inner' };
+    if (sm === 'right') return isLeft ? { T: 'inner', B: '' } : { T: 'outer', B: 'inner' };
+    return { T: 'inner', B: '' };
+  }
+
+  return { T: 'inner', B: '' };
+}
+
+window.cdUpdateMicaSummary = function() {
+  const el = document.getElementById('cdMicaSummaryBadge');
+  if (!el) return;
+  let dbl = 0, sgl = 0, none = 0;
+  cdLastParts.forEach(p => {
+    const q = Math.max(1, parseInt(p.qty) || 1);
+    const hasT = !!p.sunmicaT;
+    const hasB = !!p.sunmicaB;
+    if (hasT && hasB) dbl += q;
+    else if (hasT || hasB) sgl += q;
+    else none += q;
+  });
+  el.textContent = `डबल: ${dbl} • सिंगल: ${sgl} • खाली: ${none}`;
+};
+
+window.cdApplyAutoSunmica = function(showToast) {
+  if (!Array.isArray(cdLastParts) || !cdLastParts.length) return;
+  const exposedMap = cdGetExposedEdgeMap(cdCurrentCfg);
+  cdLastParts.forEach(p => {
+    const r = cdClassifyPartSunmica(p, cdCurrentCfg, exposedMap);
+    p.sunmicaT = r.T;
+    p.sunmicaB = r.B;
+  });
+  if (showToast) {
+    cdRenderPartsTable();
+    cdUpdateCopyTextArea();
+    cdNotify('✅ सभी पुर्ज़ों पर ऑटो सनमाइका नियम (T/B) लागू हो गए!', 'success');
+  } else {
+    window.cdUpdateMicaSummary();
+  }
+};
+
+window.cdTogglePartMica = function(idx, side) {
+  const p = cdLastParts[idx];
+  if (!p) return;
+  const key = side === 'B' ? 'sunmicaB' : 'sunmicaT';
+  const cycle = side === 'B' ? ['inner', 'outer', ''] : ['outer', 'inner', ''];
+  const cur = p[key] || '';
+  const pos = cycle.indexOf(cur);
+  p[key] = cycle[(pos + 1) % cycle.length];
+  cdRenderPartsTable();
+  cdUpdateCopyTextArea();
+};
+
+window.cdClearAllPartMica = function() {
+  cdLastParts.forEach(p => { p.sunmicaT = ''; p.sunmicaB = ''; });
+  cdRenderPartsTable();
+  cdUpdateCopyTextArea();
+  cdNotify('सभी पुर्ज़ों से सनमाइका (T/B) हटा दिया गया', 'info');
+};
 
 // ===== Workshop Hinge & Shelf Marking Chart (Print-Ready Carpenter Sheet) =====
 function cdMcEsc(str) {
@@ -20916,6 +21276,8 @@ const workerCode = `
                     materialId: item.materialId,
                     isSetPiece: false,
                     setId: null,
+                    sunmicaTop: (item.sunmicaTop !== undefined && item.sunmicaTop !== null && item.sunmicaTop !== '') ? item.sunmicaTop : null,
+                    sunmicaBottom: (item.sunmicaBottom !== undefined && item.sunmicaBottom !== null && item.sunmicaBottom !== '') ? item.sunmicaBottom : null,
                     shape: item.shape || null
                 });
                 added++;
