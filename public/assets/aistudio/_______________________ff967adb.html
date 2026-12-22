@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<title>अलमारी जॉइनरी डिज़ाइनर</title>
+<meta name="claude:search" content="अलमारी (वार्डरोब) बनाने के 26 से ज़्यादा जॉइनरी तरीकों का कैलकुलेटर। साइड बाहर या टॉप/बॉटम बाहर चुनने पर हर पीस का साइज़, स्कर्टिंग, दरवाज़े और बैक के विकल्प, 2D चित्र और हार्डवेयर लिस्ट अपने-आप बनती है। फर्नीचर कटिंग लिस्ट टूल जैसा।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9edf0;--fg:#1b2733;--card:#fff;--bd:#c5ced6;--ac:#0f766e;--mu:#5b6b7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181e;--fg:#e6ecf1;--card:#1b242c;--bd:#33414d;--ac:#2dd4bf;--mu:#93a4b3}}
+:root[data-theme="dark"]{--bg:#12181e;--fg:#e6ecf1;--card:#1b242c;--bd:#33414d;--ac:#2dd4bf;--mu:#93a4b3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Noto Sans Devanagari","Mangal",system-ui,sans-serif;padding:12px;max-width:760px;margin-inline:auto}
+h1{font-size:20px;margin:6px 0 2px}h2{font-size:16px;margin:18px 0 8px}
+.mu{color:var(--mu);font-size:13px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:12.5px;color:var(--mu)}
+input,select{width:100%;padding:8px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:6px}
+#method{font-weight:600;border-color:var(--ac)}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{border-bottom:1px solid var(--bd);padding:6px 4px;text-align:left}
+th{font-size:12.5px;color:var(--mu)}
+.w{background:#f59e0b22;border-left:3px solid #f59e0b;padding:6px 8px;margin:6px 0;font-size:13.5px}
+.lg{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.lg i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:4px;border-radius:2px}
+textarea{width:100%;height:150px;font:13px/1.4 inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:8px}
+.hw{display:flex;flex-wrap:wrap;gap:6px}.hw span{border:1px solid var(--bd);border-radius:6px;padding:4px 8px;font-size:13.5px}
+</style></head><body>
+<h1>अलमारी जॉइनरी डिज़ाइनर</h1>
+<p class="mu">तरीका चुनें, साइज़ डालें। हर पीस का साइज़ अपने-आप बदलेगा। सारे साइज़ cm में।</p>
+<div class="card"><label>जॉइनरी का तरीका (कौन सा हिस्सा बाहर दिखे)</label><select id="method"></select>
+<div class="g" id="cu" style="margin-top:8px"></div></div>
+<div class="card"><div class="g" id="f"></div></div>
+<h2>2D चित्र (सामने से)</h2>
+<div class="card"><div id="sv"></div>
+<div class="lg"><span><i style="background:#f59e0b"></i>साइड</span><span><i style="background:#3b82f6"></i>टॉप/बॉटम/पार्टीशन/शेल्फ</span><span><i style="background:#94a3b8"></i>स्कर्टिंग/दीवार</span></div></div>
+<div id="wr"></div>
+<h2 id="th">पुर्ज़ों की लिस्ट</h2>
+<div class="card sc"><table><thead><tr><th>#</th><th>नाम</th><th>चौड़ाई</th><th>लंबाई</th><th>संख्या</th><th>एज टेप</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>हार्डवेयर</h2><div class="card"><div class="hw" id="hw"></div></div>
+<h2>कॉपी करने के लिए लिस्ट</h2><textarea id="tx" readonly></textarea>
+<script>
+const $=id=>document.getElementById(id), r=x=>Math.round(x*10)/10;
+const M=[
+['साइड बाहर, टॉप/बॉटम अंदर (सामान्य)','1111'],
+['टॉप/बॉटम बाहर, साइड अंदर','0000'],
+['टॉप बाहर, बॉटम अंदर (साइड नीचे तक)','0011'],
+['टॉप अंदर, बॉटम बाहर (साइड बॉटम के ऊपर)','1100'],
+['ऊपर-दायाँ कोने में टॉप बाहर','1011'],
+['ऊपर-बायाँ कोने में टॉप बाहर','0111'],
+['नीचे-दायाँ कोने में बॉटम बाहर','1110'],
+['नीचे-बायाँ कोने में बॉटम बाहर','1101'],
+['सिर्फ ऊपर-बायाँ कोने में साइड बाहर','1000'],
+['सिर्फ ऊपर-दायाँ कोने में साइड बाहर','0100'],
+['सिर्फ नीचे-बायाँ कोने में साइड बाहर','0010'],
+['सिर्फ नीचे-दायाँ कोने में साइड बाहर','0001'],
+['बायाँ साइड बाहर, दायाँ अंदर','1010'],
+['बायाँ अंदर, दायाँ साइड बाहर','0101'],
+['तिरछा: बायाँ-ऊपर और दायाँ-नीचे साइड बाहर','1001'],
+['तिरछा: दायाँ-ऊपर और बायाँ-नीचे साइड बाहर','0110'],
+['बीच का पार्टीशन पूरी ऊँचाई, टॉप/बॉटम टुकड़ों में','1111','17'],
+['बीच का पार्टीशन अंदर, टॉप/बॉटम पूरे','1111','18'],
+['बिना टॉप (छत तक), ऊपर 2 रेल','1111','19'],
+['बिना साइड (दो दीवारों के बीच)','0000','20'],
+['एक साइड दीवार की (सिर्फ दायाँ साइड)','0101','21'],
+['ग्रूव जॉइंट (टॉप/बॉटम साइड में घुसे)','1111','22'],
+['रबेट बैक','1111','23'],
+['फेस-फ्रेम (आगे 4.5cm की पट्टी)','1111','24'],
+['लॉफ्ट अलग बॉक्स (ऊपर)','1111','25'],
+['L-कॉर्नर (दो विंग)','1111','26'],
+['कस्टम: 4 कोने खुद चुनें','custom','27']];
+const FL=[['W','चौड़ाई',120],['H','ऊँचाई',200],['D','गहराई',60],['fs','आगे की सेटबैक',1.8],['S','स्कर्टिंग साइज़',10],['nd','कुल दरवाज़े',2],['gmm','डोर गैप (mm)',2],['p','पार्टीशन संख्या',0],['sh','शेल्फ (हर खाने में)',5],['Lh','लॉफ्ट ऊँचाई (तरीका 25)',40],['W2','विंग B चौड़ाई (तरीका 26)',100]];
+const SL=[['tm','बोर्ड मोटाई (mm)',[[12],[16],[18],[25]],2],['tbm','बैक मोटाई',[[4,'4mm'],[6,'6mm'],[8,'8mm']],1],
+['smode','स्कर्टिंग कैसे?',[['in','अलमारी में ही (साइड नीचे तक)'],['sep','अलग से (नीचे प्लिंथ)'],['none','स्कर्टिंग नहीं']],0],
+['swhere','स्कर्टिंग कहाँ?',[['f','सामने'],['fb','सामने + पीछे'],['all','चारों तरफ']],1],
+['bmode','बैक कैसे लगे?',[['glue','चिपका (बाहर)'],['groove','ग्रूव में']],0],
+['mount','दरवाज़ा कैसे लगेगा?',[['out','बाहर (Overlay)'],['in','अंदर (Inset)'],['slide','स्लाइडिंग']],0],
+['dtill','दरवाज़ा कहाँ तक?',[['skirt','स्कर्टिंग के ऊपर तक'],['floor','फर्श तक']],0],
+['shared','लॉफ्ट का बीच का पैनल',[['1','साझा (1 पैनल)'],['2','अलग-अलग (2 पैनल)']],0]];
+const opt=(o,d)=>o.map((x,i)=>`<option value="${x[0]}"${i==d?' selected':''}>${x[1]||x[0]}</option>`).join('');
+$('method').innerHTML=M.map((m,i)=>`<option value="${i}">तरीका ${i+1}: ${m[0]}</option>`).join('');
+$('f').innerHTML=FL.map(x=>`<div><label>${x[1]}</label><input id="${x[0]}" type="number" step="any" value="${x[2]}"></div>`).join('')+SL.map(x=>`<div><label>${x[1]}</label><select id="${x[0]}">${opt(x[2],x[3])}</select></div>`).join('');
+$('cu').innerHTML=['ऊपर-बायाँ','ऊपर-दायाँ','नीचे-बायाँ','नीचे-दायाँ'].map((n,i)=>`<div><label>${n} कोना (कस्टम)</label><select id="c${i}">${opt([['1','साइड बाहर'],['0','टॉप/बॉटम बाहर']],0)}</select></div>`).join('');
+
+function run(){
+ const v={};
+ ['W','H','D','tm','tbm','S','fs','nd','gmm','p','sh','Lh','W2'].forEach(k=>v[k]=+$(k).value||0);
+ ['smode','swhere','bmode','mount','dtill','shared'].forEach(k=>v[k]=$(k).value);
+ const m=M[+$('method').value], f=m[2]||'';
+ const a=m[1]=='custom'?[0,1,2,3].map(i=>+$('c'+i).value):m[1].split('').map(Number);
+ const t=v.tm/10, tb=v.tbm/10, g=v.gmm/10, wr=[];
+ let sm=v.smode; const S=sm=='none'?0:v.S;
+ if(sm=='in'&&S>0&&!(a[2]&&a[3])){sm='sep';wr.push('⚠️ इस तरीके में बॉटम बाहर है, इसलिए स्कर्टिंग "अलग से" कर दी गई।');}
+ const ins=sm=='in'&&S>0, Hc=(S>0&&!ins)?v.H-S:v.H;
+ const sides=f=='20'?0:f=='21'?1:2, Wi0=v.W-t*sides, Hi0=Hc-(ins?S:0)-2*t;
+ const pp=(f=='17'||f=='18')?Math.max(v.p,1):v.p;
+ const P=[], push=(n,w,l,q,tp='')=>{if(q>0)P.push({n,w:r(w),l:r(l),q,tp})};
+ const unit=(Wu,Hu,tag,o={})=>{
+  const A=o.a||a, ns=o.ns??sides, u=o.ins?S:0, Wi=Wu-t*ns, Hi=Hu-u-2*t, Dc=f=='24'?v.D-1.8:v.D;
+  const Ds=((v.bmode=='glue'&&f!='23')?Dc:Dc-tb-1)-v.fs;
+  if(ns>=1){const hr=Hu-t*(2-A[1]-A[3]);
+   if(ns==2){push(tag+'साइड L',Dc,Hu-t*(2-A[0]-A[2]),1,'L1');push(tag+'साइड R',Dc,hr,1,'L1');}
+   else push(tag+'साइड',Dc,hr,1,'L1');}
+  const tw=f=='20'?Wu-0.4:f=='22'?Wi+1.6:Wu-t*(A[0]+A[1]);
+  const bw=f=='20'?Wu-0.4:f=='22'?Wi+1.6:Wu-t*(A[2]+A[3]);
+  const sp=(nm,wd)=>{if(f=='17'){const k=pp+1;push(tag+nm,Dc,(Wi-pp*t)/k,k,'L1')}else push(tag+nm,Dc,wd,1,'L1')};
+  if(!o.noTop){if(f=='19')push(tag+'ऊपर रेल',10,Wi,2,'L1');else sp('टॉप',tw)}
+  sp('बॉटम',bw);
+  if(pp)push(tag+'पार्टीशन',Ds,f=='17'?Hu-u:Hi,pp,'L1');
+  push(tag+'शेल्फ',Ds,(Wi-pp*t)/(pp+1),v.sh*(pp+1),'L1');
+  if(f=='24'){push(tag+'फ्रेम खड़ी पट्टी',4.5,Hu,2);push(tag+'फ्रेम आड़ी पट्टी',4.5,Wi,2);}
+  if(v.bmode=='glue'&&f!='23')push(tag+'बैक '+v.tbm+'mm',Wu-0.4,Hu-u-0.4,1);
+  else push(tag+'बैक '+v.tbm+'mm',Wi+(f=='23'?0.8:1.6),Hi+(f=='23'?0.8:1.6),1);
+ };
+ if(f=='25'){unit(v.W,Hc-v.Lh,'नीचे: ',{ins,noTop:v.shared=='1'});unit(v.W,v.Lh,'लॉफ्ट: ');}
+ else if(f=='26'){unit(v.W,Hc,'विंग A: ',{ins});unit(v.W2,Hc,'विंग B: ',{ins,a:[0,1,0,1],ns:1});push('कॉर्नर शेल्फ (L कट)',v.D-v.fs,v.D-v.fs,v.sh);}
+ else unit(v.W,Hc,'',{ins});
+ if(S>0){const k=v.swhere=='f'?1:2;
+  if(ins)push('स्कर्टिंग पट्टी (अलमारी के अंदर)',S,Wi0,k,'ऊपर');
+  else{push('स्कर्टिंग आगे/पीछे',S,v.W-2,k,'ऊपर');if(v.swhere=='all')push('स्कर्टिंग साइड',S,v.D-2-2*t,2,'ऊपर');}}
+ const n=v.nd, hw=[];
+ if(n>0){let dw,dh;
+  if(v.mount=='out'){dw=(v.W-g*(n+1))/n;dh=(v.dtill=='skirt'?v.H-S:v.H)-2*g;}
+  else if(v.mount=='in'){dw=(Wi0-g*(n+1))/n;dh=Hi0-2*g;}
+  else{dw=(Wi0+2.5)/n;dh=Hi0-1;}
+  const lofts=f=='25';
+  push(lofts?'दरवाज़ा (नीचे)':'दरवाज़ा',dw,lofts?dh-v.Lh:dh,n,'चारों');
+  if(lofts)push('दरवाज़ा (लॉफ्ट)',dw,v.Lh-2*g,n,'चारों');
+  if(v.mount=='slide'){hw.push(['स्लाइडिंग ट्रैक सेट',1,'सेट'],['रोलर',n*2,'pcs']);}
+  else hw.push(['हिंज',n*(dh>150?3:2)*(lofts?2:1),'pcs']);
+  hw.push(['हैंडल',n*(lofts?2:1),'pcs']);}
+ const tq=P.reduce((s,x)=>s+x.q,0);
+ $('th').textContent=`पुर्ज़ों की लिस्ट (${P.length} प्रकार, कुल ${tq} पीस)`;
+ $('tb').innerHTML=P.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>${x.w}</td><td>${x.l}</td><td>${x.q}</td><td>${x.tp}</td></tr>`).join('');
+ $('hw').innerHTML=hw.map(h=>`<span>${h[0]}: <b>${h[1]}</b> ${h[2]}</span>`).join('')||'<span>दरवाज़े नहीं हैं</span>';
+ $('wr').innerHTML=wr.map(x=>`<div class="w">${x}</div>`).join('');
+ $('tx').value=`अलमारी ${v.W}×${v.H}×${v.D} | तरीका ${+$('method').value+1}: ${m[0]}\n`+P.map((x,i)=>`${i+1}. ${x.n}: ${x.w} × ${x.l} × ${x.q}${x.tp?' (टेप '+x.tp+')':''}`).join('\n')+(hw.length?'\nहार्डवेयर: '+hw.map(h=>`${h[0]} ${h[1]} ${h[2]}`).join(', '):'');
+ // ---- 2D चित्र ----
+ let s='';
+ const R=(x,y,w,h,c,o=1)=>{s+=`<rect x="${r(x)}" y="${r(y)}" width="${r(Math.max(w,0))}" height="${r(Math.max(h,0))}" fill="${c}" opacity="${o}" stroke="#0007" stroke-width=".3"/>`};
+ const box=(x0,y0,Wu,Hu,A,ns,bins)=>{
+  const lp=ns==2, rp=ns>=1, u=bins?S:0, by=y0+Hu-u-t, Wi=Wu-t*ns, Hi=Hu-u-2*t;
+  const tx=x0+(lp&&A[0]?t:0), tw=Wu-(lp&&A[0]?t:0)-(rp&&A[1]?t:0);
+  const bx=x0+(lp&&A[2]?t:0), bw=Wu-(lp&&A[2]?t:0)-(rp&&A[3]?t:0);
+  const top=!(f=='19')&&!(f=='25'&&y0>0&&v.shared=='1');
+  if(top)R(tx,y0,tw,t,'#3b82f6');
+  R(bx,by,bw,t,'#3b82f6');
+  const y1=top?(A[0]?y0:y0+t):y0, y1r=top?(A[1]?y0:y0+t):y0;
+  if(lp)R(x0,y1,t,(A[2]?y0+Hu:by)-y1,'#f59e0b');
+  if(rp)R(x0+Wu-t,y1r,t,(A[3]?y0+Hu:by)-y1r,'#f59e0b');
+  const xs=x0+(lp?t:0), bwd=(Wi-pp*t)/(pp+1);
+  for(let i=0;i<pp;i++)R(xs+(i+1)*bwd+i*t,f=='17'?y0:y0+t,t,(f=='17'?by+t-y0:by-y0-t),'#3b82f6');
+  for(let b=0;b<=pp;b++)for(let k=1;k<=v.sh;k++)R(xs+b*(bwd+t),y0+t+k*Hi/(v.sh+1)-t/3,bwd,t*0.6,'#3b82f6',.55);
+  if(bins&&S>0)R(xs,by+t,Wi,S,'#94a3b8',.4);
+ };
+ let vw=v.W,vh=v.H;
+ if(f=='25'){box(0,0,v.W,v.Lh,a,sides,false);box(0,v.Lh,v.W,Hc-v.Lh,a,sides,ins);}
+ else if(f=='26'){box(0,0,v.W,Hc,a,2,ins);box(v.W+4,0,v.W2,Hc,[0,1,0,1],1,ins);vw=v.W+4+v.W2;}
+ else box(0,0,v.W,Hc,a,sides,ins);
+ if(S>0&&!ins&&f!='26')R(v.W*0.02,Hc,v.W*0.96,S,'#94a3b8',.5);
+ if(S>0&&!ins&&f=='26'){R(1,Hc,v.W-2,S,'#94a3b8',.5);R(v.W+5,Hc,v.W2-2,S,'#94a3b8',.5);}
+ if(f=='20'){R(-2,0,2,v.H,'#94a3b8',.5);R(v.W,0,2,v.H,'#94a3b8',.5);}
+ if(f=='21')R(-2,0,2,v.H,'#94a3b8',.5);
+ $('sv').innerHTML=`<svg viewBox="-4 -3 ${vw+8} ${vh+6}" style="width:100%;height:360px" role="img" aria-label="अलमारी का सामने से चित्र">${s}</svg>`;
+}
+document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});
+run();
+</script></body></html>
