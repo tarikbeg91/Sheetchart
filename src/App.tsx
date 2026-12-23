@@ -21,14 +21,24 @@ export default function App() {
               शीट लेआउट कैलकुलेटर और अलमारी डिज़ाइनर
             </h1>
           </div>
-          <a
-            href="./sheet.html"
-            download="sheet.html"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:text-sm"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Termux के लिए sheet.html डाउनलोड करें</span>
-          </a>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <a
+              href="./all-tools-index.html"
+              download="index.html"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 sm:text-sm"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>index.html</span>
+            </a>
+            <a
+              href="./sheet.html"
+              download="sheet.html"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:text-sm"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>sheet.html</span>
+            </a>
+          </div>
         </header>
       )}
       <main className="relative flex-1 overflow-hidden bg-white">

@@ -15391,58 +15391,151 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
     }
   }
 
-  // Optional Auto Hanger Top Shelf in Side View (synced with Front View & 3D)
+  const isFreeBoxSide = !!(targetCfg.isFreeBoxMode && targetCfg._freeBoxLayout);
+  const sideShelfYs = [];
   let hasTopShelfSide = false;
   let topShelfYSide = openStartY;
-  if (targetCfg.hangerRod && !boxOpts.noHanger && layout && layout.hasHangerTopShelf && layout.hangerTopShelfFloorY > 0) {
-    topShelfYSide = boxBottomY - layout.hangerTopShelfFloorY * fCm - T;
-    if (topShelfYSide > openStartY + 4 && topShelfYSide + T < openEndY - 8) {
-      hasTopShelfSide = true;
-      out += `<rect x="${shelfX}" y="${topShelfYSide}" width="${shelfW}" height="${Math.max(1.2, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.85'}" />`;
+
+  if (isFreeBoxSide) {
+    const FL = targetCfg._freeBoxLayout;
+    const toFbY = (yVal) => botPanelY - yVal * fCm;
+    const fbDMax = Math.max(2, (FL.Di || (shelfW / fCm)) * fCm);
+    const fbShelfW = Math.min(shelfW, fbDMax);
+    const fbShelfX = Math.max(backX + (backBehind ? 0 : tb), (frontX - fs) - fbShelfW);
+
+    // 1. Vertical partitions (subtle dashed indicator inside side section)
+    const seenPartKey = new Set();
+    (FL.boards || []).forEach(b => {
+      if (b.kind !== 'partition') return;
+      const pk = `${Math.round(b.y * 10)}_${Math.round(b.h * 10)}`;
+      if (seenPartKey.has(pk)) return;
+      seenPartKey.add(pk);
+      const pTop = toFbY(b.y + b.h);
+      const pH = Math.max(2, b.h * fCm);
+      out += `<rect x="${fbShelfX}" y="${pTop}" width="${fbShelfW}" height="${pH}" fill="none" stroke="${pal.shelfStroke}" stroke-opacity="0.35" stroke-width="0.65" stroke-dasharray="3,2.5" />`;
+    });
+
+    // 2. Horizontal shelves (exact height & thickness from FreeBox tree, synced with Front View & 3D)
+    const seenShelfYs = [];
+    (FL.boards || []).forEach(b => {
+      if (b.kind !== 'shelf') return;
+      const shTop = toFbY(b.y + b.h);
+      const shH = Math.max(1.2, b.h * fCm);
+      const shMid = shTop + shH * 0.5;
+      if (seenShelfYs.some(prev => Math.abs(prev - shMid) < 1.5)) return;
+      seenShelfYs.push(shMid);
+      sideShelfYs.push(shMid);
+      const bW = Math.min(fbShelfW, Math.max(2, (b.d || FL.Di) * fCm));
+      const bX = Math.max(backX + (backBehind ? 0 : tb), (frontX - fs) - bW);
+      out += `<rect x="${bX}" y="${shTop}" width="${bW}" height="${shH}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '1' : '0.8'}" />`;
       if (showDet) {
-        out += `<text x="${shelfX + shelfW/2}" y="${topShelfYSide - 2.2}" font-size="${Math.max(2.9, fTxt*0.68)}" font-family="Inter" font-weight="600" fill="#0369a1" paint-order="stroke" stroke="#fff" stroke-width="1.6" text-anchor="middle">ऊपर: ${cdRoundUnit((topShelfYSide - openStartY) / fCm)}${u}</text>`;
+        const floorDist = (boxBottomY - (shTop + shH * 0.5)) / fCm;
+        out += `<text x="${bX + 2.5}" y="${shTop - 2}" font-size="${Math.max(2.7, fTxt * 0.62)}" font-family="Inter" font-weight="600" fill="#0369a1" paint-order="stroke" stroke="#fff" stroke-width="1.5" text-anchor="start">शेल्फ़ ↑${cdRoundUnit(floorDist)}${u}</text>`;
       }
-    }
-  }
+    });
 
-  const shelvesN = Math.max(0, targetCfg.shelves || 0);
-  const shZoneStartSide = openStartY;
-  const shZoneEndSide = (hasTopShelfSide && (topShelfYSide - openStartY) >= cdFromCm(24) * fCm) ? topShelfYSide : openEndY;
-  const stA = Math.max(4, shZoneEndSide - shZoneStartSide);
-  const sp = stA / (shelvesN + 1);
-  const sideShelfYs = [];
-  for (let i = 1; i <= shelvesN; i++) {
-    const sy = shZoneStartSide + i * sp;
-    sideShelfYs.push(sy);
-    out += `<rect x="${shelfX}" y="${sy - T*0.4}" width="${shelfW}" height="${Math.max(1, T*0.85)}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
-  }
+    // 3. Drawers from FreeBox tree (grouped by vertical slot so side-by-side drawers show clean ×N)
+    const drwGroups = new Map();
+    (FL.drawersAll || []).forEach(dr => {
+      const gk = `${Math.round(dr.y * 10)}_${Math.round(dr.bayH * 10)}_${Math.round(dr.boxD * 10)}_${dr.frontStyle}`;
+      if (!drwGroups.has(gk)) drwGroups.set(gk, { dr, count: 0 });
+      drwGroups.get(gk).count++;
+    });
+    drwGroups.forEach(({ dr, count }) => {
+      const slotTop = toFbY(dr.y + dr.bayH);
+      const slotBot = toFbY(dr.y);
+      const slotH = Math.max(2, slotBot - slotTop);
+      const dBoxFrontX = frontX - fs;
+      const dBoxD = Math.min(fbShelfW, Math.max(2, dr.boxD * fCm));
+      const dBoxBackX = Math.max(fbShelfX, dBoxFrontX - dBoxD);
+      const boxH = Math.max(2, Math.min(slotH - 1.5, dr.boxH * fCm));
+      const botOffPx = (FL.chType === 'undermount' ? cdFromCm(1.5) : cdFromCm(2)) * fCm;
+      const boxBotY = Math.max(slotTop + boxH, slotBot - Math.min(botOffPx, slotH * 0.25));
+      const boxTopY = Math.max(slotTop + 0.8, boxBotY - boxH);
+      out += `<rect x="${dBoxBackX}" y="${boxTopY}" width="${Math.max(2, dBoxFrontX - dBoxBackX)}" height="${Math.max(1.5, boxBotY - boxTopY)}" fill="${pal.drawerBoxFill}" fill-opacity="${pal.isCad ? '0.92' : '0.82'}" stroke="${pal.drawerBoxStroke}" stroke-width="${pal.isCad ? '1' : '0.8'}" />`;
+      out += `<line x1="${dBoxBackX}" y1="${boxTopY + (boxBotY - boxTopY) * 0.62}" x2="${dBoxFrontX}" y2="${boxTopY + (boxBotY - boxTopY) * 0.62}" stroke="#475569" stroke-width="${pal.isCad ? '0.9' : '1.15'}" stroke-dasharray="${pal.isCad ? '6,2,1.5,2' : '3,1.5'}" />`;
+      const dfX = (dr.frontStyle === 'overlay') ? frontX : (dBoxFrontX - T);
+      out += `<rect x="${dfX}" y="${slotTop + 0.6}" width="${Math.max(1.6, T)}" height="${Math.max(1.5, slotH - 1.2)}" fill="${pal.drawerSideCutFill}" stroke="${pal.drawerSideCutStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+      if (dr.chCm) {
+        const chTxt = `चैनल ${dr.chCm}cm${count > 1 ? ' ×' + count : ''}`;
+        out += `<text x="${dBoxBackX + (dBoxFrontX - dBoxBackX) / 2}" y="${boxTopY + (boxBotY - boxTopY) * 0.56}" font-size="${Math.max(3.1, fTxt * 0.74)}" font-family="Inter" font-weight="600" fill="${pal.drawerText}" paint-order="stroke" stroke="${pal.isCad ? '#fff' : 'none'}" stroke-width="1.8" text-anchor="middle">${chTxt}</text>`;
+      }
+    });
 
-  // Hanger Rod & Default Garment Profile in Side View (default 190cm from floor, synced with Front View & 3D)
-  if (targetCfg.hangerRod && !boxOpts.noHanger) {
-    const hangTop = hasTopShelfSide ? (topShelfYSide + T) : openStartY;
-    const hangBot = (!hasTopShelfSide && shelvesN > 0) ? (shZoneStartSide + sp) : openEndY;
-    if (hangBot - hangTop >= 16) {
-      const targetFloorCmSide = (layout && layout.hangerFloorH !== undefined) ? layout.hangerFloorH : cdFromCm(190);
-      const exactRodYSide = boxBottomY - targetFloorCmSide * fCm;
-      const rodY = (exactRodYSide >= hangTop + 3 && exactRodYSide <= hangBot - 10)
-        ? exactRodYSide
-        : (hangTop + Math.min(6, (hangBot - hangTop) * 0.16));
-      const rodX = shelfX + shelfW / 2;
-      const gW = Math.min(46, Math.max(14, shelfW - 3));
-      const gH = Math.min(54, Math.max(12, hangBot - rodY - 4));
+    // 4. Hanger Rods & Garment Profiles from FreeBox tree (exact vertical position of each hanger bay)
+    const seenHangers = new Set();
+    (FL.leaves || []).forEach(lf => {
+      if (!lf || !lf.node || lf.node.type !== 'hanger' || lf.hangerY === null) return;
+      const rodY = toFbY(lf.hangerY);
+      const leafTop = toFbY(lf.y + lf.h);
+      const leafBot = toFbY(lf.y);
+      const hk = `${Math.round(rodY)}_${Math.round(leafTop)}_${Math.round(leafBot)}`;
+      if (seenHangers.has(hk)) return;
+      seenHangers.add(hk);
+      const rodX = fbShelfX + fbShelfW / 2;
+      const availH = Math.max(8, leafBot - rodY - 3);
+      const gW = Math.min(46, Math.max(14, fbShelfW - 3));
+      const gH = Math.min(54, Math.max(10, availH));
       out += `<circle cx="${rodX}" cy="${rodY}" r="2.2" fill="${pal.rodStroke}" stroke="${pal.rodHi}" stroke-width="0.8" />`;
-      out += `<ellipse cx="${rodX}" cy="${rodY + 8}" rx="${gW/2}" ry="5" fill="${pal.coatFill}" fill-opacity="${pal.isCad ? '0.2' : '0.45'}" stroke="${pal.coatStroke}" stroke-width="0.9" stroke-dasharray="2.5,2" />`;
-      out += `<rect x="${rodX - gW*0.32}" y="${rodY + 8}" width="${gW*0.64}" height="${Math.max(8, gH - 8)}" rx="3" fill="${pal.coatFill}" fill-opacity="${pal.isCad ? '0.16' : '0.28'}" stroke="${pal.coatStroke}" stroke-width="0.8" stroke-dasharray="3,2" />`;
+      if (gH >= 14) {
+        out += `<ellipse cx="${rodX}" cy="${rodY + 8}" rx="${gW / 2}" ry="5" fill="${pal.coatFill}" fill-opacity="${pal.isCad ? '0.2' : '0.45'}" stroke="${pal.coatStroke}" stroke-width="0.9" stroke-dasharray="2.5,2" />`;
+        out += `<rect x="${rodX - gW * 0.32}" y="${rodY + 8}" width="${gW * 0.64}" height="${Math.max(6, gH - 8)}" rx="3" fill="${pal.coatFill}" fill-opacity="${pal.isCad ? '0.16' : '0.28'}" stroke="${pal.coatStroke}" stroke-width="0.8" stroke-dasharray="3,2" />`;
+      }
       if (showDet) {
-        out += `<text x="${rodX}" y="${rodY - 4}" font-size="${Math.max(3.0, fTxt * 0.7)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="middle">रॉड ↑${cdRoundUnit((boxBottomY - rodY) / fCm)}${u}</text>`;
+        out += `<text x="${rodX}" y="${Math.max(leafTop + 5, rodY - 4)}" font-size="${Math.max(2.9, fTxt * 0.68)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="middle">रॉड ↑${cdRoundUnit((boxBottomY - rodY) / fCm)}${u}</text>`;
+      }
+    });
+  } else {
+    // Optional Auto Hanger Top Shelf in Side View (synced with Front View & 3D)
+    if (targetCfg.hangerRod && !boxOpts.noHanger && layout && layout.hasHangerTopShelf && layout.hangerTopShelfFloorY > 0) {
+      topShelfYSide = boxBottomY - layout.hangerTopShelfFloorY * fCm - T;
+      if (topShelfYSide > openStartY + 4 && topShelfYSide + T < openEndY - 8) {
+        hasTopShelfSide = true;
+        out += `<rect x="${shelfX}" y="${topShelfYSide}" width="${shelfW}" height="${Math.max(1.2, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.85'}" />`;
+        if (showDet) {
+          out += `<text x="${shelfX + shelfW/2}" y="${topShelfYSide - 2.2}" font-size="${Math.max(2.9, fTxt*0.68)}" font-family="Inter" font-weight="600" fill="#0369a1" paint-order="stroke" stroke="#fff" stroke-width="1.6" text-anchor="middle">ऊपर: ${cdRoundUnit((topShelfYSide - openStartY) / fCm)}${u}</text>`;
+        }
+      }
+    }
+
+    const shelvesN = Math.max(0, targetCfg.shelves || 0);
+    const shZoneStartSide = openStartY;
+    const shZoneEndSide = (hasTopShelfSide && (topShelfYSide - openStartY) >= cdFromCm(24) * fCm) ? topShelfYSide : openEndY;
+    const stA = Math.max(4, shZoneEndSide - shZoneStartSide);
+    const sp = stA / (shelvesN + 1);
+    for (let i = 1; i <= shelvesN; i++) {
+      const sy = shZoneStartSide + i * sp;
+      sideShelfYs.push(sy);
+      out += `<rect x="${shelfX}" y="${sy - T*0.4}" width="${shelfW}" height="${Math.max(1, T*0.85)}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
+    }
+
+    // Hanger Rod & Default Garment Profile in Side View (default 190cm from floor, synced with Front View & 3D)
+    if (targetCfg.hangerRod && !boxOpts.noHanger) {
+      const hangTop = hasTopShelfSide ? (topShelfYSide + T) : openStartY;
+      const hangBot = (!hasTopShelfSide && shelvesN > 0) ? (shZoneStartSide + sp) : openEndY;
+      if (hangBot - hangTop >= 16) {
+        const targetFloorCmSide = (layout && layout.hangerFloorH !== undefined) ? layout.hangerFloorH : cdFromCm(190);
+        const exactRodYSide = boxBottomY - targetFloorCmSide * fCm;
+        const rodY = (exactRodYSide >= hangTop + 3 && exactRodYSide <= hangBot - 10)
+          ? exactRodYSide
+          : (hangTop + Math.min(6, (hangBot - hangTop) * 0.16));
+        const rodX = shelfX + shelfW / 2;
+        const gW = Math.min(46, Math.max(14, shelfW - 3));
+        const gH = Math.min(54, Math.max(12, hangBot - rodY - 4));
+        out += `<circle cx="${rodX}" cy="${rodY}" r="2.2" fill="${pal.rodStroke}" stroke="${pal.rodHi}" stroke-width="0.8" />`;
+        out += `<ellipse cx="${rodX}" cy="${rodY + 8}" rx="${gW/2}" ry="5" fill="${pal.coatFill}" fill-opacity="${pal.isCad ? '0.2' : '0.45'}" stroke="${pal.coatStroke}" stroke-width="0.9" stroke-dasharray="2.5,2" />`;
+        out += `<rect x="${rodX - gW*0.32}" y="${rodY + 8}" width="${gW*0.64}" height="${Math.max(8, gH - 8)}" rx="3" fill="${pal.coatFill}" fill-opacity="${pal.isCad ? '0.16' : '0.28'}" stroke="${pal.coatStroke}" stroke-width="0.8" stroke-dasharray="3,2" />`;
+        if (showDet) {
+          out += `<text x="${rodX}" y="${rodY - 4}" font-size="${Math.max(3.0, fTxt * 0.7)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="middle">रॉड ↑${cdRoundUnit((boxBottomY - rodY) / fCm)}${u}</text>`;
+        }
       }
     }
   }
 
-  // Doors in Side View (synced with auto-split overlay doorZones)
+  // Doors in Side View (synced with auto-split overlay doorZones & FreeBox doorStyle)
   if ((targetCfg.doors || 0) > 0 && !cdXrayMode) {
-    const isIn = targetCfg.doorPlacement === 'inside';
-    const isSl = targetCfg.doorPlacement === 'slide';
+    const isIn = isFreeBoxSide ? (targetCfg.doorStyle === 'inside') : (targetCfg.doorPlacement === 'inside');
+    const isSl = !isFreeBoxSide && (targetCfg.doorPlacement === 'slide');
     const dx = isSl ? (frontX - doorT * 2.1) : (isIn ? (frontX - doorT) : frontX);
     const dZonesSide = (layout && Array.isArray(layout.doorZones) && layout.doorZones.length > 0) ? layout.doorZones : null;
     if (dZonesSide && !isSl) {
