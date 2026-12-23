@@ -937,11 +937,16 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
 .cd-share-toast-thumb { width:56px; height:56px; object-fit:contain; background:#fff; border-radius:6px; border:1px solid #cbd5e1; flex-shrink:0; }
 .cd-share-toast-btns { display:flex; flex-wrap:wrap; gap:6px; }
 .cd-share-toast-btn { flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:6px 10px; border-radius:7px; font-size:0.76em; font-weight:700; border:none; cursor:pointer; text-decoration:none; font-family:inherit; color:#fff; }
-.cd-parts-wrap { max-height:380px; overflow:auto; margin-top:8px; border:1px solid #eee; border-radius:8px; }
-.cd-parts-table { width:100%; border-collapse:collapse; font-size:.82em; }
+.cd-parts-wrap { max-height:380px; overflow:auto; -webkit-overflow-scrolling:touch; margin-top:8px; border:1px solid #eee; border-radius:8px; }
+.cd-parts-table { width:100%; min-width:max-content; border-collapse:collapse; font-size:.82em; }
 .cd-parts-table th, .cd-parts-table td { padding:5px 3px; border-bottom:1px solid #eee; text-align:left; vertical-align:middle; }
-.cd-parts-table th { background:#f4f6f8; font-weight:600; color:#333; position:sticky; top:0; z-index:1; font-size:.88em; }
+.cd-parts-table th { background:#f4f6f8; font-weight:600; color:#333; position:sticky; top:0; z-index:1; font-size:.88em; white-space:nowrap; }
 .cd-parts-table tr:hover td { background:#fafbfc; }
+.cd-parts-table input[type="number"]::-webkit-outer-spin-button,
+.cd-parts-table input[type="number"]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.cd-parts-table input[type="number"] { -moz-appearance:textfield; appearance:textfield; }
+.cd-col-w, .cd-col-l { width:82px; min-width:82px; text-align:right !important; }
+.cd-col-q { width:50px; min-width:50px; text-align:center !important; }
 .cd-total-row td { background:#fef5e7 !important; font-weight:700; }
 .cd-section-title { margin:20px 0 8px 0; font-size:1em; color:#2c3e50; font-weight:700; border-bottom:2px solid #e67e22; padding-bottom:5px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
 .cd-warn { background:#fff3cd; border:1px solid #ffc107; color:#856404; padding:8px 12px; border-radius:6px; font-size:.85em; margin-bottom:12px; }
@@ -949,7 +954,9 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
 .cd-cell-input { width:100%; border:1px solid transparent; background:transparent; padding:4px 5px; border-radius:4px; font-size:.88em; font-family:inherit; color:#222; box-sizing:border-box; transition:all .15s; }
 .cd-cell-input:hover { border-color:#d1d9e2; background:#fff; }
 .cd-cell-input:focus { border-color:#4A90E2; background:#fff; outline:none; box-shadow:0 0 0 2px rgba(74,144,226,.15); }
-.cd-cell-num { text-align:right; }
+.cd-cell-num { text-align:right; font-variant-numeric:tabular-nums; }
+.cd-cell-dim { width:76px; min-width:76px; padding:4px 4px; font-size:.9em; }
+.cd-cell-qty { width:42px; min-width:42px; padding:4px 3px; text-align:center !important; font-size:.9em; }
 .cd-cell-name { min-width:125px; }
 .cd-edge-group { display:grid; grid-template-columns:1fr 1fr; gap:2px; width:48px; margin:0 auto; }
 .cd-edge-btn { padding:0; height:16px; font-size:.6em; font-weight:bold; border:1px solid #ccc; background:#f0f0f0; color:#555; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center; transition:all .15s; }
@@ -997,6 +1004,10 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
   .cd-box { padding:12px; margin:8px auto; }
   .cd-title { font-size:1.05em; }
   .cd-parts-table th, .cd-parts-table td { padding:3px 2px; font-size:.78em; }
+  .cd-col-w, .cd-col-l { width:76px; min-width:76px; }
+  .cd-col-q { width:46px; min-width:46px; }
+  .cd-cell-dim { width:70px; min-width:70px; font-size:.96em; padding:3px 3px; }
+  .cd-cell-qty { width:38px; min-width:38px; font-size:.96em; padding:3px 2px; }
   .cd-cell-name { min-width:95px; }
   .cd-edge-group { width:40px; }
   .cd-edge-btn { height:14px; font-size:.55em; }
@@ -1355,10 +1366,15 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             </select>
           </div>
           <div><label class="cd-label"><span class="cd-sn">3.6</span>दराज़ कहाँ लगे?</label>
-            <select id="cdDrawerPos" class="cd-select">
+            <select id="cdDrawerPos" class="cd-select" onchange="const w=document.getElementById('cdDrawerMidBotGapWrap');if(w)w.style.display=this.value==='middle'?'block':'none';">
               <option value="bottom" selected>नीचे (ऊपर शेल्फ़/जगह)</option>
               <option value="top">ऊपर (नीचे शेल्फ़/खाली जगह)</option>
+              <option value="middle">बीच में (नीचे से जगह छोड़कर)</option>
             </select>
+            <div id="cdDrawerMidBotGapWrap" style="display:none;margin-top:4px;">
+              <label class="cd-label" style="font-size:0.74em;color:#0369a1;">नीचे से खाली जगह (<span class="cd-unit-inline">cm</span>)</label>
+              <input type="number" id="cdDrawerMidBotGap" class="cd-input" value="" placeholder="उदा. 50 (खाली = बीच में)" step="0.1" min="0">
+            </div>
           </div>
           <div><label class="cd-label"><span class="cd-sn">3.7</span>दराज़ माथा (Front)</label>
             <select id="cdDrawerFrontStyle" class="cd-select">
@@ -1427,11 +1443,31 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
           <div><label class="cd-label"><span class="cd-sn">4.1</span>बैक पैनल?</label><select id="cdBack" class="cd-select"><option value="1">हाँ</option><option value="0">नहीं</option></select></div>
           <div><label class="cd-label"><span class="cd-sn">4.2</span>बैक मोटाई</label><select id="cdBackT" class="cd-select"><option value="0.4">4mm</option><option value="0.6" selected>6mm</option><option value="0.8">8mm</option><option value="1.2">12mm</option></select></div>
           <div><label class="cd-label"><span class="cd-sn">4.3</span>बैक कैसे लगे?</label>
-            <select id="cdBackMode" class="cd-select">
+            <select id="cdBackMode" class="cd-select" onchange="cdSyncBackPatamUI()">
               <option value="glue" selected>चिपका (बाहर पूरा)</option>
               <option value="groove">ग्रूव में (खाँचे के अंदर)</option>
             </select>
           </div>
+        </div>
+        <div id="cdBackPatamWrap" style="margin-bottom:8px; padding:7px 9px; background:#eff6ff; border:1px solid #93c5fd; border-radius:6px;">
+          <div class="cd-grid cd-2" style="margin-bottom:3px;">
+            <div>
+              <label class="cd-label"><span class="cd-sn">4.3a</span>खुली साइड (पटाम / खाँचा)</label>
+              <select id="cdBackOpenSides" class="cd-select" onchange="cdSyncBackPatamUI()">
+                <option value="none" selected>कोई नहीं (बैक पूरा पीछे)</option>
+                <option value="left">बायाँ खुला (Left Patam)</option>
+                <option value="right">दायाँ खुला (Right Patam)</option>
+                <option value="both">दोनों साइड खुले (L + R)</option>
+                <option value="three">3 साइड खुले (L + R + Top)</option>
+                <option value="top">सिर्फ़ टॉप खुला (Top Patam)</option>
+              </select>
+            </div>
+            <div>
+              <label class="cd-label"><span class="cd-sn">4.3b</span>बाहरी लिप (mm)</label>
+              <input type="number" id="cdBackPatamLipMm" class="cd-input" value="5" min="1" step="0.5" placeholder="5" oninput="cdSyncBackPatamUI()">
+            </div>
+          </div>
+          <div id="cdBackPatamHint" style="font-size:0.74em; color:#1e40af; font-weight:700;"></div>
         </div>
         <div class="cd-grid cd-3" style="margin-bottom:0;">
           <div><label class="cd-label"><span class="cd-sn">4.4</span>स्कर्टिंग साइज़</label><input type="number" id="cdSkirtH" class="cd-input" value="10" placeholder="0" step="any" min="0"></div>
@@ -1634,10 +1670,15 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             </select>
           </div>
           <div><label class="cd-label"><span class="cd-sn">3.6</span>दराज़ कहाँ लगे?</label>
-            <select id="cdAdvDrawerPos" class="cd-select">
+            <select id="cdAdvDrawerPos" class="cd-select" onchange="const w=document.getElementById('cdAdvDrawerMidBotGapWrap');if(w)w.style.display=this.value==='middle'?'block':'none';">
               <option value="bottom" selected>नीचे (ऊपर शेल्फ़/जगह)</option>
               <option value="top">ऊपर (नीचे शेल्फ़/खाली जगह)</option>
+              <option value="middle">बीच में (नीचे से जगह छोड़कर)</option>
             </select>
+            <div id="cdAdvDrawerMidBotGapWrap" style="display:none;margin-top:4px;">
+              <label class="cd-label" style="font-size:0.74em;color:#0369a1;">नीचे से खाली जगह (<span class="cd-unit-inline">cm</span>)</label>
+              <input type="number" id="cdAdvDrawerMidBotGap" class="cd-input" value="" placeholder="उदा. 50 (खाली = बीच में)" step="0.1" min="0">
+            </div>
           </div>
           <div><label class="cd-label"><span class="cd-sn">3.7</span>दराज़ माथा (Front)</label>
             <select id="cdAdvDrawerFrontStyle" class="cd-select">
@@ -1718,11 +1759,31 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             </select>
           </div>
           <div><label class="cd-label"><span class="cd-sn">4.3</span>बैक कैसे लगे?</label>
-            <select id="cdAdvBackMode" class="cd-select">
+            <select id="cdAdvBackMode" class="cd-select" onchange="cdSyncBackPatamUI()">
               <option value="glue" selected>चिपका (बाहर पूरा)</option>
               <option value="groove">ग्रूव में (खाँचे के अंदर)</option>
             </select>
           </div>
+        </div>
+        <div id="cdAdvBackPatamWrap" style="margin-bottom:8px; padding:7px 9px; background:#eff6ff; border:1px solid #93c5fd; border-radius:6px;">
+          <div class="cd-grid cd-2" style="margin-bottom:3px;">
+            <div>
+              <label class="cd-label"><span class="cd-sn">4.3a</span>खुली साइड (पटाम / खाँचा)</label>
+              <select id="cdAdvBackOpenSides" class="cd-select" onchange="cdSyncBackPatamUI()">
+                <option value="none" selected>कोई नहीं (बैक पूरा पीछे)</option>
+                <option value="left">बायाँ खुला (Left Patam)</option>
+                <option value="right">दायाँ खुला (Right Patam)</option>
+                <option value="both">दोनों साइड खुले (L + R)</option>
+                <option value="three">3 साइड खुले (L + R + Top)</option>
+                <option value="top">सिर्फ़ टॉप खुला (Top Patam)</option>
+              </select>
+            </div>
+            <div>
+              <label class="cd-label"><span class="cd-sn">4.3b</span>बाहरी लिप (mm)</label>
+              <input type="number" id="cdAdvBackPatamLipMm" class="cd-input" value="5" min="1" step="0.5" placeholder="5" oninput="cdSyncBackPatamUI()">
+            </div>
+          </div>
+          <div id="cdAdvBackPatamHint" style="font-size:0.74em; color:#1e40af; font-weight:700;"></div>
         </div>
         <div class="cd-grid cd-3" style="margin-bottom:0;">
           <div><label class="cd-label"><span class="cd-sn">4.4</span>स्कर्टिंग साइज़</label><input type="number" id="cdAdvSkirtH" class="cd-input" value="10" placeholder="0" step="any" min="0"></div>
@@ -2301,11 +2362,31 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
           </div>
           <div>
             <label class="cd-label"><span class="cd-sn">1.8</span>बैक लगाने का तरीका</label>
-            <select id="cdFbBackMode" class="cd-select" onchange="cdFreeBoxOnOuterChange()">
+            <select id="cdFbBackMode" class="cd-select" onchange="cdSyncBackPatamUI();cdFreeBoxOnOuterChange()">
               <option value="glue" selected>पीछे चिपका (Flush)</option>
               <option value="groove">खाँचे में (Groove)</option>
             </select>
           </div>
+        </div>
+        <div id="cdFbBackPatamWrap" style="margin-bottom:6px; padding:6px 8px; background:#eff6ff; border:1px solid #93c5fd; border-radius:6px;">
+          <div class="cd-grid cd-2" style="margin-bottom:2px;">
+            <div>
+              <label class="cd-label"><span class="cd-sn">1.8a</span>खुली साइड (पटाम / खाँचा)</label>
+              <select id="cdFbBackOpenSides" class="cd-select" onchange="cdSyncBackPatamUI();cdFreeBoxOnOuterChange()">
+                <option value="none" selected>कोई नहीं (बैक पूरा पीछे)</option>
+                <option value="left">बायाँ खुला (Left Patam)</option>
+                <option value="right">दायाँ खुला (Right Patam)</option>
+                <option value="both">दोनों साइड खुले (L + R)</option>
+                <option value="three">3 साइड खुले (L + R + Top)</option>
+                <option value="top">सिर्फ़ टॉप खुला (Top Patam)</option>
+              </select>
+            </div>
+            <div>
+              <label class="cd-label"><span class="cd-sn">1.8b</span>बाहरी लिप (mm)</label>
+              <input type="number" id="cdFbBackPatamLipMm" class="cd-input" value="5" min="1" step="0.5" placeholder="5" oninput="cdSyncBackPatamUI();cdFreeBoxOnOuterChange()">
+            </div>
+          </div>
+          <div id="cdFbBackPatamHint" style="font-size:0.74em; color:#1e40af; font-weight:700;"></div>
         </div>
         <div class="cd-grid cd-4" style="margin-bottom:4px;">
           <div>
@@ -3080,9 +3161,9 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             <tr>
               <th style="width:26px;">#</th>
               <th>नाम</th>
-              <th style="width:66px;">चौड़ाई</th>
-              <th style="width:66px;">लंबाई</th>
-              <th style="width:46px;">संख्या</th>
+              <th class="cd-col-w">चौड़ाई</th>
+              <th class="cd-col-l">लंबाई</th>
+              <th class="cd-col-q">संख्या</th>
               <th style="width:52px; text-align:center;">एज टेप</th>
               <th style="width:68px; text-align:center;" title="T = बाहर / साइड-1, B = अंदर / साइड-2">सनमाइका T/B</th>
               <th style="width:28px;"></th>
@@ -3987,6 +4068,7 @@ function cdReadScopeDrawerCfg(scope, modIdx) {
       drawerChannel: g('cdAdvDrawerChannel', 'auto'),
       drawerHingeMode: g('cdAdvDrawerHingeMode', 'auto'),
       drawerPos: g('cdAdvDrawerPos', 'bottom'),
+      drawerMidBotGap: parseFloat(g('cdAdvDrawerMidBotGap', '0')) || 0,
       drawerFrontStyle: g('cdAdvDrawerFrontStyle', 'inside'),
       drawerCover: g('cdAdvDrawerCover', 'skirt'),
       drawerBottomGap: parseFloat(g('cdAdvDrawerBottomGap', '0')) || 0,
@@ -4017,6 +4099,7 @@ function cdReadScopeDrawerCfg(scope, modIdx) {
     drawerChannel: g('cdDrawerChannel', 'auto'),
     drawerHingeMode: g('cdDrawerHingeMode', 'auto'),
     drawerPos: g('cdDrawerPos', 'bottom'),
+    drawerMidBotGap: parseFloat(g('cdDrawerMidBotGap', '0')) || 0,
     drawerFrontStyle: g('cdDrawerFrontStyle', 'inside'),
     drawerCover: g('cdDrawerCover', 'skirt'),
     drawerBottomGap: parseFloat(g('cdDrawerBottomGap', '0')) || 0,
@@ -5802,6 +5885,7 @@ window.cdSwitchAdvanceToModules = function() {
     drawerChannel: document.getElementById('cdAdvDrawerChannel')?.value || 'auto',
     drawerHingeMode: document.getElementById('cdAdvDrawerHingeMode')?.value || 'auto',
     drawerPos: document.getElementById('cdAdvDrawerPos')?.value || 'bottom',
+    drawerMidBotGap: document.getElementById('cdAdvDrawerMidBotGap')?.value || '',
     drawerFrontStyle: document.getElementById('cdAdvDrawerFrontStyle')?.value || 'inside',
     drawerCover: document.getElementById('cdAdvDrawerCover')?.value || 'skirt',
     drawerBottomGap: document.getElementById('cdAdvDrawerBottomGap')?.value || '',
@@ -5975,6 +6059,8 @@ function cdMakeDefaultModule(idx) {
     back: '1',
     backT: '0.6',
     backMode: 'glue',
+    backOpenSides: 'none',
+    backPatamLipMm: 5,
     joinery: 'sideOut',
     customCorners: [1,1,1,1],
     customTopRails: false,
@@ -7858,6 +7944,24 @@ function cdRenderModulesUI() {
             </select>
           </div>
         </div>
+        <div data-mod-patam-wrap="${idx}" style="display:${(m.back !== '0' && (m.backMode || 'glue') === 'glue') ? 'block' : 'none'}; margin-bottom:8px; padding:7px 9px; background:#eff6ff; border:1px solid #93c5fd; border-radius:6px;">
+          <div class="cd-grid cd-2" style="margin-bottom:3px;">
+            <div><label class="cd-label"><span class="cd-sn">4.3a</span>खुली साइड (पटाम / खाँचा)</label>
+              <select class="cd-select" data-mod="${idx}" data-field="backOpenSides">
+                <option value="none" ${(m.backOpenSides || 'none') === 'none' ? 'selected' : ''}>कोई नहीं (बैक पूरा पीछे)</option>
+                <option value="left" ${m.backOpenSides === 'left' ? 'selected' : ''}>बायाँ खुला (Left Patam)</option>
+                <option value="right" ${m.backOpenSides === 'right' ? 'selected' : ''}>दायाँ खुला (Right Patam)</option>
+                <option value="both" ${m.backOpenSides === 'both' ? 'selected' : ''}>दोनों साइड खुले (L + R)</option>
+                <option value="three" ${m.backOpenSides === 'three' ? 'selected' : ''}>3 साइड खुले (L + R + Top)</option>
+                <option value="top" ${m.backOpenSides === 'top' ? 'selected' : ''}>सिर्फ़ टॉप खुला (Top Patam)</option>
+              </select>
+            </div>
+            <div><label class="cd-label"><span class="cd-sn">4.3b</span>बाहरी लिप (mm)</label>
+              <input type="number" step="0.5" min="1" class="cd-input" data-mod="${idx}" data-field="backPatamLipMm" value="${(m.backPatamLipMm !== undefined && m.backPatamLipMm !== '') ? m.backPatamLipMm : 5}" placeholder="5">
+            </div>
+          </div>
+          <div data-mod-patam-hint="${idx}" style="font-size:0.74em; color:#1e40af; font-weight:700;"></div>
+        </div>
         <div class="cd-grid cd-3" style="margin-bottom:0;">
           <div><label class="cd-label"><span class="cd-sn">4.4</span>स्कर्टिंग साइज़</label><input type="number" step="any" min="0" class="cd-input" data-mod="${idx}" data-field="skirtH" value="${m.skirtH > 0 ? m.skirtH : ''}" placeholder="0"></div>
           <div><label class="cd-label"><span class="cd-sn">4.5</span>स्कर्टिंग कैसे?</label>
@@ -8039,7 +8143,21 @@ function cdRenderModulesUI() {
             return;
           }
         }
-        if (['W','H','D','T','compartments','drawers','drawerH','drawerChannelType','drawerChannel','drawerHingeMode','drawerPos','drawerLayout','drawerMidBotGap','drawerFrontStyle','drawerCover','drawerBottomGap','drawerTopCover','drawerTopGap','drawerHandleType','drawerHandlePos','drawerPattiSideMode','frontSetback','back','backT','backMode','skirtH','skirtType','doorGap','doorPlacement','doorBottomGap','doorAlignMode','hangerRod','hangerFloorH','hangerTopShelf','hangerTopGap'].includes(f)) {
+        if (['T','back','backT','backMode','backOpenSides','backPatamLipMm'].includes(f)) {
+          const pWrap = body.querySelector(`[data-mod-patam-wrap="${idx}"]`);
+          const isGlueOn = (String(mObj.back ?? '1') === '1' && (mObj.backMode || 'glue') === 'glue');
+          if (pWrap) pWrap.style.display = isGlueOn ? 'block' : 'none';
+          const pHint = body.querySelector(`[data-mod-patam-hint="${idx}"]`);
+          if (pHint) {
+            const tVal = parseFloat(mObj.T) || cdFromCm(1.8);
+            const tbVal = cdFromCm(parseFloat(mObj.backT) || 0.6);
+            const bpInfo = cdCalcBackPatam(tVal, tbVal, String(mObj.back ?? '1') === '1', mObj.backMode || 'glue', '', mObj.backOpenSides || 'none', mObj.backPatamLipMm);
+            pHint.textContent = bpInfo.active
+              ? `पटाम: ${bpInfo.backThickMm}mm × ${bpInfo.patamDepthMm}mm गहरा (बाहर ${bpInfo.lipMm}mm बचा) • बाकी अंदरूनी पीस -${bpInfo.backThickMm}mm छोटे`
+              : 'पूरी बैक पीछे चिपकेगी (सभी पीस पूरी गहराई D)';
+          }
+        }
+        if (['W','H','D','T','compartments','drawers','drawerH','drawerChannelType','drawerChannel','drawerHingeMode','drawerPos','drawerLayout','drawerMidBotGap','drawerFrontStyle','drawerCover','drawerBottomGap','drawerTopCover','drawerTopGap','drawerHandleType','drawerHandlePos','drawerPattiSideMode','frontSetback','back','backT','backMode','backOpenSides','backPatamLipMm','skirtH','skirtType','doorGap','doorPlacement','doorBottomGap','doorAlignMode','hangerRod','hangerFloorH','hangerTopShelf','hangerTopGap'].includes(f)) {
           cdSyncDrawerAutoUI('mod', idx);
         }
       };
@@ -8356,10 +8474,12 @@ function cdCaptureFullDesign(customName) {
       compartments: val('cdCompartments', '2'), shelves: val('cdShelves', '2'),
       drawers: val('cdDrawers', ''), drawerH: val('cdDrawerH', '25'),
       hangerRod: val('cdHangerRod', '0'), back: val('cdBack', '1'), backT: val('cdBackT', '0.6'), backMode: val('cdBackMode', 'glue'),
+      backOpenSides: val('cdBackOpenSides', 'none'), backPatamLipMm: val('cdBackPatamLipMm', '5'),
       drawerChannelType: val('cdDrawerChannelType', 'side27'),
       drawerChannel: val('cdDrawerChannel', 'auto'),
       drawerHingeMode: val('cdDrawerHingeMode', 'auto'),
       drawerPos: val('cdDrawerPos', 'bottom'),
+      drawerMidBotGap: val('cdDrawerMidBotGap', ''),
       drawerFrontStyle: val('cdDrawerFrontStyle', 'inside'),
       drawerCover: val('cdDrawerCover', 'skirt'),
       drawerBottomGap: val('cdDrawerBottomGap', ''),
@@ -8395,6 +8515,7 @@ function cdCaptureFullDesign(customName) {
       drawerChannel: val('cdAdvDrawerChannel', 'auto'),
       drawerHingeMode: val('cdAdvDrawerHingeMode', 'auto'),
       drawerPos: val('cdAdvDrawerPos', 'bottom'),
+      drawerMidBotGap: val('cdAdvDrawerMidBotGap', ''),
       drawerFrontStyle: val('cdAdvDrawerFrontStyle', 'inside'),
       drawerCover: val('cdAdvDrawerCover', 'skirt'),
       drawerBottomGap: val('cdAdvDrawerBottomGap', ''),
@@ -8406,6 +8527,7 @@ function cdCaptureFullDesign(customName) {
       drawerOverrides: cdNormOverrides(cdAdvDrawerOverrides),
       hangerRod: val('cdAdvHangerRod', '0'),
       back: val('cdAdvBack', '1'), backT: val('cdAdvBackT', '0.6'), backMode: val('cdAdvBackMode', 'glue'),
+      backOpenSides: val('cdAdvBackOpenSides', 'none'), backPatamLipMm: val('cdAdvBackPatamLipMm', '5'),
       skirtH: val('cdAdvSkirtH', '10'), skirtType: val('cdAdvSkirtType', 'integrated'), skirtWhere: val('cdAdvSkirtWhere', 'frontBack'),
       plinthWSetback: val('cdAdvPlinthWSetback', '2'), plinthDSetback: val('cdAdvPlinthDSetback', '3'),
       plinthMaxLen: val('cdAdvPlinthMaxLen', '244'), plinthSpacing: val('cdAdvPlinthSpacing', '40'),
@@ -8486,6 +8608,7 @@ function cdCaptureFullDesign(customName) {
       W: val('cdFbW', '120'), H: val('cdFbH', '210'), D: val('cdFbD', '55'), Tmm: val('cdFbTmm', '18'),
       skirtH: val('cdFbSkirtH', '10'), skirtType: val('cdFbSkirtType', 'integrated'),
       back: val('cdFbBack', '1'), backMode: val('cdFbBackMode', 'glue'),
+      backOpenSides: val('cdFbBackOpenSides', 'none'), backPatamLipMm: val('cdFbBackPatamLipMm', '5'),
       doors: val('cdFbDoors', '0'), doorStyle: val('cdFbDoorStyle', 'overlay'), channelType: val('cdFbChannelType', 'side27'), gapMm: val('cdFbGapMm', '2'),
       tree: JSON.parse(JSON.stringify(typeof cdFreeBoxTree !== 'undefined' ? cdFreeBoxTree : { id: 'fb_1', type: 'empty' })),
       idSeq: typeof cdFreeBoxIdSeq !== 'undefined' ? cdFreeBoxIdSeq : 1
@@ -8666,6 +8789,8 @@ function cdRestoreFullDesign(snap) {
     setVal('cdAdvDrawerChannel', a.drawerChannel);
     setVal('cdAdvDrawerHingeMode', a.drawerHingeMode);
     setVal('cdAdvDrawerPos', a.drawerPos);
+    setVal('cdAdvDrawerMidBotGap', a.drawerMidBotGap);
+    if (document.getElementById('cdAdvDrawerMidBotGapWrap')) document.getElementById('cdAdvDrawerMidBotGapWrap').style.display = (a.drawerPos === 'middle') ? 'block' : 'none';
     setVal('cdAdvDrawerFrontStyle', a.drawerFrontStyle);
     setVal('cdAdvDrawerCover', a.drawerCover);
     setVal('cdAdvDrawerBottomGap', a.drawerBottomGap);
@@ -8677,6 +8802,7 @@ function cdRestoreFullDesign(snap) {
     cdAdvDrawerOverrides = cdNormOverrides(a.drawerOverrides);
     setVal('cdAdvHangerRod', a.hangerRod);
     setVal('cdAdvBack', a.back); setVal('cdAdvBackT', a.backT); setVal('cdAdvBackMode', a.backMode || 'glue');
+    setVal('cdAdvBackOpenSides', a.backOpenSides || 'none'); setVal('cdAdvBackPatamLipMm', a.backPatamLipMm ?? 5);
     setVal('cdAdvSkirtH', a.skirtH); setVal('cdAdvSkirtType', a.skirtType); setVal('cdAdvSkirtWhere', a.skirtWhere);
     if (a.plinthWSetback !== undefined) setVal('cdAdvPlinthWSetback', a.plinthWSetback);
     if (a.plinthDSetback !== undefined) setVal('cdAdvPlinthDSetback', a.plinthDSetback);
@@ -8746,6 +8872,7 @@ function cdRestoreFullDesign(snap) {
     setVal('cdFbW', fb.W); setVal('cdFbH', fb.H); setVal('cdFbD', fb.D); setVal('cdFbTmm', fb.Tmm);
     setVal('cdFbSkirtH', fb.skirtH); setVal('cdFbSkirtType', fb.skirtType);
     setVal('cdFbBack', fb.back); setVal('cdFbBackMode', fb.backMode);
+    setVal('cdFbBackOpenSides', fb.backOpenSides || 'none'); setVal('cdFbBackPatamLipMm', fb.backPatamLipMm ?? 5);
     setVal('cdFbDoors', fb.doors); setVal('cdFbDoorStyle', fb.doorStyle || 'overlay'); setVal('cdFbChannelType', fb.channelType); setVal('cdFbGapMm', fb.gapMm);
     cdFreeBoxTree = (fb.tree && fb.tree.id) ? JSON.parse(JSON.stringify(fb.tree)) : { id: 'fb_1', type: 'empty' };
     cdFreeBoxIdSeq = Math.max(1, parseInt(fb.idSeq) || 1);
@@ -8765,10 +8892,14 @@ function cdRestoreFullDesign(snap) {
     setVal('cdDrawers', s.drawers); setVal('cdDrawerH', s.drawerH);
     setVal('cdHangerRod', s.hangerRod); setVal('cdBack', s.back); setVal('cdBackT', s.backT);
     setVal('cdBackMode', s.backMode || 'glue');
+    setVal('cdBackOpenSides', s.backOpenSides || 'none'); setVal('cdBackPatamLipMm', s.backPatamLipMm ?? 5);
+    if (typeof window.cdSyncBackPatamUI === 'function') window.cdSyncBackPatamUI();
     setVal('cdDrawerChannelType', s.drawerChannelType);
     setVal('cdDrawerChannel', s.drawerChannel);
     setVal('cdDrawerHingeMode', s.drawerHingeMode);
     setVal('cdDrawerPos', s.drawerPos);
+    setVal('cdDrawerMidBotGap', s.drawerMidBotGap);
+    if (document.getElementById('cdDrawerMidBotGapWrap')) document.getElementById('cdDrawerMidBotGapWrap').style.display = (s.drawerPos === 'middle') ? 'block' : 'none';
     setVal('cdDrawerFrontStyle', s.drawerFrontStyle);
     setVal('cdDrawerCover', s.drawerCover);
     setVal('cdDrawerBottomGap', s.drawerBottomGap);
@@ -10658,6 +10789,8 @@ function cdReadFreeBoxCfgFromDom() {
     const skirtH = skirtType === 'none' ? 0 : Math.max(0, mNum(m.skirtH, cdFromCm(10)));
     const back = String(m.back ?? '1') === '1';
     const backMode = m.backMode || 'glue';
+    const backOpenSides = m.backOpenSides || 'none';
+    const backPatamLipMm = (m.backPatamLipMm !== undefined && m.backPatamLipMm !== '') ? (parseFloat(m.backPatamLipMm) || 5) : 5;
     const backT = Math.max(cdFromCm(0.3), cdFromCm(parseFloat(m.backT) || 0.6));
     const doors = Math.max(0, parseInt(m.doors) || 0);
     const doorStyle = (m.doorPlacement === 'inside') ? 'inside' : 'overlay';
@@ -10672,7 +10805,7 @@ function cdReadFreeBoxCfgFromDom() {
       _deferSepPlinth: true,
       _useOverlayDoorFormula: (doorStyle !== 'inside'),
       W: cdRoundUnit(W), H: cdRoundUnit(H), D: cdRoundUnit(D), T, Tmm,
-      skirtH, skirtType, back, backMode, backT,
+      skirtH, skirtType, back, backMode, backOpenSides, backPatamLipMm, backT,
       doors, doorStyle, drawerChannelType: channelType, doorGap: gapMm,
       mainMatName,
       backMatName,
@@ -10694,6 +10827,8 @@ function cdReadFreeBoxCfgFromDom() {
   const skirtH = skirtType === 'none' ? 0 : Math.max(0, num('cdFbSkirtH', cdFromCm(10)));
   const back = (document.getElementById('cdFbBack')?.value || '1') === '1';
   const backMode = document.getElementById('cdFbBackMode')?.value || 'glue';
+  const backOpenSides = document.getElementById('cdFbBackOpenSides')?.value || 'none';
+  const backPatamLipMm = num('cdFbBackPatamLipMm', 5);
   const backT = cdFromCm(0.6);
   const doors = Math.max(0, parseInt(document.getElementById('cdFbDoors')?.value || '0') || 0);
   const doorStyle = document.getElementById('cdFbDoorStyle')?.value === 'inside' ? 'inside' : 'overlay';
@@ -10702,7 +10837,7 @@ function cdReadFreeBoxCfgFromDom() {
   return {
     isFreeBoxMode: true,
     W: cdRoundUnit(W), H: cdRoundUnit(H), D: cdRoundUnit(D), T, Tmm,
-    skirtH, skirtType, back, backMode, backT,
+    skirtH, skirtType, back, backMode, backOpenSides, backPatamLipMm, backT,
     doors, doorStyle, drawerChannelType: channelType, doorGap: gapMm,
     mainMatName: document.getElementById('cdMainMaterial')?.value || 'प्लायवुड',
     backMatName: document.getElementById('cdBackMaterial')?.value || '6mm बैक',
@@ -10710,6 +10845,57 @@ function cdReadFreeBoxCfgFromDom() {
     tree: cdFreeBoxTree
   };
 }
+
+function cdCalcBackPatam(T, tb, back, bmode, f, openSides, lipMm) {
+  const mode = String(openSides || 'none');
+  const active = !!(back && bmode === 'glue' && f !== '23' && tb > 0 && mode !== 'none');
+  const left = active && (mode === 'left' || mode === 'both' || mode === 'three');
+  const right = active && (mode === 'right' || mode === 'both' || mode === 'three');
+  const top = active && (mode === 'top' || mode === 'three');
+  const lipReq = (lipMm !== undefined && lipMm !== null && lipMm !== '' && !isNaN(parseFloat(lipMm)))
+    ? Math.max(1, parseFloat(lipMm))
+    : 5;
+  const Tmm = T * cdUnitFactorToCm() * 10;
+  const effLipMm = Math.min(Math.max(1, lipReq), Math.max(1, Tmm - 2));
+  const patamDepthMm = Math.max(1, Math.round((Tmm - effLipMm) * 10) / 10);
+  const backThickMm = Math.round(tb * cdUnitFactorToCm() * 100) / 10;
+  const lip = cdFromCm(effLipMm / 10);
+  const patamDepth = Math.max(0.05, T - lip);
+  return {
+    active, mode, left, right, top,
+    lipMm: effLipMm, patamDepthMm, backThickMm,
+    lip, patamDepth,
+    sideLDepthTrim: active ? (left ? 0 : tb) : 0,
+    sideRDepthTrim: active ? (right ? 0 : tb) : 0,
+    topDepthTrim: active ? (top ? 0 : tb) : 0,
+    innerDepthTrim: active ? tb : 0,
+    note: active ? ` (पटाम ${backThickMm}×${patamDepthMm}mm, बाहर ${effLipMm}mm)` : ''
+  };
+}
+
+window.cdSyncBackPatamUI = function() {
+  const updateBlock = (backId, modeId, tId, tIsMm, openId, lipId, wrapId, hintId) => {
+    const wrap = document.getElementById(wrapId);
+    const hint = document.getElementById(hintId);
+    const backOn = String(document.getElementById(backId)?.value ?? '1') === '1';
+    const bmode = document.getElementById(modeId)?.value || 'glue';
+    if (wrap) wrap.style.display = (backOn && bmode === 'glue') ? 'block' : 'none';
+    if (!hint) return;
+    const rawT = parseFloat(document.getElementById(tId)?.value);
+    const tVal = tIsMm ? cdFromCm((isNaN(rawT) ? 18 : rawT) / 10) : (isNaN(rawT) ? cdFromCm(1.8) : rawT);
+    const tbEl = document.getElementById(backId === 'cdFbBack' ? 'cdBackT' : (backId === 'cdAdvBack' ? 'cdAdvBackT' : 'cdBackT'));
+    const tbVal = cdFromCm(parseFloat(tbEl?.value) || 0.6);
+    const openVal = document.getElementById(openId)?.value || 'none';
+    const lipVal = document.getElementById(lipId)?.value;
+    const bp = cdCalcBackPatam(tVal, tbVal, backOn, bmode, '', openVal, lipVal);
+    hint.textContent = bp.active
+      ? `पटाम: ${bp.backThickMm}mm × ${bp.patamDepthMm}mm गहरा (बाहर ${bp.lipMm}mm बचा) • बाकी अंदरूनी पीस -${bp.backThickMm}mm छोटे`
+      : 'पूरी बैक पीछे चिपकेगी (सभी पीस पूरी गहराई D)';
+  };
+  updateBlock('cdBack', 'cdBackMode', 'cdT', false, 'cdBackOpenSides', 'cdBackPatamLipMm', 'cdBackPatamWrap', 'cdBackPatamHint');
+  updateBlock('cdAdvBack', 'cdAdvBackMode', 'cdAdvTmm', true, 'cdAdvBackOpenSides', 'cdAdvBackPatamLipMm', 'cdAdvBackPatamWrap', 'cdAdvBackPatamHint');
+  updateBlock('cdFbBack', 'cdFbBackMode', 'cdFbTmm', true, 'cdFbBackOpenSides', 'cdFbBackPatamLipMm', 'cdFbBackPatamWrap', 'cdFbBackPatamHint');
+};
 
 function cdComputeFreeBoxLayout(cfg) {
   const W = cfg.W, H = cfg.H, D = cfg.D, T = cfg.T;
@@ -10720,7 +10906,8 @@ function cdComputeFreeBoxLayout(cfg) {
   const Hc = sep ? Math.max(cdFromCm(20), H - skirt) : H;
   const Wi = Math.max(cdFromCm(10), W - 2 * T);
   const Hi = Math.max(cdFromCm(10), Hc - u - 2 * T);
-  const Di = Math.max(cdFromCm(8), (cfg.back && cfg.backMode === 'groove') ? (D - cfg.backT - cdFromCm(1.0)) : D);
+  const bp = cdCalcBackPatam(T, cfg.backT || cdFromCm(0.6), !!cfg.back, cfg.backMode || 'glue', '', cfg.backOpenSides || 'none', cfg.backPatamLipMm);
+  const Di = Math.max(cdFromCm(8), (cfg.back && cfg.backMode === 'groove') ? (D - cfg.backT - cdFromCm(1.0)) : (D - bp.innerDepthTrim));
   const gap = cdFromCm((cfg.doorGap ?? 2) / 10);
   const chType = cfg.drawerChannelType || 'side27';
   const slideAll = (chType === 'undermount') ? cdFromCm(1.4) : ((chType === 'bottomRoller') ? cdFromCm(2.5) : cdFromCm(2.7));
@@ -10866,6 +11053,7 @@ function cdComputeFreeBoxLayout(cfg) {
   return {
     W, H, D, T, skirt, ins, sep, u, Hc, Wi, Hi, Di,
     back: !!cfg.back, backMode: cfg.backMode || 'glue', backT: cfg.backT || cdFromCm(0.6),
+    backPatam: bp,
     doors: cfg.doors || 0, doorStyle: cfg.doorStyle === 'inside' ? 'inside' : 'overlay', gap, chType, chCm,
     _useOverlayDoorFormula: !!cfg._useOverlayDoorFormula,
     boards, leaves, drawersAll, hangersAll
@@ -10879,6 +11067,7 @@ function cdBuildFreeBoxParts(cfg) {
   const mainMat = cfg.mainMatName || 'प्लायवुड';
   const backMat = cfg.backMatName || '6mm बैक';
   const doorMat = cfg.doorMatName || mainMat;
+  const bp = L.backPatam || { active: false, left: false, right: false, top: false, lip: 0, sideLDepthTrim: 0, sideRDepthTrim: 0, topDepthTrim: 0, innerDepthTrim: 0, note: '' };
   const parts = [];
   const pushAgg = (name, w, l, qty, edges, mat) => {
     const rw = cdRoundUnit(Math.max(0.1, w));
@@ -10888,18 +11077,36 @@ function cdBuildFreeBoxParts(cfg) {
     else parts.push({ name, width: rw, length: rl, qty, edges, material: mat });
   };
 
-  // Carcass outer panels
-  pushAgg('साइड पैनल', L.D, L.Hc, 2, 'L1', mainMat);
-  pushAgg('टॉप', L.D, L.Wi, 1, 'L1', mainMat);
-  pushAgg('बॉटम', L.D, L.Wi, 1, 'L1', mainMat);
+  // Carcass outer panels (auto Patam rebate on open sides/top & depth trim on closed sides)
+  const sLD = Math.max(0.1, L.D - bp.sideLDepthTrim);
+  const sRD = Math.max(0.1, L.D - bp.sideRDepthTrim);
+  const topD = Math.max(0.1, L.D - bp.topDepthTrim);
+  const botD = Math.max(0.1, L.D - bp.innerDepthTrim);
+  if (bp.active && (bp.left !== bp.right)) {
+    pushAgg('साइड पैनल L' + (bp.left ? bp.note : ''), sLD, L.Hc, 1, 'L1', mainMat);
+    pushAgg('साइड पैनल R' + (bp.right ? bp.note : ''), sRD, L.Hc, 1, 'L1', mainMat);
+  } else {
+    pushAgg('साइड पैनल' + (bp.left ? bp.note : ''), sLD, L.Hc, 2, 'L1', mainMat);
+  }
+  pushAgg('टॉप' + (bp.top ? bp.note : ''), topD, L.Wi, 1, 'L1', mainMat);
+  pushAgg('बॉटम', botD, L.Wi, 1, 'L1', mainMat);
   cfg._resolvedSkirtType = L.sep ? 'separate' : (L.ins ? 'integrated' : 'none');
   if (L.skirt > 0 && !(L.sep && cfg._deferSepPlinth)) {
     pushAgg(L.sep ? 'अलग प्लिंथ' : 'स्कर्टिंग', L.skirt, L.sep ? L.W : L.Wi, 2, 'L1', L.sep ? 'अलग प्लिंथ (ब्लॉकबोर्ड/लकड़ी)' : mainMat);
   }
   if (L.back) {
-    const bW = L.backMode === 'groove' ? (L.Wi + cdFromCm(1.2)) : L.W;
-    const bH = L.backMode === 'groove' ? (L.Hi + cdFromCm(1.2)) : (L.Hc - (L.ins ? L.skirt : 0));
-    pushAgg('बैक पैनल', bW, bH, 1, '', backMat);
+    let bW, bH;
+    if (L.backMode === 'groove') {
+      bW = L.Wi + cdFromCm(1.2);
+      bH = L.Hi + cdFromCm(1.2);
+    } else if (bp.active) {
+      bW = Math.max(0.1, L.W - (bp.left ? bp.lip : cdFromCm(0.2)) - (bp.right ? bp.lip : cdFromCm(0.2)));
+      bH = Math.max(0.1, (L.Hc - (L.ins ? L.skirt : 0)) - (bp.top ? bp.lip : cdFromCm(0.2)) - cdFromCm(0.2));
+    } else {
+      bW = L.W;
+      bH = L.Hc - (L.ins ? L.skirt : 0);
+    }
+    pushAgg('बैक पैनल' + (bp.active ? ' (पटाम)' : ''), bW, bH, 1, '', backMat);
   }
 
   // Internal boards (partitions, shelves, short drawer dividers)
@@ -10987,10 +11194,14 @@ function cdBuildFreeBoxFrontSvg(FL, ox, oy, fCm, pal, u, opts) {
       s += `<line x1="${dx + dw * 0.3}" y1="${dy + dh / 2}" x2="${dx + dw * 0.7}" y2="${dy + dh / 2}" stroke="${pal.drawerFrontStroke || '#b45309'}" stroke-width="1.2" stroke-linecap="round" pointer-events="none"/>`;
       if (dh > 9 && dw > 20) s += `<text x="${dx + dw / 2}" y="${dy + dh - 2}" font-size="${Math.max(3.5, Math.min(5.2, dh * 0.26))}" font-family="Inter" fill="#78350f" text-anchor="middle" pointer-events="none">${cdRoundUnit(dr.frontW)}×${cdRoundUnit(dr.frontH)} • च.${dr.chCm}${dr.frontStyle === 'overlay' ? ' (बाहर)' : ' (अंदर)'}</text>`;
     });
-    if (!lf.drawers.length && lw > 18 && lh > 14) {
-      const fsLeaf = Math.max(4.0, Math.min(6.4, Math.min(lw * 0.14, lh * 0.22)));
+    if (!lf.drawers.length && lw > 12 && lh > 8) {
+      const fsLeaf = Math.max(3.2, Math.min(6.4, Math.min(lw * 0.14, lh * 0.22)));
       const iconTxt = lf.node.type === 'hanger' ? '👔 ' : '';
-      s += `<text x="${lx + lw / 2}" y="${ly + lh / 2 + 2}" font-size="${fsLeaf.toFixed(1)}" font-family="Inter" font-weight="700" fill="${isSel ? '#0f766e' : '#475569'}" text-anchor="middle" pointer-events="none">${iconTxt}${cdRoundUnit(lf.w)}×${cdRoundUnit(lf.h)}</text>`;
+      const dTag = (showDet || pal.isCad) && lw > 26 && lh > 18 ? ` (ग:${cdRoundUnit(FL.Di)})` : '';
+      s += `<text x="${lx + lw / 2}" y="${ly + lh / 2 + 1.8}" font-size="${fsLeaf.toFixed(1)}" font-family="Inter" font-weight="700" fill="${isSel ? '#0f766e' : '#0f172a'}" paint-order="stroke" stroke="#ffffff" stroke-width="1.6" text-anchor="middle" pointer-events="none">${iconTxt}${cdRoundUnit(lf.w)}×${cdRoundUnit(lf.h)}${dTag}</text>`;
+      if ((showDet || pal.isCad) && lw > 22 && lh > 22) {
+        s += `<text x="${lx + lw / 2}" y="${ly + fsLeaf + 2.2}" font-size="${Math.max(2.6, fsLeaf * 0.62).toFixed(1)}" font-family="monospace" font-weight="700" fill="#0369a1" text-anchor="middle" pointer-events="none">गैप: ${cdRoundUnit(lf.w)} चौ × ${cdRoundUnit(lf.h)} ऊ</text>`;
+      }
       if (_fbAllowSelect && FL.leaves.length === 1 && lh > 36) {
         s += `<text x="${lx + lw / 2}" y="${ly + lh / 2 + fsLeaf + 4.5}" font-size="${Math.max(3.8, fsLeaf * 0.78).toFixed(1)}" font-family="Inter" font-weight="700" fill="#0f766e" text-anchor="middle" pointer-events="none">टैप करके बाँटें</text>`;
       }
@@ -11006,8 +11217,18 @@ function cdBuildFreeBoxFrontSvg(FL, ox, oy, fCm, pal, u, opts) {
     s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${bFill}" stroke="${bStrk}" stroke-width="0.6" pointer-events="none"/>`;
     if (b.kind === 'hingeFiller' && bh > 12) {
       s += `<text x="${bx + bw / 2}" y="${by + bh / 2}" font-size="${Math.max(3.2, Math.min(4.8, bw * 0.9))}" font-family="Inter" font-weight="800" fill="#0f172a" text-anchor="middle" transform="rotate(-90 ${bx + bw / 2} ${by + bh / 2})" pointer-events="none">${cdRoundUnit(b.w)}</text>`;
+    } else if ((showDet || pal.isCad) && b.kind === 'shelf' && bw >= 22) {
+      const shFs = Math.max(2.6, Math.min(4.1, fTxt * 0.64));
+      s += `<text x="${bx + bw / 2}" y="${by - 1.6}" font-size="${shFs.toFixed(1)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.6" text-anchor="middle" pointer-events="none">शेल्फ ${cdRoundUnit(b.w)}×${cdRoundUnit(b.d || FL.Di)}</text>`;
+    } else if ((showDet || pal.isCad) && b.kind === 'partition' && bh >= 28) {
+      const pFs = Math.max(2.5, Math.min(3.8, fTxt * 0.58));
+      s += `<text x="${bx + bw / 2}" y="${by + bh / 2}" font-size="${pFs.toFixed(1)}" font-family="monospace" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="1.4" text-anchor="middle" transform="rotate(-90 ${bx + bw / 2} ${by + bh / 2})" pointer-events="none">पार्ट. ${cdRoundUnit(b.h)}×${cdRoundUnit(b.d || FL.Di)}</text>`;
     }
   });
+  if ((showDet || pal.isCad) && fW >= 32) {
+    const btFs = Math.max(2.6, Math.min(3.9, fTxt * 0.62));
+    s += `<text x="${ox + fW / 2}" y="${oy - 1.8}" font-size="${btFs.toFixed(1)}" font-family="Inter" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="1.6" text-anchor="middle" pointer-events="none">शीट मो.: ${cdRoundUnit(FL.T)} ${u} • अंदर चौ.: ${cdRoundUnit(FL.Wi)} • ऊ.: ${cdRoundUnit(FL.Hi)}</text>`;
+  }
   if (FL.doors > 0 && !cdXrayMode) {
     const gCm = FL.gap * fCm;
     const isIn = FL.doorStyle === 'inside';
@@ -11930,7 +12151,7 @@ function cdBuildParts(cfg) {
   if (cfg && cfg.isDoorOnlyMode) return cdBuildDoorOnlyParts(cfg);
   if (cfg && cfg.isDoorMode) return cdBuildDoorParts(cfg);
   const { W, H, D, T, compartments, shelves, drawers, drawerH, back, backT,
-          backMode, frontSetback, joinery, customCorners, customTopRails, skirtH, skirtType, skirtWhere,
+          backMode, backOpenSides, backPatamLipMm, frontSetback, joinery, customCorners, customTopRails, skirtH, skirtType, skirtWhere,
           mainMatName, backMatName, doorMatName, doors, doorGap,
           doorPlacement, doorCover, doorBottomGap, doorAlignMode, doorSides,
           drawerChannelType, drawerChannel, drawerHingeMode,
@@ -11953,6 +12174,7 @@ function cdBuildParts(cfg) {
   const gap = cdFromCm((isNaN(doorGap) ? 2 : Math.max(0, doorGap)) / 10);
   const tb = back ? cdFromCm(backT || 0.6) : 0;
   const bmode = backMode || 'glue';
+  const bp = cdCalcBackPatam(T, tb, !!back, bmode, f, backOpenSides || 'none', backPatamLipMm);
   const fs = Math.max(0, frontSetback || 0);
   const chType = drawerChannelType || 'side27';
   const chSpec = drawerChannel || 'auto';
@@ -12025,7 +12247,11 @@ function cdBuildParts(cfg) {
     const leftEdgeW = (uNs === 2 || uOneSideLeft) ? T : ((uNs === 0) ? Math.max(0, (Wu - Wi) / 2) : 0);
     const rightEdgeW = (uNs === 2 || (uNs === 1 && !uOneSideLeft)) ? T : ((uNs === 0) ? Math.max(0, (Wu - Wi) - leftEdgeW) : 0);
     const Hi = Math.max(0.1, Hu - u - (opts.noTop ? T : 2 * T));
-    const Ds = Math.max(0.1, ((back && (bmode === 'groove' || f === '23')) ? (Dc - tb - cdFromCm(1.0)) : Dc) - fs);
+    const Ds = Math.max(0.1, ((back && (bmode === 'groove' || f === '23')) ? (Dc - tb - cdFromCm(1.0)) : (Dc - bp.innerDepthTrim)) - fs);
+    const sideLD = Math.max(0.1, Dc - bp.sideLDepthTrim);
+    const sideRD = Math.max(0.1, Dc - bp.sideRDepthTrim);
+    const topD = Math.max(0.1, Dc - bp.topDepthTrim);
+    const botD = Math.max(0.1, Dc - bp.innerDepthTrim);
 
     const pattiOutActive = (!opts.noDrawers && drawers > 0 && dPattiSideMode === 'outside' && (dHandleType === 'taper' || dHandleType === 'lpatti'));
     const sideNotchNote = pattiOutActive ? ' (आगे पट्टी खाँचा)' : '';
@@ -12035,17 +12261,17 @@ function cdBuildParts(cfg) {
       const sRH = Math.max(0.1, Hu - (A[1] ? 0 : T) - (A[3] ? 0 : (u + T)));
       const eL = (A[0] && A[2]) ? 'L1W1W2' : ((A[0] || A[2]) ? 'L1W1' : 'L1');
       const eR = (A[1] && A[3]) ? 'L1W1W2' : ((A[1] || A[3]) ? 'L1W1' : 'L1');
-      parts.push({ name: tag + 'साइड L' + sideNotchNote, width: cdRoundUnit(Dc), length: cdRoundUnit(sLH), qty: 1, edges: eL, material: mainMatName });
-      parts.push({ name: tag + 'साइड R' + sideNotchNote, width: cdRoundUnit(Dc), length: cdRoundUnit(sRH), qty: 1, edges: eR, material: mainMatName });
+      parts.push({ name: tag + 'साइड L' + sideNotchNote + (bp.left ? bp.note : ''), width: cdRoundUnit(sideLD), length: cdRoundUnit(sLH), qty: 1, edges: eL, material: mainMatName });
+      parts.push({ name: tag + 'साइड R' + sideNotchNote + (bp.right ? bp.note : ''), width: cdRoundUnit(sideRD), length: cdRoundUnit(sRH), qty: 1, edges: eR, material: mainMatName });
     } else if (uNs === 1) {
       if (uOneSideLeft) {
         const sLH = Math.max(0.1, Hu - (A[0] ? 0 : T) - (A[2] ? 0 : (u + T)));
         const eL = (A[0] && A[2]) ? 'L1W1W2' : ((A[0] || A[2]) ? 'L1W1' : 'L1');
-        parts.push({ name: tag + 'साइड (बायाँ)' + sideNotchNote, width: cdRoundUnit(Dc), length: cdRoundUnit(sLH), qty: 1, edges: eL, material: mainMatName });
+        parts.push({ name: tag + 'साइड (बायाँ)' + sideNotchNote + (bp.left ? bp.note : ''), width: cdRoundUnit(sideLD), length: cdRoundUnit(sLH), qty: 1, edges: eL, material: mainMatName });
       } else {
         const sRH = Math.max(0.1, Hu - (A[1] ? 0 : T) - (A[3] ? 0 : (u + T)));
         const eR = (A[1] && A[3]) ? 'L1W1W2' : ((A[1] || A[3]) ? 'L1W1' : 'L1');
-        parts.push({ name: tag + 'साइड' + sideNotchNote, width: cdRoundUnit(Dc), length: cdRoundUnit(sRH), qty: 1, edges: eR, material: mainMatName });
+        parts.push({ name: tag + 'साइड' + sideNotchNote + (bp.right ? bp.note : ''), width: cdRoundUnit(sideRD), length: cdRoundUnit(sRH), qty: 1, edges: eR, material: mainMatName });
       }
     }
 
@@ -12119,25 +12345,25 @@ function cdBuildParts(cfg) {
           const doorT_eff = String(doorMatName || '').includes('12mm') ? cdFromCm(1.2) : T;
           const hasFrontOverlay = ((unitDoors > 0 && doorPlacement !== 'inside' && doorPlacement !== 'slide') || (!opts.noDrawers && drawers > 0 && dFrontStyle === 'overlay'));
           const doorAdd = hasFrontOverlay ? doorT_eff : 0;
-          const backAdd = (back && bmode === 'glue' && f !== '23') ? tb : 0;
+          const backAdd = (back && bmode === 'glue' && f !== '23' && !bp.active) ? tb : 0;
           mainTopD = D + doorAdd + cdFromCm(0.3) + backAdd;
           mainTopW = (topRailsMainTopW && topRailsMainTopW > 0) ? topRailsMainTopW : Wu;
           parts.push({ name: tag + 'मेन टॉप (रेल ऊपर)', width: cdRoundUnit(mainTopD), length: cdRoundUnit(mainTopW), qty: 1, edges: 'L1W1W2', material: mainMatName });
         }
       } else if (f === '17') {
         groupedBays.forEach(g => {
-          parts.push({ name: tag + 'टॉप' + baySuffix(g), width: cdRoundUnit(Dc), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
+          parts.push({ name: tag + 'टॉप' + baySuffix(g) + (bp.top ? bp.note : ''), width: cdRoundUnit(topD), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
         });
       } else {
-        parts.push({ name: tag + 'टॉप', width: cdRoundUnit(Dc), length: cdRoundUnit(tw), qty: 1, edges: 'L1', material: mainMatName });
+        parts.push({ name: tag + 'टॉप' + (bp.top ? bp.note : ''), width: cdRoundUnit(topD), length: cdRoundUnit(tw), qty: 1, edges: 'L1', material: mainMatName });
       }
     }
     if (f === '17') {
       groupedBays.forEach(g => {
-        parts.push({ name: tag + botName + baySuffix(g), width: cdRoundUnit(Dc), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
+        parts.push({ name: tag + botName + baySuffix(g), width: cdRoundUnit(botD), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
       });
     } else {
-      parts.push({ name: tag + botName, width: cdRoundUnit(Dc), length: cdRoundUnit(bw), qty: 1, edges: 'L1', material: mainMatName });
+      parts.push({ name: tag + botName, width: cdRoundUnit(botD), length: cdRoundUnit(bw), qty: 1, edges: 'L1', material: mainMatName });
     }
 
     if (pp > 0) {
@@ -12513,7 +12739,13 @@ function cdBuildParts(cfg) {
 
     if (back) {
       if (bmode === 'glue' && f !== '23') {
-        parts.push({ name: tag + 'बैक', width: cdRoundUnit(Math.max(0.1, Wu - cdFromCm(0.4))), length: cdRoundUnit(Math.max(0.1, Hu - u - cdFromCm(0.4))), qty: 1, edges: '', material: backMatName || '6mm बैक' });
+        if (bp.active) {
+          const bW = Math.max(0.1, Wu - (bp.left ? bp.lip : cdFromCm(0.2)) - (bp.right ? bp.lip : cdFromCm(0.2)));
+          const bH = Math.max(0.1, (Hu - u) - (bp.top ? bp.lip : cdFromCm(0.2)) - cdFromCm(0.2));
+          parts.push({ name: tag + 'बैक (पटाम)', width: cdRoundUnit(bW), length: cdRoundUnit(bH), qty: 1, edges: '', material: backMatName || '6mm बैक' });
+        } else {
+          parts.push({ name: tag + 'बैक', width: cdRoundUnit(Math.max(0.1, Wu - cdFromCm(0.4))), length: cdRoundUnit(Math.max(0.1, Hu - u - cdFromCm(0.4))), qty: 1, edges: '', material: backMatName || '6mm बैक' });
+        }
       } else {
         const extra = (f === '23') ? cdFromCm(0.8) : cdFromCm(1.6);
         const extraW = (uNs === 0) ? 0 : (uNs === 1 ? extra / 2 : extra);
@@ -12557,7 +12789,7 @@ function cdBuildParts(cfg) {
       drawerBottomGap: dBotGap, drawerTopCover: dTopCover, drawerTopGap: dTopGap,
       drawerHandleType: dHandleType, drawerHandlePos: dHandlePos,
       drawerFrontOverrideW: ovNum('frontW'), drawerFrontOverrideH: ovNum('frontH'),
-      Ds, Dc, tb, bmode, fs, hasMainTop, mainTopD, mainTopW,
+      Ds, Dc, tb, bmode, backPatam: bp, fs, hasMainTop, mainTopD, mainTopW,
       hangerRod: !!cfg.hangerRod, hangerFloorH: effHangerFloorH, hangerTopShelf: effHangerTopShelfOn ? 1 : 0, hangerTopGap: effHangerTopGap,
       hasHangerTopShelf, hangerTopShelfFloorY
     };
@@ -12949,6 +13181,8 @@ window.cdGenerate = function() {
           back: String(m.back ?? '1') === '1',
           backT: cdFromCm(parseFloat(m.backT) || 0.6),
           backMode: m.backMode || 'glue',
+          backOpenSides: m.backOpenSides || 'none',
+          backPatamLipMm: (m.backPatamLipMm !== undefined && m.backPatamLipMm !== '') ? (parseFloat(m.backPatamLipMm) || 5) : 5,
           doors: parseInt(m.doors) || 0,
           doorGap: isNaN(parsedGap) ? 2 : Math.max(0, parsedGap),
           doorPlacement: m.doorPlacement || 'overlay',
@@ -13023,6 +13257,8 @@ window.cdGenerate = function() {
         back: m.back === '1',
         backT: parseFloat(m.backT) || 0.6,
         backMode: m.backMode || 'glue',
+        backOpenSides: m.backOpenSides || 'none',
+        backPatamLipMm: (m.backPatamLipMm !== undefined && m.backPatamLipMm !== '') ? (parseFloat(m.backPatamLipMm) || 5) : 5,
         joinery: mJoinery,
         customCorners: mCorners,
         customTopRails: mTopRails,
@@ -13241,6 +13477,7 @@ window.cdGenerate = function() {
       drawerChannel: document.getElementById('cdAdvDrawerChannel')?.value || 'auto',
       drawerHingeMode: document.getElementById('cdAdvDrawerHingeMode')?.value || 'auto',
       drawerPos: document.getElementById('cdAdvDrawerPos')?.value || 'bottom',
+      drawerMidBotGap: parseFloat(document.getElementById('cdAdvDrawerMidBotGap')?.value) || 0,
       drawerFrontStyle: document.getElementById('cdAdvDrawerFrontStyle')?.value || 'inside',
       drawerCover: document.getElementById('cdAdvDrawerCover')?.value || 'skirt',
       drawerBottomGap: parseFloat(document.getElementById('cdAdvDrawerBottomGap')?.value) || 0,
@@ -13255,6 +13492,8 @@ window.cdGenerate = function() {
       back: String(document.getElementById('cdAdvBack').value) === '1',
       backT: parseFloat(document.getElementById('cdAdvBackT').value) || 0.6,
       backMode: document.getElementById('cdAdvBackMode')?.value || 'glue',
+      backOpenSides: document.getElementById('cdAdvBackOpenSides')?.value || 'none',
+      backPatamLipMm: document.getElementById('cdAdvBackPatamLipMm')?.value,
       joinery: advMethod,
       customCorners: [0,1,2,3].map(i => parseInt(document.getElementById('cdAdvC' + i)?.value ?? 1)),
       customTopRails: !!document.getElementById('cdAdvTopRails')?.checked,
@@ -13301,6 +13540,7 @@ window.cdGenerate = function() {
       drawerChannel: document.getElementById('cdDrawerChannel')?.value || 'auto',
       drawerHingeMode: document.getElementById('cdDrawerHingeMode')?.value || 'auto',
       drawerPos: document.getElementById('cdDrawerPos')?.value || 'bottom',
+      drawerMidBotGap: parseFloat(document.getElementById('cdDrawerMidBotGap')?.value) || 0,
       drawerFrontStyle: document.getElementById('cdDrawerFrontStyle')?.value || 'inside',
       drawerCover: document.getElementById('cdDrawerCover')?.value || 'skirt',
       drawerBottomGap: parseFloat(document.getElementById('cdDrawerBottomGap')?.value) || 0,
@@ -13315,6 +13555,8 @@ window.cdGenerate = function() {
       back: String(document.getElementById('cdBack').value) === '1',
       backT: parseFloat(document.getElementById('cdBackT').value) || 0.6,
       backMode: document.getElementById('cdBackMode')?.value || 'glue',
+      backOpenSides: document.getElementById('cdBackOpenSides')?.value || 'none',
+      backPatamLipMm: document.getElementById('cdBackPatamLipMm')?.value,
       joinery: singleMethod,
       customCorners: singleCorners,
       customTopRails: singleTopRails,
@@ -13941,21 +14183,21 @@ function cdRenderPartsTable() {
     inpName.oninput = function() { cdLastParts[i].name = this.value; cdDrawSvgPreview(); cdUpdateCopyTextArea(); };
     tdName.appendChild(inpName); tr.appendChild(tdName);
 
-    const tdW = document.createElement('td');
+    const tdW = document.createElement('td'); tdW.className = 'cd-col-w';
     const inpW = document.createElement('input');
-    inpW.type = 'number'; inpW.step = 'any'; inpW.className = 'cd-cell-input cd-cell-num'; inpW.value = p.width;
+    inpW.type = 'number'; inpW.step = 'any'; inpW.className = 'cd-cell-input cd-cell-num cd-cell-dim'; inpW.value = p.width;
     inpW.oninput = function() { cdLastParts[i].width = parseFloat(this.value) || 0; cdRenderHardware(); cdDrawSvgPreview(); cdUpdateCopyTextArea(); };
     tdW.appendChild(inpW); tr.appendChild(tdW);
 
-    const tdL = document.createElement('td');
+    const tdL = document.createElement('td'); tdL.className = 'cd-col-l';
     const inpL = document.createElement('input');
-    inpL.type = 'number'; inpL.step = 'any'; inpL.className = 'cd-cell-input cd-cell-num'; inpL.value = p.length;
+    inpL.type = 'number'; inpL.step = 'any'; inpL.className = 'cd-cell-input cd-cell-num cd-cell-dim'; inpL.value = p.length;
     inpL.oninput = function() { cdLastParts[i].length = parseFloat(this.value) || 0; cdRenderHardware(); cdDrawSvgPreview(); cdUpdateCopyTextArea(); };
     tdL.appendChild(inpL); tr.appendChild(tdL);
 
-    const tdQ = document.createElement('td');
+    const tdQ = document.createElement('td'); tdQ.className = 'cd-col-q';
     const inpQ = document.createElement('input');
-    inpQ.type = 'number'; inpQ.min = '1'; inpQ.step = '1'; inpQ.className = 'cd-cell-input cd-cell-num'; inpQ.value = p.qty;
+    inpQ.type = 'number'; inpQ.min = '1'; inpQ.max = '999'; inpQ.step = '1'; inpQ.className = 'cd-cell-input cd-cell-num cd-cell-qty'; inpQ.value = p.qty;
     inpQ.oninput = function() { cdLastParts[i].qty = Math.max(1, parseInt(this.value) || 1); cdUpdateTotal(); };
     tdQ.appendChild(inpQ); tr.appendChild(tdQ);
 
@@ -14315,8 +14557,12 @@ function cdBuildCadDefs() {
       <rect width="7" height="7" fill="#ffffff" />
       <line x1="0" y1="0" x2="0" y2="7" stroke="#64748b" stroke-width="0.45" stroke-opacity="0.22" />
     </pattern>
-    <pattern id="cdCadGrid" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e2e8f0" stroke-width="0.4" />
+    <pattern id="cdCadGridMinor" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#e2e8f0" stroke-width="0.32" />
+    </pattern>
+    <pattern id="cdCadGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <rect width="50" height="50" fill="url(#cdCadGridMinor)" />
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#cbd5e1" stroke-width="0.55" />
     </pattern>
     <pattern id="cdPatMirror" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
       <rect width="16" height="16" fill="#dbeafe" fill-opacity="0.65" />
@@ -14637,24 +14883,42 @@ function cdDrawSingleModuleSvg(cfg, originX, originY, fCm, u, fTxt, doorParts, d
     out += `<rect x="${originX + W - T}" y="${y1R}" width="${T}" height="${Math.max(1, y2R - y1R)}" fill="${bodySideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '1.15' : '0.8'}" />`;
   }
 
-  if (showDet) {
-    const tagFs = Math.max(3.2, Math.min(4.6, fTxt * 0.72));
+  if (showDet || pal.isCad) {
+    const tagFs = Math.max(3.0, Math.min(4.4, fTxt * 0.68));
+    const detDUnit = (layout && layout.Ds) ? cdRoundUnit(layout.Ds) : cdRoundUnit(Math.max(1, (cfg.D || 0) - (cfg.frontSetback || 0)));
     if (showTop) {
       const topInfo = cdFindPartInfo(modIdxRef, p => p.name.includes('टॉप') && !p.name.includes('मेन') && !p.name.includes('दराज़'));
       if (tw >= 6) out += `<line x1="${tx + 1}" y1="${boxTopY + T - 0.6}" x2="${tx + tw - 1}" y2="${boxTopY + T - 0.6}" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2.4,1.6" />`;
       if (topInfo && tw >= 16) out += cdSvgTagPill(tx + 10, boxTopY + T * 0.5, '#' + topInfo.num, tagFs, '#1d4ed8');
+      if (tw >= 36 && (cdXrayMode || doorParts.length === 0)) {
+        const tLbl = topInfo ? `टॉप ${topInfo.part.width}×${topInfo.part.length} (मो.${cdRoundUnit(cfg.T)})` : `टॉप ${cdRoundUnit(tw / fCm)}×${cdRoundUnit(cfg.D)} (मो.${cdRoundUnit(cfg.T)})`;
+        out += `<text x="${tx + tw / 2}" y="${boxTopY - 2.2}" font-size="${Math.max(2.6, fTxt * 0.60)}" font-family="Inter" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#ffffff" stroke-width="1.6" text-anchor="middle">${tLbl}</text>`;
+      }
     }
     const botInfo = cdFindPartInfo(modIdxRef, p => p.name.includes('बॉटम') && !p.name.includes('दराज़'));
     if (bw >= 6) out += `<line x1="${bx + 1}" y1="${botPanelY + 0.6}" x2="${bx + bw - 1}" y2="${botPanelY + 0.6}" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="2.4,1.6" />`;
     if (botInfo && bw >= 16) out += cdSvgTagPill(bx + 10, botPanelY + T * 0.5, '#' + botInfo.num, tagFs, '#1d4ed8');
+    if (bw >= 36 && (cdXrayMode || doorParts.length === 0)) {
+      const bLbl = botInfo ? `बॉटम ${botInfo.part.width}×${botInfo.part.length} (मो.${cdRoundUnit(cfg.T)})` : `बॉटम ${cdRoundUnit(bw / fCm)}×${cdRoundUnit(cfg.D)}`;
+      out += `<text x="${bx + bw / 2}" y="${botPanelY + T / 2 + 1.1}" font-size="${Math.max(2.4, fTxt * 0.55)}" font-family="Inter" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#ffffff" stroke-width="1.5" text-anchor="middle">${bLbl}</text>`;
+    }
     if (lp && (y2L - y1L) >= 16) {
       const sLInfo = cdFindPartInfo(modIdxRef, p => p.name.includes('साइड L') || p.name.includes('साइड (बायाँ)'));
       if (sLInfo) out += cdSvgTagPill(originX + Math.max(4, T / 2), y1L + Math.min(18, (y2L - y1L) * 0.2), '#' + sLInfo.num, tagFs, '#b45309');
+      if ((y2L - y1L) >= 48 && (cdXrayMode || doorParts.length === 0)) {
+        const slSz = sLInfo ? `${sLInfo.part.width}×${sLInfo.part.length}` : `${cdRoundUnit(cfg.D)}×${cdRoundUnit((y2L - y1L) / fCm)}`;
+        out += `<text x="${originX + T / 2}" y="${(y1L + y2L) / 2}" font-size="${Math.max(2.4, fTxt * 0.54)}" font-family="monospace" font-weight="700" fill="#92400e" paint-order="stroke" stroke="#ffffff" stroke-width="1.4" text-anchor="middle" transform="rotate(-90 ${originX + T / 2} ${(y1L + y2L) / 2})">साइड ${slSz} (${cdRoundUnit(cfg.T)})</text>`;
+      }
     }
     if (rp && (y2R - y1R) >= 16) {
       const sRInfo = cdFindPartInfo(modIdxRef, p => p.name.includes('साइड R') || (p.name.endsWith('साइड') && !p.name.includes('दराज़')));
       if (sRInfo) out += cdSvgTagPill(originX + W - Math.max(4, T / 2), y1R + Math.min(18, (y2R - y1R) * 0.2), '#' + sRInfo.num, tagFs, '#b45309');
+      if ((y2R - y1R) >= 48 && (cdXrayMode || doorParts.length === 0)) {
+        const srSz = sRInfo ? `${sRInfo.part.width}×${sRInfo.part.length}` : `${cdRoundUnit(cfg.D)}×${cdRoundUnit((y2R - y1R) / fCm)}`;
+        out += `<text x="${originX + W - T / 2}" y="${(y1R + y2R) / 2}" font-size="${Math.max(2.4, fTxt * 0.54)}" font-family="monospace" font-weight="700" fill="#92400e" paint-order="stroke" stroke="#ffffff" stroke-width="1.4" text-anchor="middle" transform="rotate(90 ${originX + W - T / 2} ${(y1R + y2R) / 2})">साइड ${srSz} (${cdRoundUnit(cfg.T)})</text>`;
+      }
     }
+    void detDUnit;
   }
 
   // Groove Joint (Way 22)
@@ -14720,8 +14984,11 @@ function cdDrawSingleModuleSvg(cfg, originX, originY, fCm, u, fTxt, doorParts, d
     }
     for (let c = 0; c < compCount; c++) {
       const b = baysSvg[c];
-      out += `<text x="${b.x + b.w/2}" y="${boxTopY + T + fTxt + 2}" font-size="${fTxt}" font-family="Inter" font-weight="${pal.isCad ? '700' : '500'}" fill="${pal.bayText}" paint-order="stroke" stroke="${pal.isCad ? '#fff' : 'none'}" stroke-width="2" text-anchor="middle">${cdRoundUnit(b.rawW)} ${u}</text>`;
+      out += `<text x="${b.x + b.w/2}" y="${boxTopY + T + fTxt + 2}" font-size="${Math.max(3.0, fTxt * 0.88)}" font-family="Inter" font-weight="700" fill="${pal.bayText}" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="middle">चौ.: ${cdRoundUnit(b.rawW)} ${u}</text>`;
     }
+  } else if ((showDet || pal.isCad) && baysSvg[0] && (cdXrayMode || doorParts.length === 0)) {
+    const b0 = baysSvg[0];
+    out += `<text x="${b0.x + b0.w/2}" y="${boxTopY + T + fTxt + 1.5}" font-size="${Math.max(3.0, fTxt * 0.84)}" font-family="Inter" font-weight="700" fill="${pal.bayText}" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="middle">अंदर चौ.: ${cdRoundUnit(b0.rawW)} ${u} • मो.: ${cdRoundUnit(cfg.T)}</text>`;
   }
 
   const drawersPerComp = boxOpts.noDrawers ? 0 : Math.max(0, cfg.drawers || 0);
@@ -14942,21 +15209,47 @@ function cdDrawSingleModuleSvg(cfg, originX, originY, fCm, u, fTxt, doorParts, d
     const stA = Math.max(4, shZoneEndY - shZoneStartY);
     const sp = stA / (shelvesPerComp + 1);
     if (shelvesPerComp > 0) {
-      const shelfInfo = showDet ? cdFindPartInfo(modIdxRef, p => p.name.includes('शेल्फ') && !p.name.includes('दराज़') && !p.name.includes('हैंगर')) : null;
+      const shelfInfo = (showDet || pal.isCad) ? cdFindPartInfo(modIdxRef, p => p.name.includes('शेल्फ') && !p.name.includes('दराज़') && !p.name.includes('हैंगर')) : null;
+      const shDepthUnit = (layout && layout.Ds) ? cdRoundUnit(layout.Ds) : cdRoundUnit(Math.max(1, (cfg.D || 0) - (cfg.frontSetback || 0)));
+      const shRectH = Math.max(1, T * 0.85);
+      const showShLabels = (cdXrayMode || doorParts.length === 0);
       for (let i = 1; i <= shelvesPerComp; i++) {
         const sy = shZoneStartY + i * sp;
         if (c === 0) allShelfYsSvg.push(sy);
-        out += `<rect x="${compX}" y="${sy - T*0.4}" width="${bayW}" height="${Math.max(1, T*0.85)}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.9' : '0.6'}" />`;
-        if (showDet && (cdXrayMode || doorParts.length === 0)) {
+        out += `<rect x="${compX}" y="${sy - T*0.4}" width="${bayW}" height="${shRectH}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.9' : '0.6'}" />`;
+        if ((showDet || pal.isCad) && showShLabels) {
           if (bayW >= 6) out += `<line x1="${compX + 1}" y1="${sy - T*0.35}" x2="${compX + bayW - 1}" y2="${sy - T*0.35}" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2.2,1.5" />`;
           if (shelfInfo && c === 0 && i === 1 && bayW >= 18) {
             out += cdSvgTagPill(compX + bayW - 9, sy, '#' + shelfInfo.num, Math.max(3.0, fTxt * 0.66), '#0369a1');
           }
+          if (bayW >= 24) {
+            const shSzLbl = shelfInfo ? `शेल्फ ${shelfInfo.part.width}×${shelfInfo.part.length}` : `शेल्फ ${cdRoundUnit(b.rawW)}×${shDepthUnit}`;
+            out += `<text x="${compX + bayW / 2}" y="${sy - T * 0.4 - 1.5}" font-size="${Math.max(2.6, fTxt * 0.62)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.6" text-anchor="middle">${shSzLbl}</text>`;
+          }
         }
       }
-      if (c === 0 && (cdXrayMode || doorParts.length === 0)) {
-        out += `<text x="${compX + bayW/2}" y="${shZoneStartY + sp/2 + fTxt*0.3}" font-size="${Math.max(3.8, fTxt*0.88)}" font-family="Inter" font-weight="${pal.isCad ? '600' : '400'}" fill="${pal.shelfText}" paint-order="stroke" stroke="${pal.isCad ? '#fff' : 'none'}" stroke-width="2" text-anchor="middle">गैप: ${cdRoundUnit(sp / fCm)} ${u}</text>`;
+      if (showShLabels) {
+        // Show EVERY vertical clear gap between shelves (face-to-face)
+        const gapEdges = [shZoneStartY];
+        for (let i = 1; i <= shelvesPerComp; i++) {
+          const sy = shZoneStartY + i * sp;
+          gapEdges.push(sy - T * 0.4);
+          gapEdges.push(sy - T * 0.4 + shRectH);
+        }
+        gapEdges.push(shZoneEndY);
+        for (let g = 0; g < gapEdges.length; g += 2) {
+          const gTop = gapEdges[g], gBot = gapEdges[g + 1];
+          const gPx = gBot - gTop;
+          if (gPx >= 5 && ((showDet || pal.isCad) || (c === 0 && g === 0))) {
+            const gVal = cdRoundUnit(gPx / fCm);
+            const gX = compX + bayW / 2;
+            const gY = (gTop + gBot) / 2 + fTxt * 0.25;
+            out += `<text x="${gX}" y="${gY}" font-size="${Math.max(2.9, Math.min(fTxt * 0.80, gPx * 0.42))}" font-family="Inter" font-weight="700" fill="${pal.shelfText}" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="middle">गैप: ${gVal} ${u}</text>`;
+          }
+        }
       }
+    } else if ((showDet || pal.isCad) && (cdXrayMode || doorParts.length === 0) && (openEndY - openStartY) >= 12) {
+      out += `<text x="${compX + bayW / 2}" y="${(openStartY + openEndY) / 2 + fTxt * 0.25}" font-size="${Math.max(3.0, fTxt * 0.78)}" font-family="Inter" font-weight="700" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="middle">खाना गैप: ${cdRoundUnit((openEndY - openStartY) / fCm)} ${u}</text>`;
     }
 
     // Hanger Rod & Clothes Hangers (default 190cm from floor, editable)
@@ -15038,6 +15331,10 @@ function cdDrawSingleModuleSvg(cfg, originX, originY, fCm, u, fTxt, doorParts, d
       }
       if (dPartObj) {
         out += `<text x="${rectX + rectW/2}" y="${dY + doorH/2 - fTxt*0.6}" font-size="${fTxt}" font-family="Inter" fill="${pal.doorText}" font-weight="bold" paint-order="stroke" stroke="${pal.isCad ? '#fff' : 'none'}" stroke-width="2.4" text-anchor="middle">${dPartObj.width} × ${dPartObj.length}${zoneTag ? ' ' + zoneTag : ''}</text>`;
+      }
+      if ((showDet || pal.isCad) && dIdx === 0 && rectW >= 26 && (cfg.doorGap === undefined || parseFloat(cfg.doorGap) > 0)) {
+        const dgMm = (cfg.doorGap === undefined ? 2 : parseFloat(cfg.doorGap));
+        out += `<text x="${rectX + rectW / 2}" y="${dY + doorH - 3.2}" font-size="${Math.max(2.5, fTxt * 0.56)}" font-family="monospace" font-weight="700" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="1.4" text-anchor="middle">डोर गैप: ${dgMm}mm</text>`;
       }
       if (showDet) {
         const dPartInfo = dPartObj ? cdFindPartInfo(modIdxRef, p => p === dPartObj || p.name === dPartObj.name) : null;
@@ -15133,10 +15430,20 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
   const isSkirt = (skirtH > 0 && effSkirtType !== 'none');
   const bmode = targetCfg.backMode || layout.bmode || 'glue';
   const tb = targetCfg.back ? cdFromCm(targetCfg.backT || 0.6) * fCm : 0;
-  const backBehind = (targetCfg.back && bmode === 'glue' && f !== '23') ? tb : 0;
+  const isFreeBoxEarly = !!(targetCfg.isFreeBoxMode && targetCfg._freeBoxLayout);
+  const bpSide = isFreeBoxEarly
+    ? (targetCfg._freeBoxLayout.backPatam || { active: false })
+    : (layout.backPatam || cdCalcBackPatam(targetCfg.T, cdFromCm(targetCfg.backT || 0.6), !!targetCfg.back, bmode, f, targetCfg.backOpenSides || 'none', targetCfg.backPatamLipMm));
+  const isGrooveBackMode = !!(targetCfg.back && tb > 0 && (bmode === 'groove' || f === '23'));
+  const isPatamBack = !!(targetCfg.back && tb > 0 && !isGrooveBackMode && bpSide && bpSide.active);
+  const isGlueBackMode = !!(targetCfg.back && tb > 0 && !isGrooveBackMode && !isPatamBack);
+  const backBehind = isGlueBackMode ? tb : 0;
+  const backInnerOff = isGrooveBackMode ? (tb + cdFromCm(1) * fCm) : (isPatamBack ? tb : 0);
+  const grvDepthSide = Math.min(T * 0.85, cdFromCm(f === '23' ? 0.4 : (isFreeBoxEarly ? 0.6 : 0.8)) * fCm);
   const fs = Math.max(0, targetCfg.frontSetback || 0) * fCm;
+  const frontTrimSide = fs + ((f === '24') ? cdFromCm(1.8) * fCm : 0);
   const Dc = (f === '24') ? Math.max(2, D - cdFromCm(1.8) * fCm) : D;
-  const Ds = (layout.Ds ? layout.Ds * fCm : Math.max(2, ((targetCfg.back && (bmode === 'groove' || f === '23')) ? (Dc - tb - cdFromCm(1) * fCm) : Dc) - fs));
+  const Ds = (layout.Ds ? layout.Ds * fCm : Math.max(2, (Dc - backInnerOff) - fs));
   const doorT = String(targetCfg.doorMatName || '').includes('12mm') ? cdFromCm(1.2) * fCm : T;
 
   const backX = originX + backBehind;
@@ -15146,24 +15453,33 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
   const skY = boxBottomY - skirtH;
   const botPanelY = isSkirt ? (skY - T) : (boxBottomY - T);
 
-  // Outer frame fill (side panel cross section)
-  out += `<rect x="${backX}" y="${boxTopY}" width="${Dc}" height="${H - (effSkirtType === 'separate' ? skirtH : 0)}" fill="${pal.isCad ? 'url(#cdHatchLight)' : pal.sidePanelBg}" fill-opacity="${pal.isCad ? '1' : pal.sidePanelBgOp}" stroke="${pal.sidePanelBgStroke}" stroke-width="${pal.isCad ? '1.2' : '0.9'}" />`;
+  // Outer frame fill (exact depth matching open vs closed sides in Patam mode)
+  const sideStartTrim = (isPatamBack && !bpSide.left && !bpSide.right) ? tb : 0;
+  out += `<rect x="${backX + sideStartTrim}" y="${boxTopY}" width="${Math.max(2, Dc - sideStartTrim)}" height="${H - (effSkirtType === 'separate' ? skirtH : 0)}" fill="${pal.isCad ? 'url(#cdHatchLight)' : pal.sidePanelBg}" fill-opacity="${pal.isCad ? '1' : pal.sidePanelBgOp}" stroke="${pal.sidePanelBgStroke}" stroke-width="${pal.isCad ? '1.2' : '0.9'}" />`;
 
-  // Back panel (side view) + Groove pocket highlight
+  // Back panel (side view) + exact Groove / Patam pocket geometry
   if (targetCfg.back && tb > 0) {
-    const bpX = backBehind > 0 ? originX : (backX + cdFromCm(1) * fCm);
-    const bpTop = backBehind > 0 ? boxTopY : (boxTopY + T * 0.5);
-    const bpBot = isSkirt ? (botPanelY + T * 0.5) : boxBottomY;
-    const isGrooveBack = (bmode === 'groove' || f === '23');
-    if (isGrooveBack) {
-      out += `<rect x="${bpX - 0.8}" y="${bpTop}" width="${Math.max(2.2, tb + 1.6)}" height="${Math.max(2, bpBot - bpTop)}" fill="${pal.grooveFill}" fill-opacity="0.45" stroke="#0369a1" stroke-width="0.65" stroke-dasharray="2.5,1.5" />`;
+    const bpX = isPatamBack ? backX : (isGlueBackMode ? originX : (backX + cdFromCm(1) * fCm));
+    const glueClr = isFreeBoxEarly ? 0 : cdFromCm(0.2) * fCm;
+    const bpTop = isGlueBackMode
+      ? (boxTopY + glueClr)
+      : (isPatamBack
+        ? (bpSide.top ? (boxTopY + bpSide.lip * fCm) : (boxTopY + cdFromCm(0.2) * fCm))
+        : (boxOpts.noTop ? boxTopY : (boxTopY + T - grvDepthSide)));
+    const bpBot = isGlueBackMode
+      ? ((isSkirt ? skY : boxBottomY) - glueClr)
+      : (isPatamBack
+        ? ((isSkirt ? skY : boxBottomY) - cdFromCm(0.2) * fCm)
+        : (botPanelY + grvDepthSide));
+    if (isGrooveBackMode || isPatamBack) {
+      out += `<rect x="${bpX}" y="${bpTop}" width="${Math.max(1.6, tb)}" height="${Math.max(2, bpBot - bpTop)}" fill="${pal.grooveFill}" fill-opacity="0.55" stroke="#0369a1" stroke-width="0.7" stroke-dasharray="2.5,1.5" />`;
     }
     out += `<rect x="${bpX}" y="${bpTop}" width="${Math.max(1.2, tb)}" height="${Math.max(2, bpBot - bpTop)}" fill="${pal.backFill}" stroke="${pal.backStroke}" stroke-width="${pal.isCad ? '0.9' : '0.6'}" />`;
-    if (showDet) {
+    if (showDet || pal.isCad) {
       const backInfo = cdFindPartInfo(resolvedModIdx, p => p.name.includes('बैक') && !p.name.includes('दराज़'));
-      const gTxt = isGrooveBack ? `खांटी` : `बैक`;
+      const gTxt = isPatamBack ? `पटाम ${bpSide.backThickMm}×${bpSide.patamDepthMm}mm (लिप ${bpSide.lipMm || 5}mm)` : (isGrooveBackMode ? `झिरी ${cdRoundUnit(cdFromCm(1))}+${cdRoundUnit(cdFromCm(targetCfg.backT || 0.6))}${u}` : `बैक मो.${cdRoundUnit(cdFromCm(targetCfg.backT || 0.6))}${u}`);
       if ((bpBot - bpTop) >= 24) {
-        out += `<text x="${bpX + tb + 3.5}" y="${bpTop + 11}" font-size="${Math.max(3.0, fTxt * 0.68)}" font-family="Inter" font-weight="700" fill="${isGrooveBack ? '#0369a1' : '#475569'}" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="start">${gTxt}${backInfo ? ' #' + backInfo.num : ''}</text>`;
+        out += `<text x="${bpX + tb + 3.5}" y="${bpTop + 11}" font-size="${Math.max(2.8, fTxt * 0.62)}" font-family="Inter" font-weight="700" fill="${(isGrooveBackMode || isPatamBack) ? '#0369a1' : '#475569'}" paint-order="stroke" stroke="#ffffff" stroke-width="1.8" text-anchor="start">${gTxt}${backInfo ? ' #' + backInfo.num : ''}</text>`;
       }
     }
   }
@@ -15214,31 +15530,42 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
     ? Math.max(backX + T, dfXGlobal - gap2Svg - T)
     : Math.max(backX + T, dfXGlobal - T);
 
-  // Top & Bottom panels / Top Rails + Main Top
+  // Top & Bottom panels / Top Rails + Main Top (exact start/depth matching Patam & Groove cuts)
   if (f === '19') {
     const railW = Math.min(Dc * 0.35, cdFromCm(10) * fCm);
-    out += `<rect x="${backX}" y="${boxTopY}" width="${railW}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
-    const frontRailX = topPattiActive ? Math.max(backX + railW, topPattiXGlobal - railW) : (frontX - railW);
+    const rearRailX = backX + (isPatamBack ? tb : 0);
+    out += `<rect x="${rearRailX}" y="${boxTopY}" width="${railW}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+    const frontRailX = topPattiActive ? Math.max(rearRailX + railW, topPattiXGlobal - railW) : (frontX - railW);
     out += `<rect x="${frontRailX}" y="${boxTopY}" width="${railW}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
     const rlSide = targetCfg._radiusLayout;
     if (layout.hasMainTop || rlSide) {
       const mtD = ((rlSide && rlSide.mainTopD) || layout.mainTopD || targetCfg.D) * fCm;
       const marbleHSide = (rlSide && rlSide.marbleT > 0) ? Math.max(1.5, rlSide.marbleT * fCm) : 0;
-      out += `<rect x="${originX}" y="${boxTopY - T}" width="${mtD}" height="${Math.max(1.5, T)}" fill="${pal.mainTopFill}" stroke="${pal.mainTopStroke}" stroke-width="${pal.isCad ? '1.15' : '0.9'}" />`;
+      const mtStartX = isGlueBackMode ? originX : backX;
+      out += `<rect x="${mtStartX}" y="${boxTopY - T}" width="${mtD}" height="${Math.max(1.5, T)}" fill="${pal.mainTopFill}" stroke="${pal.mainTopStroke}" stroke-width="${pal.isCad ? '1.15' : '0.9'}" />`;
       if (marbleHSide > 0) {
-        out += `<rect x="${originX}" y="${boxTopY - T - marbleHSide}" width="${mtD}" height="${marbleHSide}" fill="${pal.isCad ? 'url(#cdHatchDark)' : '#1e293b'}" stroke="#0f172a" stroke-width="${pal.isCad ? '1.15' : '0.9'}" />`;
+        out += `<rect x="${mtStartX}" y="${boxTopY - T - marbleHSide}" width="${mtD}" height="${marbleHSide}" fill="${pal.isCad ? 'url(#cdHatchDark)' : '#1e293b'}" stroke="#0f172a" stroke-width="${pal.isCad ? '1.15' : '0.9'}" />`;
       }
       const topLbl = rlSide && marbleHSide > 0 ? `मार्बल + सब-टॉप ${cdRoundUnit(rlSide.mainTopD || targetCfg.D)}${u}` : `मेन टॉप ${cdRoundUnit(layout.mainTopD)}${u}`;
-      out += `<text x="${originX + mtD/2}" y="${boxTopY - T - marbleHSide - 3}" font-size="${Math.max(3.5, fTxt*0.82)}" font-family="Inter" font-weight="bold" fill="${pal.mainTopText}" text-anchor="middle">${topLbl}</text>`;
+      out += `<text x="${mtStartX + mtD/2}" y="${boxTopY - T - marbleHSide - 3}" font-size="${Math.max(3.5, fTxt*0.82)}" font-family="Inter" font-weight="bold" fill="${pal.mainTopText}" text-anchor="middle">${topLbl}</text>`;
     }
   } else {
-    out += `<rect x="${backX}" y="${boxTopY}" width="${Dc}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+    const topStartTrim = (isPatamBack && !bpSide.top) ? tb : 0;
+    const topWDraw = Math.max(2, Dc - topStartTrim);
+    if (isPatamBack && bpSide.top) {
+      const lipPx = Math.max(1, Math.min(T - 1, bpSide.lip * fCm));
+      out += `<rect x="${backX + tb}" y="${boxTopY}" width="${Math.max(2, Dc - tb)}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+      out += `<rect x="${backX}" y="${boxTopY}" width="${Math.max(1.2, tb)}" height="${lipPx}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
+    } else {
+      out += `<rect x="${backX + topStartTrim}" y="${boxTopY}" width="${topWDraw}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+    }
   }
-  out += `<rect x="${backX}" y="${botPanelY}" width="${Dc}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+  const botStartTrim = isPatamBack ? tb : 0;
+  out += `<rect x="${backX + botStartTrim}" y="${botPanelY}" width="${Math.max(2, Dc - botStartTrim)}" height="${T}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
 
-  // Inner Shelves & Setback zone
-  const shelfX = Math.max(backX + (backBehind ? 0 : tb), frontX - fs - Ds);
-  const shelfW = Math.max(2, (frontX - fs) - shelfX);
+  // Inner Shelves & Setback zone (stops cleanly at inner face of back ply)
+  const shelfX = Math.max(backX + backInnerOff, frontX - frontTrimSide - Ds);
+  const shelfW = Math.max(2, (frontX - frontTrimSide) - shelfX);
   const usableTopY = boxOpts.noTop ? boxTopY : (boxTopY + T);
   const usableBotY = botPanelY;
   const usableHiPx = Math.max(1, usableBotY - usableTopY);
@@ -15401,7 +15728,7 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
     const toFbY = (yVal) => botPanelY - yVal * fCm;
     const fbDMax = Math.max(2, (FL.Di || (shelfW / fCm)) * fCm);
     const fbShelfW = Math.min(shelfW, fbDMax);
-    const fbShelfX = Math.max(backX + (backBehind ? 0 : tb), (frontX - fs) - fbShelfW);
+    const fbShelfX = Math.max(backX + backInnerOff, (frontX - frontTrimSide) - fbShelfW);
 
     // 1. Vertical partitions (subtle dashed indicator inside side section)
     const seenPartKey = new Set();
@@ -15426,7 +15753,7 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
       seenShelfYs.push(shMid);
       sideShelfYs.push(shMid);
       const bW = Math.min(fbShelfW, Math.max(2, (b.d || FL.Di) * fCm));
-      const bX = Math.max(backX + (backBehind ? 0 : tb), (frontX - fs) - bW);
+      const bX = Math.max(backX + backInnerOff, (frontX - frontTrimSide) - bW);
       out += `<rect x="${bX}" y="${shTop}" width="${bW}" height="${shH}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '1' : '0.8'}" />`;
       if (showDet) {
         const floorDist = (boxBottomY - (shTop + shH * 0.5)) / fCm;
@@ -15503,10 +15830,17 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
     const shZoneEndSide = (hasTopShelfSide && (topShelfYSide - openStartY) >= cdFromCm(24) * fCm) ? topShelfYSide : openEndY;
     const stA = Math.max(4, shZoneEndSide - shZoneStartSide);
     const sp = stA / (shelvesN + 1);
+    const sideShRectH = Math.max(1, T * 0.85);
+    const sideShInfo = (showDet || pal.isCad) ? cdFindPartInfo(resolvedModIdx, p => p.name.includes('शेल्फ') && !p.name.includes('दराज़') && !p.name.includes('हैंगर')) : null;
     for (let i = 1; i <= shelvesN; i++) {
       const sy = shZoneStartSide + i * sp;
-      sideShelfYs.push(sy);
-      out += `<rect x="${shelfX}" y="${sy - T*0.4}" width="${shelfW}" height="${Math.max(1, T*0.85)}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
+      const shTopY = sy - T * 0.4;
+      sideShelfYs.push({ top: shTopY, bot: shTopY + sideShRectH });
+      out += `<rect x="${shelfX}" y="${shTopY}" width="${shelfW}" height="${sideShRectH}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
+      if ((showDet || pal.isCad) && shelfW >= 24) {
+        const sLbl = sideShInfo ? `शेल्फ ${sideShInfo.part.width}×${sideShInfo.part.length}` : `शेल्फ ग:${cdRoundUnit(shelfW / fCm)} (मो.${cdRoundUnit(targetCfg.T)})`;
+        out += `<text x="${shelfX + shelfW / 2}" y="${shTopY - 1.5}" font-size="${Math.max(2.5, fTxt * 0.58)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.5" text-anchor="middle">${sLbl}</text>`;
+      }
     }
 
     // Hanger Rod & Default Garment Profile in Side View (default 190cm from floor, synced with Front View & 3D)
@@ -15566,7 +15900,12 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
   out += `<text x="${frontX}" y="${boxBottomY + 12}" font-size="${Math.max(3.6, fTxt*0.85)}" font-family="Inter" fill="${pal.isCad ? '#0f172a' : '#9a3412'}" text-anchor="end">आगे</text>`;
   const labelTitle = (pal.isCad ? 'SIDE SECTION' : 'साइड व्यू') + (modLabel || (pal.isCad ? ' (साइड सेक्शन)' : ' (Side)'));
   out += `<text x="${backX + D/2}" y="${boxBottomY + 23}" font-size="${Math.max(4.2, fTxt)}" font-family="Inter" font-weight="bold" fill="${pal.titleColor}" text-anchor="middle">${labelTitle}</text>`;
-  if (fs > 0.5) {
+  if (showDet || pal.isCad) {
+    const bSpec = targetCfg.back ? `बैक:${cdRoundUnit(cdFromCm(targetCfg.backT || 0.6))}` : 'बिना बैक';
+    const dSpec = `शेल्फ ग:${cdRoundUnit(shelfW / fCm)}`;
+    const setTxt = fs > 0.5 ? ` • सेटबैक:${targetCfg.frontSetback}` : '';
+    out += `<text x="${backX + D/2}" y="${boxBottomY + 32}" font-size="${Math.max(2.7, fTxt * 0.62)}" font-family="monospace" font-weight="700" fill="#0369a1" text-anchor="middle">शीट:${cdRoundUnit(targetCfg.T)}${u} • ${bSpec} • ${dSpec}${setTxt}</text>`;
+  } else if (fs > 0.5) {
     out += `<text x="${backX + D/2}" y="${boxBottomY + 33}" font-size="${Math.max(3.2, fTxt*0.76)}" font-family="Inter" fill="${pal.isCad ? '#0369a1' : '#b45309'}" text-anchor="middle">सेटबैक: ${targetCfg.frontSetback} ${u}</text>`;
   }
 
@@ -15576,30 +15915,36 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
   out += cdCadDimH(backX, frontX, dimY, `${targetCfg.D} ${u}`, Math.max(4.5, fTxt), { refY: rlExtraTopH > 0 ? (boxTopY - rlExtraTopH) : boxTopY });
   if (showDet || pal.isCad) {
     const dimSideX = frontX + (((targetCfg.doors || 0) > 0 && targetCfg.doorPlacement === 'overlay') ? doorT : 0) + 10;
-    const chFont = Math.max(3.1, fTxt * 0.74);
+    const chFont = Math.max(3.0, fTxt * 0.72);
     if (openEndY - openStartY > 6) {
-      const midPts = [...sideShelfYs];
-      if (hasTopShelfSide) {
-        midPts.push(topShelfYSide);
-        midPts.push(topShelfYSide + T);
-      }
-      midPts.sort((a, b) => a - b);
-      const chainPts = [openStartY, ...midPts, openEndY];
-      for (let k = 0; k < chainPts.length - 1; k++) {
-        const yA = chainPts[k], yB = chainPts[k + 1];
-        if (yB - yA >= 4) {
-          out += cdCadDimV(dimSideX, yA, yB, `${cdRoundUnit((yB - yA) / fCm)}`, chFont, { refX: frontX, txtOnRight: true });
+      // Exact face-to-face clear gap intervals (top panel bottom -> shelf top, shelf bottom -> next shelf top, etc.)
+      const obsList = [];
+      sideShelfYs.forEach(sItem => {
+        if (typeof sItem === 'number') obsList.push({ top: sItem - T * 0.4, bot: sItem + T * 0.45 });
+        else obsList.push(sItem);
+      });
+      if (hasTopShelfSide) obsList.push({ top: topShelfYSide, bot: topShelfYSide + T });
+      obsList.sort((a, b) => a.top - b.top);
+      let cursorY = openStartY;
+      obsList.forEach(ob => {
+        if (ob.top - cursorY >= 4) {
+          out += cdCadDimV(dimSideX, cursorY, ob.top, `${cdRoundUnit((ob.top - cursorY) / fCm)}`, chFont, { refX: frontX, txtOnRight: true });
         }
+        cursorY = Math.max(cursorY, ob.bot);
+      });
+      if (openEndY - cursorY >= 4) {
+        out += cdCadDimV(dimSideX, cursorY, openEndY, `${cdRoundUnit((openEndY - cursorY) / fCm)}`, chFont, { refX: frontX, txtOnRight: true });
       }
     }
     if (drawersN > 0 && sideDrawBankH >= 5) {
-      out += cdCadDimV(dimSideX, sideDrawBankTopY, sideDrawBankTopY + sideDrawBankH, `द:${cdRoundUnit(sideDrawBankH / fCm)}`, chFont, { refX: frontX, txtOnRight: true });
+      const drLbl = dRowsSide > 1 ? `द:${dRowsSide}×${cdRoundUnit(dH / fCm)}` : `द:${cdRoundUnit(sideDrawBankH / fCm)}`;
+      out += cdCadDimV(dimSideX, sideDrawBankTopY, sideDrawBankTopY + sideDrawBankH, drLbl, chFont, { refX: frontX, txtOnRight: true });
     }
     if (sideLowerEndY - sideLowerStartY >= 5) {
       out += cdCadDimV(dimSideX, sideLowerStartY, sideLowerEndY, `${cdRoundUnit((sideLowerEndY - sideLowerStartY) / fCm)}`, chFont, { refX: frontX, txtOnRight: true });
     }
     if (isSkirt && skirtH >= 4) {
-      out += cdCadDimV(dimSideX, skY, boxBottomY, `${targetCfg.skirtH}`, chFont, { refX: frontX, txtOnRight: true });
+      out += cdCadDimV(dimSideX, skY, boxBottomY, `स्क.${targetCfg.skirtH}`, chFont, { refX: frontX, txtOnRight: true });
     }
     out += cdCadDimV(dimSideX + 20, boxTopY, boxBottomY, `${targetCfg.H} ${u}`, Math.max(4.0, fTxt * 0.88), { refX: frontX, txtOnRight: true });
   }
@@ -15619,53 +15964,129 @@ function cdDrawTopViewSingle(cfg, originX, originY, fCm, u, fTxt, doorSides, mod
   const f = cfg._resolvedSpecial !== undefined ? cfg._resolvedSpecial : jInfo.special;
   const bmode = cfg.backMode || layout.bmode || 'glue';
   const tb = cfg.back ? cdFromCm(cfg.backT || 0.6) * fCm : 0;
-  const backBehind = (cfg.back && bmode === 'glue' && f !== '23') ? tb : 0;
+  const isFreeBoxTop = !!(cfg.isFreeBoxMode && cfg._freeBoxLayout);
+  const bpTop = isFreeBoxTop
+    ? (cfg._freeBoxLayout.backPatam || { active: false })
+    : (layout.backPatam || cdCalcBackPatam(cfg.T, cdFromCm(cfg.backT || 0.6), !!cfg.back, bmode, f, cfg.backOpenSides || 'none', cfg.backPatamLipMm));
+  const isGrooveBackMode = !!(cfg.back && tb > 0 && (bmode === 'groove' || f === '23'));
+  const isPatamBack = !!(cfg.back && tb > 0 && !isGrooveBackMode && bpTop && bpTop.active);
+  const isGlueBackMode = !!(cfg.back && tb > 0 && !isGrooveBackMode && !isPatamBack);
+  const backBehind = isGlueBackMode ? tb : 0;
+  const backInnerOff = isGrooveBackMode ? (tb + cdFromCm(1) * fCm) : (isPatamBack ? tb : 0);
+  const grvDepthTop = Math.min(T * 0.85, cdFromCm(f === '23' ? 0.4 : (isFreeBoxTop ? 0.6 : 0.8)) * fCm);
   const fs = Math.max(0, cfg.frontSetback || 0) * fCm;
   const Dc = (f === '24') ? Math.max(2, D - cdFromCm(1.8) * fCm) : D;
-  const Ds = (layout.Ds ? layout.Ds * fCm : Math.max(2, ((targetD => (cfg.back && (bmode === 'groove' || f === '23')) ? (targetD - tb - cdFromCm(1)*fCm) : targetD)(Dc)) - fs));
+  const Ds = (layout.Ds ? layout.Ds * fCm : Math.max(2, (Dc - backInnerOff) - fs));
   const doorT = String(cfg.doorMatName || '').includes('12mm') ? cdFromCm(1.2) * fCm : T;
 
   const backY = originY + backBehind;
   const frontY = backY + D;
+  const rearCarcY = backY + (isPatamBack && !bpTop.top && !bpTop.left && !bpTop.right ? tb : 0);
   const uNs = (f === '20') ? 0 : ((f === '21' || f === '21B') ? 1 : 2);
   const lp = (uNs === 2) || (f === '21B');
   const rp = (uNs === 2) || (f === '21');
 
   // Carcass Top fill
-  out += `<rect x="${originX}" y="${backY}" width="${W}" height="${Dc}" fill="${pal.paperBg}" stroke="${pal.paperStroke}" stroke-width="${pal.isCad ? '1.1' : '0.7'}" />`;
+  out += `<rect x="${originX}" y="${rearCarcY}" width="${W}" height="${Math.max(2, (backY + Dc) - rearCarcY)}" fill="${pal.paperBg}" stroke="${pal.paperStroke}" stroke-width="${pal.isCad ? '1.1' : '0.7'}" />`;
 
-  // Back Panel + Groove line in Top View
+  // Back Panel + exact Groove / Patam pocket in Top View
   if (cfg.back && tb > 0) {
-    const bpY = backBehind > 0 ? originY : (backY + cdFromCm(1) * fCm);
-    const bpX0 = originX + (backBehind ? 0.5 : (lp ? T * 0.5 : 0));
-    const bpW0 = Math.max(2, W - (backBehind ? 1 : (lp ? T * 0.5 : 0) + (rp ? T * 0.5 : 0)));
-    const isGrooveBack = (bmode === 'groove' || f === '23');
-    if (isGrooveBack) {
-      out += `<rect x="${bpX0}" y="${bpY - 0.6}" width="${bpW0}" height="${Math.max(2, tb + 1.2)}" fill="${pal.grooveFill}" fill-opacity="0.45" stroke="#0369a1" stroke-width="0.6" stroke-dasharray="2.5,1.5" />`;
+    const bpY = isPatamBack ? backY : (isGlueBackMode ? originY : (backY + cdFromCm(1) * fCm));
+    let bpX0 = originX;
+    let bpW0 = W;
+    if (isPatamBack) {
+      const lOff = bpTop.left ? (bpTop.lip * fCm) : cdFromCm(0.2) * fCm;
+      const rOff = bpTop.right ? (bpTop.lip * fCm) : cdFromCm(0.2) * fCm;
+      bpX0 = originX + lOff;
+      bpW0 = Math.max(2, W - lOff - rOff);
+    } else if (isGrooveBackMode) {
+      const lIn = lp ? Math.max(0, T - grvDepthTop) : 0;
+      const rIn = rp ? Math.max(0, T - grvDepthTop) : 0;
+      bpX0 = originX + lIn;
+      bpW0 = Math.max(2, W - lIn - rIn);
+    } else {
+      const glueClr = isFreeBoxTop ? 0 : cdFromCm(0.2) * fCm;
+      bpX0 = originX + glueClr;
+      bpW0 = Math.max(2, W - 2 * glueClr);
+    }
+    if (isGrooveBackMode || isPatamBack) {
+      out += `<rect x="${bpX0}" y="${bpY}" width="${bpW0}" height="${Math.max(1.6, tb)}" fill="${pal.grooveFill}" fill-opacity="0.5" stroke="#0369a1" stroke-width="0.65" stroke-dasharray="2.5,1.5" />`;
     }
     out += `<rect x="${bpX0}" y="${bpY}" width="${bpW0}" height="${Math.max(1.2, tb)}" fill="${pal.backFill}" stroke="${pal.backStroke}" stroke-width="${pal.isCad ? '0.9' : '0.6'}" />`;
-    if (showDet && isGrooveBack && bpW0 >= 24) {
+    if (showDet && (isGrooveBackMode || isPatamBack) && bpW0 >= 24) {
       const bInfo = cdFindPartInfo(modIdx, p => p.name.includes('बैक') && !p.name.includes('दराज़'));
-      out += `<text x="${bpX0 + bpW0 / 2}" y="${bpY + tb + 4.8}" font-size="${Math.max(2.9, fTxt * 0.66)}" font-family="Inter" font-weight="700" fill="#0369a1" text-anchor="middle">बैक खांटी${bInfo ? ' #' + bInfo.num : ''}</text>`;
+      const lblTxt = isPatamBack ? `पटाम ${bpTop.backThickMm}×${bpTop.patamDepthMm}mm` : `बैक झिरी`;
+      out += `<text x="${bpX0 + bpW0 / 2}" y="${bpY + tb + 4.8}" font-size="${Math.max(2.9, fTxt * 0.66)}" font-family="Inter" font-weight="700" fill="#0369a1" text-anchor="middle">${lblTxt}${bInfo ? ' #' + bInfo.num : ''}</text>`;
     }
   }
 
-  // Sides (L/R)
-  if (lp) out += `<rect x="${originX}" y="${backY}" width="${T}" height="${Dc}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
-  if (rp) out += `<rect x="${originX + W - T}" y="${backY}" width="${T}" height="${Dc}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+  // Sides (L/R) — exact depth & stepped lip on open Patam sides
+  if (lp) {
+    if (isPatamBack && bpTop.left) {
+      const lipPx = Math.max(1, Math.min(T - 1, bpTop.lip * fCm));
+      out += `<rect x="${originX}" y="${backY + tb}" width="${T}" height="${Math.max(2, Dc - tb)}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+      out += `<rect x="${originX}" y="${backY}" width="${lipPx}" height="${Math.max(1.2, tb)}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '0.9' : '0.65'}" />`;
+    } else {
+      const lTrim = isPatamBack ? tb : 0;
+      out += `<rect x="${originX}" y="${backY + lTrim}" width="${T}" height="${Math.max(2, Dc - lTrim)}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+    }
+  }
+  if (rp) {
+    if (isPatamBack && bpTop.right) {
+      const lipPx = Math.max(1, Math.min(T - 1, bpTop.lip * fCm));
+      out += `<rect x="${originX + W - T}" y="${backY + tb}" width="${T}" height="${Math.max(2, Dc - tb)}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+      out += `<rect x="${originX + W - lipPx}" y="${backY}" width="${lipPx}" height="${Math.max(1.2, tb)}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '0.9' : '0.65'}" />`;
+    } else {
+      const rTrim = isPatamBack ? tb : 0;
+      out += `<rect x="${originX + W - T}" y="${backY + rTrim}" width="${T}" height="${Math.max(2, Dc - rTrim)}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="${pal.isCad ? '1.1' : '0.8'}" />`;
+    }
+  }
 
-  // Inner partXs + bays
+  // Inner partXs + FreeBox partitions + bays (stopping cleanly at inner face of back ply)
   const compCount = (f === '17' || f === '18') ? Math.max(2, cfg.compartments || 1) : Math.max(1, cfg.compartments || 1);
-  const shelfY = Math.max(backY + (backBehind ? 0 : tb), frontY - fs - Ds);
-  const shelfD = Math.max(2, (frontY - fs) - shelfY);
-  const partXs = (layout.partXs || []).map(px => originX + px * fCm);
-  partXs.forEach(px => {
-    out += `<rect x="${px}" y="${shelfY}" width="${T}" height="${shelfD}" fill="${pal.partFill}" stroke="${pal.partStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
-  });
+  const frontCarcY = backY + Dc - fs;
+  const shelfY = Math.max(backY + backInnerOff, frontCarcY - Ds);
+  const shelfD = Math.max(2, frontCarcY - shelfY);
+  if (isFreeBoxTop) {
+    (cfg._freeBoxLayout.boards || []).forEach(b => {
+      if (b.kind !== 'partition' && b.kind !== 'drwDiv') return;
+      const pd = Math.min(shelfD, Math.max(2, (b.d || cfg._freeBoxLayout.Di) * fCm));
+      const py = frontCarcY - pd;
+      out += `<rect x="${originX + (T + b.x * fCm)}" y="${py}" width="${T}" height="${pd}" fill="${pal.partFill}" stroke="${pal.partStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
+    });
+  } else {
+    const partXs = (layout.partXs || []).map(px => originX + px * fCm);
+    partXs.forEach(px => {
+      out += `<rect x="${px}" y="${shelfY}" width="${T}" height="${shelfD}" fill="${pal.partFill}" stroke="${pal.partStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
+    });
+  }
 
   const bays = (layout.bays && layout.bays.length === compCount)
-    ? layout.bays.map(b => ({ x: originX + b.x * fCm, w: b.w * fCm, hingeL: !!b.hingeL, hingeR: !!b.hingeR }))
-    : [{ x: originX + (lp ? T : 0), w: Math.max(2, W - (lp ? T : 0) - (rp ? T : 0)), hingeL: false, hingeR: false }];
+    ? layout.bays.map(b => ({ x: originX + b.x * fCm, w: b.w * fCm, rawW: b.w, hingeL: !!b.hingeL, hingeR: !!b.hingeR }))
+    : [{ x: originX + (lp ? T : 0), w: Math.max(2, W - (lp ? T : 0) - (rp ? T : 0)), rawW: Math.max(2, W - (lp ? T : 0) - (rp ? T : 0)) / fCm, hingeL: false, hingeR: false }];
+
+  if (showDet || pal.isCad) {
+    const tFs = Math.max(2.6, Math.min(4.0, fTxt * 0.64));
+    bays.forEach(b => {
+      if (b.w >= 20 && shelfD >= 18) {
+        const bWVal = cdRoundUnit(b.rawW !== undefined ? b.rawW : (b.w / fCm));
+        const bDVal = cdRoundUnit(shelfD / fCm);
+        out += `<text x="${b.x + b.w / 2}" y="${shelfY + shelfD * 0.34}" font-size="${tFs.toFixed(1)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.6" text-anchor="middle">चौ. ${bWVal}×${bDVal}</text>`;
+        out += `<text x="${b.x + b.w / 2}" y="${shelfY + shelfD * 0.34 + tFs + 1.8}" font-size="${Math.max(2.3, tFs * 0.84).toFixed(1)}" font-family="monospace" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="1.4" text-anchor="middle">शेल्फ: ${bWVal}×${bDVal}</text>`;
+      }
+    });
+    if (lp && shelfD >= 24) {
+      out += `<text x="${originX + T / 2}" y="${backY + Dc / 2}" font-size="${Math.max(2.2, tFs * 0.78).toFixed(1)}" font-family="monospace" font-weight="700" fill="#92400e" paint-order="stroke" stroke="#ffffff" stroke-width="1.2" text-anchor="middle" transform="rotate(-90 ${originX + T / 2} ${backY + Dc / 2})">T:${cdRoundUnit(cfg.T)}</text>`;
+    }
+    if (rp && shelfD >= 24) {
+      out += `<text x="${originX + W - T / 2}" y="${backY + Dc / 2}" font-size="${Math.max(2.2, tFs * 0.78).toFixed(1)}" font-family="monospace" font-weight="700" fill="#92400e" paint-order="stroke" stroke="#ffffff" stroke-width="1.2" text-anchor="middle" transform="rotate(90 ${originX + W - T / 2} ${backY + Dc / 2})">T:${cdRoundUnit(cfg.T)}</text>`;
+    }
+    if (isGrooveBackMode && W >= 36) {
+      out += `<text x="${originX + W - 3}" y="${backY + backInnerOff - 1.2}" font-size="${Math.max(2.2, tFs * 0.75).toFixed(1)}" font-family="monospace" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.3" text-anchor="end">पीछे गैप:${cdRoundUnit(cdFromCm(1))}+${cdRoundUnit(cdFromCm(cfg.backT || 0.6))}</text>`;
+    } else if (isGlueBackMode && W >= 36) {
+      out += `<text x="${originX + W - 3}" y="${originY + tb - 1}" font-size="${Math.max(2.2, tFs * 0.75).toFixed(1)}" font-family="monospace" font-weight="700" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="1.3" text-anchor="end">बैक:${cdRoundUnit(cdFromCm(cfg.backT || 0.6))}</text>`;
+    }
+  }
 
   // Drawers box depth & 4cm hinge packing in Top View
   const drawersN = Math.max(0, cfg.drawers || 0);
@@ -15679,13 +16100,18 @@ function cdDrawTopViewSingle(cfg, originX, originY, fCm, u, fTxt, doorSides, mod
       const rPack = b.hingeR ? Math.min(b.w * 0.28, hingePackSvg) : 0;
       if (lPack > 0) {
         out += `<rect x="${b.x}" y="${shelfY}" width="${lPack}" height="${shelfD}" fill="${pal.packFill}" fill-opacity="0.75" stroke="${pal.packStroke}" stroke-width="0.6" />`;
+        if ((showDet || pal.isCad) && shelfD >= 16) out += `<text x="${b.x + lPack / 2}" y="${shelfY + shelfD / 2}" font-size="2.3" font-family="monospace" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 ${b.x + lPack / 2} ${shelfY + shelfD / 2})">पैक 4cm</text>`;
       }
       if (rPack > 0) {
         out += `<rect x="${b.x + b.w - rPack}" y="${shelfY}" width="${rPack}" height="${shelfD}" fill="${pal.packFill}" fill-opacity="0.75" stroke="${pal.packStroke}" stroke-width="0.6" />`;
+        if ((showDet || pal.isCad) && shelfD >= 16) out += `<text x="${b.x + b.w - rPack / 2}" y="${shelfY + shelfD / 2}" font-size="2.3" font-family="monospace" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(90 ${b.x + b.w - rPack / 2} ${shelfY + shelfD / 2})">पैक 4cm</text>`;
       }
       const dx = b.x + lPack + 1;
       const dw = Math.max(2, b.w - lPack - rPack - 2);
       out += `<rect x="${dx}" y="${dBoxBackY}" width="${dw}" height="${Math.max(2, dBoxFrontY - dBoxBackY)}" fill="${pal.drawerBoxFill}" fill-opacity="${pal.isCad ? '0.88' : '0.65'}" stroke="${pal.drawerBoxStroke}" stroke-width="0.9" ${pal.isCad ? 'stroke-dasharray="3,2"' : ''} />`;
+      if ((showDet || pal.isCad) && dw >= 18 && (dBoxFrontY - dBoxBackY) >= 12) {
+        out += `<text x="${dx + dw / 2}" y="${dBoxBackY + (dBoxFrontY - dBoxBackY) * 0.72}" font-size="${Math.max(2.5, fTxt * 0.58)}" font-family="Inter" font-weight="700" fill="${pal.drawerText}" paint-order="stroke" stroke="#ffffff" stroke-width="1.3" text-anchor="middle">द.बॉक्स ग:${cdRoundUnit((dBoxFrontY - dBoxBackY) / fCm)}</text>`;
+      }
     });
   }
 
@@ -15996,12 +16422,12 @@ function cdDrawSvgPreview() {
   const est = cfg._lastEstimate || cdComputeEstimateMetrics(cfg, cdLastParts);
   const pMeta = est.meta || cfg.projectMeta || cdGetProjectMeta();
   const hasBanner = !!(cdDetailMode || pMeta.clientName || pMeta.finishCode || est.grandTotal > 0);
-  const pad = pal.isCad ? 52 : 42;
-  const bannerTopExtra = hasBanner ? 18 : 0;
+  const pad = pal.isCad ? 60 : 42;
+  const bannerTopExtra = hasBanner ? (pal.isCad ? 22 : 18) : 0;
   const padTop = pad + bannerTopExtra + (anyMainTop && Number.isFinite(topSlabH) ? Math.max(12, topSlabH + 10) : 0);
   window._cdLastSvgPad = pad;
   window._cdLastSvgPadTop = padTop;
-  const viewGap = pal.isCad ? 56 : 48;
+  const viewGap = pal.isCad ? 62 : 48;
 
   const fDim = Math.max(6, Math.min(12, Math.max(W, maxD) * 0.038));
   const fTxt = Math.max(4.5, Math.min(8, Math.max(W, maxD) * 0.03));
@@ -16948,7 +17374,13 @@ function cdDrawSvgPreview() {
     : sideD;
   const cadTopExtra = (pal.isCad ? 26 : 0) + (maxSwingD > 0 ? maxSwingD + 16 : 0);
   const cadSideExtraW = (cdDetailMode || pal.isCad) ? 46 : 16;
-  const cadTitleBlockH = pal.isCad ? 34 : 0;
+  const cadPartsForSheet = (pal.isCad && Array.isArray(cdLastParts)) ? cdLastParts.slice(0, 60) : [];
+  const cadSchedCols = cadPartsForSheet.length > 10 ? 2 : 1;
+  const cadSchedRows = cadPartsForSheet.length ? Math.ceil(cadPartsForSheet.length / cadSchedCols) : 0;
+  const cadSchedRowH = 9.5;
+  const cadScheduleH = cadPartsForSheet.length ? (20 + cadSchedRows * cadSchedRowH + 8) : 0;
+  const cadTbH = pal.isCad ? 46 : 0;
+  const cadTitleBlockH = pal.isCad ? (cadTbH + cadScheduleH + 18) : 0;
   const topMaxD = Math.max(maxD, maxActiveSideD);
   if (cfg.isDoorMode && cfg._doorLayout) {
     const L = cfg._doorLayout;
@@ -17382,30 +17814,96 @@ function cdDrawSvgPreview() {
     const fHc = FL.Hc * fCm, fSk = FL.skirt * fCm, fU = FL.u * fCm;
     const buildFbFront = (ox, oy) => cdBuildFreeBoxFrontSvg(FL, ox, oy, fCm, pal, u, { fTxt });
     const buildFbSide = (ox, oy) => {
-      let s = `<rect x="${ox}" y="${oy}" width="${fD}" height="${fHc}" fill="#f8fafc" stroke="${pal.sideStroke}" stroke-width="1"/>`;
-      if (fSk > 0) s += `<rect x="${ox}" y="${oy + fH - fSk}" width="${fD}" height="${fSk}" fill="${pal.skirtFill}" stroke="${pal.skirtStroke}" stroke-width="0.8"/>`;
-      s += `<rect x="${ox}" y="${oy}" width="${fD}" height="${fT}" fill="${pal.shelfFill || pal.sideFill}" stroke="${pal.shelfStroke || pal.sideStroke}" stroke-width="0.6"/>`;
-      s += `<rect x="${ox}" y="${oy + fHc - fU - fT}" width="${fD}" height="${fT}" fill="${pal.shelfFill || pal.sideFill}" stroke="${pal.shelfStroke || pal.sideStroke}" stroke-width="0.6"/>`;
+      const fTb = FL.back ? cdFromCm(FL.backT || 0.6) * fCm : 0;
+      const fbBp = FL.backPatam || { active: false };
+      const fbIsGrv = !!(FL.back && fTb > 0 && FL.backMode === 'groove');
+      const fbIsPat = !!(FL.back && fTb > 0 && !fbIsGrv && fbBp.active);
+      const fbBackX = ox + (FL.back && fTb > 0 && !fbIsGrv && !fbIsPat ? fTb : 0);
+      const fbShelfInnerOff = fbIsGrv ? (fTb + cdFromCm(1) * fCm) : (fbIsPat ? fTb : 0);
+      const fbBotPanelY = oy + fHc - fU - fT;
+      let s = `<rect x="${fbBackX}" y="${oy}" width="${fD}" height="${fHc}" fill="#f8fafc" stroke="${pal.sideStroke}" stroke-width="1"/>`;
+      if (FL.back && fTb > 0) {
+        const bpX = fbIsPat ? fbBackX : (fbIsGrv ? (fbBackX + cdFromCm(1) * fCm) : ox);
+        s += `<rect x="${bpX}" y="${oy}" width="${Math.max(1.2, fTb)}" height="${Math.max(2, fHc - fU)}" fill="${pal.backFill}" stroke="${pal.backStroke}" stroke-width="0.7" />`;
+        if ((cdDetailMode || pal.isCad) && fHc >= 28) {
+          const bLbl = fbIsPat ? `पटाम ${fbBp.backThickMm || ''}mm` : (fbIsGrv ? `झिरी 1+${cdRoundUnit(cdFromCm(FL.backT || 0.6))}` : `बैक ${cdRoundUnit(cdFromCm(FL.backT || 0.6))}`);
+          s += `<text x="${bpX + fTb + 2.5}" y="${oy + fT + 8}" font-size="${Math.max(2.6, fTxt * 0.60)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#fff" stroke-width="1.4" text-anchor="start">${bLbl}</text>`;
+        }
+      }
+      if (fSk > 0) s += `<rect x="${fbBackX}" y="${oy + fH - fSk}" width="${fD}" height="${fSk}" fill="${pal.skirtFill}" stroke="${pal.skirtStroke}" stroke-width="0.8"/>`;
+      s += `<rect x="${fbBackX}" y="${oy}" width="${fD}" height="${fT}" fill="${pal.shelfFill || pal.sideFill}" stroke="${pal.shelfStroke || pal.sideStroke}" stroke-width="0.6"/>`;
+      s += `<rect x="${fbBackX}" y="${fbBotPanelY}" width="${fD}" height="${fT}" fill="${pal.shelfFill || pal.sideFill}" stroke="${pal.shelfStroke || pal.sideStroke}" stroke-width="0.6"/>`;
+      const fbObs = [];
+      const seenFbSh = new Set();
       FL.boards.filter(b => b.kind === 'shelf').forEach(b => {
         const sy = oy + (FL.Hc - (FL.u + FL.T) - (b.y + b.h)) * fCm;
-        s += `<rect x="${ox}" y="${sy}" width="${b.d * fCm}" height="${fT}" fill="${pal.shelfFill || pal.sideFill}" stroke="${pal.shelfStroke || pal.sideStroke}" stroke-width="0.5"/>`;
+        const shKey = Math.round(sy * 2);
+        const bwPx = Math.min(fD - fbShelfInnerOff, Math.max(2, (b.d || FL.Di) * fCm));
+        const bxPos = fbBackX + fD - bwPx;
+        s += `<rect x="${bxPos}" y="${sy}" width="${bwPx}" height="${fT}" fill="${pal.shelfFill || pal.sideFill}" stroke="${pal.shelfStroke || pal.sideStroke}" stroke-width="0.5"/>`;
+        if (!seenFbSh.has(shKey)) {
+          seenFbSh.add(shKey);
+          fbObs.push({ top: sy, bot: sy + fT });
+          if ((cdDetailMode || pal.isCad) && bwPx >= 22) {
+            s += `<text x="${bxPos + bwPx / 2}" y="${sy - 1.5}" font-size="${Math.max(2.5, fTxt * 0.58)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#fff" stroke-width="1.4" text-anchor="middle">शेल्फ ${cdRoundUnit(b.w)}×${cdRoundUnit(b.d || FL.Di)}</text>`;
+          }
+        }
       });
       FL.drawersAll.forEach(dr => {
         const dy = oy + (FL.Hc - (FL.u + FL.T) - (dr.y + dr.bayH)) * fCm;
-        s += `<rect x="${ox + fD - dr.boxD * fCm}" y="${dy + 2}" width="${dr.boxD * fCm}" height="${Math.max(3, dr.boxH * fCm)}" fill="${pal.drawerFrontFill || '#fde68a'}" fill-opacity="0.65" stroke="${pal.drawerFrontStroke || '#b45309'}" stroke-width="0.6"/>`;
+        s += `<rect x="${fbBackX + fD - dr.boxD * fCm}" y="${dy + 2}" width="${dr.boxD * fCm}" height="${Math.max(3, dr.boxH * fCm)}" fill="${pal.drawerFrontFill || '#fde68a'}" fill-opacity="0.65" stroke="${pal.drawerFrontStroke || '#b45309'}" stroke-width="0.6"/>`;
       });
-      s += cdCadDimH(ox, ox + fD, oy - 10, `${cdRoundUnit(FL.D)} ${u}`, Math.max(4.5, fTxt), { refY: oy });
-      s += `<text x="${ox + fD / 2}" y="${oy + fH + 14}" font-size="${Math.max(4.5, fTxt)}" font-family="Inter" font-weight="bold" fill="${pal.titleColor}" text-anchor="middle">साइड व्यू</text>`;
+      if (cdDetailMode || pal.isCad) {
+        const dimSX = fbBackX + fD + 9;
+        const chFs = Math.max(2.9, fTxt * 0.68);
+        fbObs.sort((a, b) => a.top - b.top);
+        let curY = oy + fT;
+        fbObs.forEach(ob => {
+          if (ob.top - curY >= 4) s += cdCadDimV(dimSX, curY, ob.top, `${cdRoundUnit((ob.top - curY) / fCm)}`, chFs, { refX: fbBackX + fD, txtOnRight: true });
+          curY = Math.max(curY, ob.bot);
+        });
+        if (fbBotPanelY - curY >= 4) s += cdCadDimV(dimSX, curY, fbBotPanelY, `${cdRoundUnit((fbBotPanelY - curY) / fCm)}`, chFs, { refX: fbBackX + fD, txtOnRight: true });
+        if (fSk >= 4) s += cdCadDimV(dimSX, oy + fH - fSk, oy + fH, `स्क.${cdRoundUnit(FL.skirt)}`, chFs, { refX: fbBackX + fD, txtOnRight: true });
+        s += cdCadDimV(dimSX + 19, oy, oy + fH, `${cdRoundUnit(FL.H)} ${u}`, Math.max(3.8, fTxt * 0.84), { refX: fbBackX + fD, txtOnRight: true });
+      }
+      s += cdCadDimH(fbBackX, fbBackX + fD, oy - 10, `${cdRoundUnit(FL.D)} ${u}`, Math.max(4.5, fTxt), { refY: oy });
+      s += `<text x="${fbBackX + fD / 2}" y="${oy + fH + 14}" font-size="${Math.max(4.5, fTxt)}" font-family="Inter" font-weight="bold" fill="${pal.titleColor}" text-anchor="middle">साइड व्यू</text>`;
+      if (cdDetailMode || pal.isCad) {
+        s += `<text x="${fbBackX + fD / 2}" y="${oy + fH + 23}" font-size="${Math.max(2.6, fTxt * 0.60)}" font-family="monospace" font-weight="700" fill="#0369a1" text-anchor="middle">शीट:${cdRoundUnit(FL.T)} • ग:${cdRoundUnit(FL.Di)}</text>`;
+      }
       return s;
     };
     const buildFbTop = (ox, oy) => {
+      const fTb = FL.back ? cdFromCm(FL.backT || 0.6) * fCm : 0;
       let s = `<rect x="${ox}" y="${oy}" width="${fW}" height="${fD}" fill="#f8fafc" stroke="${pal.shelfStroke || pal.sideStroke}" stroke-width="1"/>`;
       s += `<rect x="${ox}" y="${oy}" width="${fT}" height="${fD}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="0.6"/>`;
       s += `<rect x="${ox + fW - fT}" y="${oy}" width="${fT}" height="${fD}" fill="${pal.sideFill}" stroke="${pal.sideStroke}" stroke-width="0.6"/>`;
+      if (FL.back && fTb > 0) {
+        const bpY = FL.backMode === 'groove' ? (oy + cdFromCm(1) * fCm) : oy;
+        s += `<rect x="${ox}" y="${bpY}" width="${fW}" height="${Math.max(1.2, fTb)}" fill="${pal.backFill}" stroke="${pal.backStroke}" stroke-width="0.65" />`;
+      }
+      const partXsTop = [];
       FL.boards.filter(b => b.kind === 'partition').forEach(b => {
+        const pd = Math.min(fD, Math.max(2, (b.d || FL.Di) * fCm));
         const px = ox + (FL.T + b.x) * fCm;
-        s += `<rect x="${px}" y="${oy}" width="${fT}" height="${b.d * fCm}" fill="#0f766e" fill-opacity="0.6"/>`;
+        partXsTop.push({ x0: px, x1: px + fT });
+        s += `<rect x="${px}" y="${oy + fD - pd}" width="${fT}" height="${pd}" fill="#0f766e" fill-opacity="0.6" stroke="#0f766e" stroke-width="0.5"/>`;
       });
+      if (cdDetailMode || pal.isCad) {
+        partXsTop.sort((a, b) => a.x0 - b.x0);
+        const topIntervals = [];
+        let cx = ox + fT;
+        partXsTop.forEach(pt => { if (pt.x0 - cx > 2) topIntervals.push([cx, pt.x0]); cx = Math.max(cx, pt.x1); });
+        if ((ox + fW - fT) - cx > 2) topIntervals.push([cx, ox + fW - fT]);
+        const tFs = Math.max(2.6, fTxt * 0.62);
+        topIntervals.forEach(([xA, xB]) => {
+          if (xB - xA >= 18) {
+            s += `<text x="${(xA + xB) / 2}" y="${oy + fD * 0.52}" font-size="${tFs.toFixed(1)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#fff" stroke-width="1.5" text-anchor="middle">${cdRoundUnit((xB - xA) / fCm)}×${cdRoundUnit(FL.Di)}</text>`;
+          }
+        });
+        s += cdCadDimH(ox, ox + fW, oy - 10, `${cdRoundUnit(FL.W)} ${u}`, Math.max(4.2, fTxt), { refY: oy });
+        s += cdCadDimV(ox - 12, oy, oy + fD, `${cdRoundUnit(FL.D)} ${u}`, Math.max(4.2, fTxt), { refX: ox });
+      }
       s += `<text x="${ox + fW / 2}" y="${oy + fD + 14}" font-size="${Math.max(4.5, fTxt)}" font-family="Inter" font-weight="bold" fill="${pal.titleColor}" text-anchor="middle">टॉप व्यू (${cdRoundUnit(FL.W)}×${cdRoundUnit(FL.D)} ${u})</text>`;
       return s;
     };
@@ -17413,7 +17911,7 @@ function cdDrawSvgPreview() {
       totalW = fW + pad * 2; totalH = fH + padTop + pad + 18 + cadTitleBlockH;
       innerSvg = buildFbFront(pad, padTop);
     } else if (viewMode === 'side') {
-      totalW = fD + pad * 2 + 24; totalH = fH + padTop + pad + 18 + cadTitleBlockH;
+      totalW = fD + pad * 2 + 24 + cadSideExtraW; totalH = fH + padTop + pad + 26 + cadTitleBlockH;
       innerSvg = buildFbSide(pad, padTop);
     } else if (viewMode === 'top') {
       totalW = fW + pad * 2; totalH = fD + pad + bannerTopExtra + 26 + cadTitleBlockH;
@@ -17421,9 +17919,16 @@ function cdDrawSvgPreview() {
     } else {
       const sideX = pad + fW + viewGap;
       const topY = padTop + fH + viewGap;
-      totalW = sideX + fD + pad + 16;
-      totalH = topY + fD + pad + 20 + cadTitleBlockH;
-      innerSvg = buildFbFront(pad, padTop) + buildFbSide(sideX, padTop) + buildFbTop(pad, topY);
+      totalW = sideX + fD + pad + 18 + cadSideExtraW;
+      totalH = topY + fD + pad + 24 + cadTitleBlockH;
+      if (pal.isCad) {
+        const projStyle = 'stroke="#64748b" stroke-width="0.48" stroke-dasharray="4,3" stroke-opacity="0.72"';
+        innerSvg += `<line x1="${pad + fW + 2}" y1="${padTop}" x2="${sideX - 2}" y2="${padTop}" ${projStyle} />`;
+        innerSvg += `<line x1="${pad + fW + 2}" y1="${padTop + fH}" x2="${sideX - 2}" y2="${padTop + fH}" ${projStyle} />`;
+        innerSvg += `<line x1="${pad}" y1="${padTop + fH + 2}" x2="${pad}" y2="${topY - 2}" ${projStyle} />`;
+        innerSvg += `<line x1="${pad + fW}" y1="${padTop + fH + 2}" x2="${pad + fW}" y2="${topY - 2}" ${projStyle} />`;
+      }
+      innerSvg += buildFbFront(pad, padTop) + buildFbSide(sideX, padTop) + buildFbTop(pad, topY);
     }
   } else if (viewMode === 'front') {
     totalW = frontSpanW + pad * 2;
@@ -17449,6 +17954,19 @@ function cdDrawSvgPreview() {
     const effTopH = hasRoomTopPlan ? (roomTopH + 58) : (topMaxD + cadTopExtra + 16);
     totalW = Math.max(sideX + sideSectionW + pad + 18 + cadSideExtraW, pad + effTopW + pad);
     totalH = topY + effTopH + pad + cadTitleBlockH;
+    // Orthographic projection alignment lines (Front <-> Side <-> Top) in real PC CAD mode
+    if (pal.isCad) {
+      const fBotY = padTop + H;
+      const fRefTopY = padTop + Math.max(0, Math.max(H, sideMaxH) - H);
+      const projStyle = 'stroke="#64748b" stroke-width="0.48" stroke-dasharray="4,3" stroke-opacity="0.72"';
+      innerSvg += `<line x1="${pad + frontSpanW + 2}" y1="${fRefTopY}" x2="${sideX - 2}" y2="${fRefTopY}" ${projStyle} />`;
+      innerSvg += `<line x1="${pad + frontSpanW + 2}" y1="${padTop + Math.max(H, sideMaxH)}" x2="${sideX - 2}" y2="${padTop + Math.max(H, sideMaxH)}" ${projStyle} />`;
+      if (!hasRoomTopPlan) {
+        innerSvg += `<line x1="${pad}" y1="${fRefTopY + H + 2}" x2="${pad}" y2="${topY - 2}" ${projStyle} />`;
+        innerSvg += `<line x1="${pad + frontSpanW}" y1="${fRefTopY + H + 2}" x2="${pad + frontSpanW}" y2="${topY - 2}" ${projStyle} />`;
+      }
+      void fBotY;
+    }
     innerSvg += buildFrontPart(pad, padTop);
     innerSvg += buildSideSection(sideX, padTop, Math.max(H, sideMaxH));
     innerSvg += buildTopPart(pad, topY);
@@ -17456,24 +17974,150 @@ function cdDrawSvgPreview() {
 
   const is2dFs = !!document.getElementById('cd2dWrap')?.classList.contains('cd-2d-fullscreen');
   const isFbFs = is2dFs && (!!(cfg && cfg.isFreeBoxMode) || cdGetActiveFbEditModIdx() >= 0);
-  const maxHStyle = isFbFs ? 'calc(100dvh - 340px)' : (is2dFs ? 'calc(100dvh - 208px)' : ((viewMode === 'all') ? '430px' : '350px'));
+  const maxHStyle = isFbFs ? 'calc(100dvh - 340px)' : (is2dFs ? 'calc(100dvh - 208px)' : ((viewMode === 'all') ? '480px' : '380px'));
   const svgStyle = `width:100%;max-width:100%;max-height:${maxHStyle};height:auto;display:block;margin:0 auto;`;
+
+  if (pal.isCad && totalW < 520) {
+    const cadShiftX = (520 - totalW) / 2;
+    totalW = 520;
+    innerSvg = `<g transform="translate(${cadShiftX.toFixed(2)}, 0)">${innerSvg}</g>`;
+  }
 
   let cadChrome = '';
   if (pal.isCad) {
-    cadChrome += `<rect x="0" y="0" width="${totalW}" height="${totalH}" fill="url(#cdCadGrid)" />`;
-    cadChrome += `<rect x="4" y="4" width="${Math.max(10, totalW - 8)}" height="${Math.max(10, totalH - 8)}" fill="none" stroke="#0f172a" stroke-width="1.35" />`;
-    cadChrome += `<rect x="7" y="7" width="${Math.max(10, totalW - 14)}" height="${Math.max(10, totalH - 14)}" fill="none" stroke="#475569" stroke-width="0.55" />`;
-    const tbW = Math.min(totalW - 20, Math.max(145, totalW * 0.45));
-    const tbH = 26;
-    const tbX = totalW - tbW - 7;
-    const tbY = totalH - tbH - 7;
-    const fTb = Math.max(3.6, Math.min(6.2, tbW * 0.032));
-    const tbQuote = est.grandTotal > 0 ? ` | ₹${est.grandTotal.toLocaleString('en-IN')}` : '';
-    cadChrome += `<rect x="${tbX}" y="${tbY}" width="${tbW}" height="${tbH}" fill="#ffffff" stroke="#0f172a" stroke-width="1" />`;
-    cadChrome += `<line x1="${tbX}" y1="${tbY + 13}" x2="${tbX + tbW}" y2="${tbY + 13}" stroke="#0f172a" stroke-width="0.65" />`;
-    cadChrome += `<text x="${tbX + 5}" y="${tbY + 9}" font-size="${fTb}" font-family="Inter" font-weight="800" fill="#0f172a">${pMeta.clientName ? cdEscHtml(pMeta.clientName) + ' — ' : ''}2D CAD TECHNICAL DRAWING</text>`;
-    cadChrome += `<text x="${tbX + 5}" y="${tbY + 21.5}" font-size="${fTb * 0.88}" font-family="Inter" font-weight="600" fill="#334155">${cfg.W}×${cfg.H}×${cfg.D}${u} | ${est.billableFrontSqFt.toFixed(1)} ft² | बोर्ड:${est.mainSqFt.toFixed(1)} ft²${est.plinthSqFt > 0 ? ` | प्लिंथ:${est.plinthSqFt.toFixed(1)} ft²` : ''}${tbQuote}</text>`;
+    const mOut = 4;
+    const mIn = 14;
+    const innerW = Math.max(40, totalW - mIn * 2);
+    const innerH = Math.max(40, totalH - mIn * 2);
+    // Faint drafting graph paper inside sheet border
+    cadChrome += `<rect x="${mIn}" y="${mIn}" width="${innerW}" height="${innerH}" fill="url(#cdCadGrid)" />`;
+    // Double engineering sheet border
+    cadChrome += `<rect x="${mOut}" y="${mOut}" width="${Math.max(10, totalW - mOut * 2)}" height="${Math.max(10, totalH - mOut * 2)}" fill="none" stroke="#0f172a" stroke-width="1.45" />`;
+    cadChrome += `<rect x="${mIn}" y="${mIn}" width="${innerW}" height="${innerH}" fill="none" stroke="#0f172a" stroke-width="0.9" />`;
+    // Zone grid markers (A-H horizontally, 1-6 vertically)
+    const xZones = Math.max(4, Math.min(8, Math.round(innerW / 85)));
+    const yZones = Math.max(3, Math.min(6, Math.round(innerH / 95)));
+    const fZone = 5.4;
+    for (let xi = 0; xi < xZones; xi++) {
+      const zX0 = mIn + (innerW * xi) / xZones;
+      const zMidX = zX0 + innerW / (xZones * 2);
+      const lbl = String.fromCharCode(65 + xi);
+      if (xi > 0) {
+        cadChrome += `<line x1="${zX0}" y1="${mOut}" x2="${zX0}" y2="${mIn}" stroke="#0f172a" stroke-width="0.55" />`;
+        cadChrome += `<line x1="${zX0}" y1="${totalH - mIn}" x2="${zX0}" y2="${totalH - mOut}" stroke="#0f172a" stroke-width="0.55" />`;
+      }
+      cadChrome += `<text x="${zMidX}" y="${mIn - 3.2}" font-size="${fZone}" font-family="monospace" font-weight="700" fill="#334155" text-anchor="middle">${lbl}</text>`;
+      cadChrome += `<text x="${zMidX}" y="${totalH - mOut - 2.6}" font-size="${fZone}" font-family="monospace" font-weight="700" fill="#334155" text-anchor="middle">${lbl}</text>`;
+    }
+    for (let yi = 0; yi < yZones; yi++) {
+      const zY0 = mIn + (innerH * yi) / yZones;
+      const zMidY = zY0 + innerH / (yZones * 2) + 2;
+      const lbl = String(yi + 1);
+      if (yi > 0) {
+        cadChrome += `<line x1="${mOut}" y1="${zY0}" x2="${mIn}" y2="${zY0}" stroke="#0f172a" stroke-width="0.55" />`;
+        cadChrome += `<line x1="${totalW - mIn}" y1="${zY0}" x2="${totalW - mOut}" y2="${zY0}" stroke="#0f172a" stroke-width="0.55" />`;
+      }
+      cadChrome += `<text x="${mOut + 5}" y="${zMidY}" font-size="${fZone}" font-family="monospace" font-weight="700" fill="#334155" text-anchor="middle">${lbl}</text>`;
+      cadChrome += `<text x="${totalW - mOut - 5}" y="${zMidY}" font-size="${fZone}" font-family="monospace" font-weight="700" fill="#334155" text-anchor="middle">${lbl}</text>`;
+    }
+
+    // On-sheet auto-balanced Cutting List / Parts Schedule above Title Block
+    const tbY = totalH - mIn - cadTbH;
+    if (cadPartsForSheet.length > 0 && cadScheduleH > 0) {
+      const schX = mIn + 4;
+      const schW = innerW - 8;
+      const schY = tbY - cadScheduleH + 2;
+      const hdrH = 11;
+      const subH = 8.5;
+      const colW = schW / cadSchedCols;
+      const fSc = 5.4;
+      cadChrome += `<rect x="${schX}" y="${schY}" width="${schW}" height="${hdrH + subH + cadSchedRows * cadSchedRowH}" fill="#ffffff" stroke="#0f172a" stroke-width="0.85" />`;
+      cadChrome += `<rect x="${schX}" y="${schY}" width="${schW}" height="${hdrH}" fill="#0f172a" />`;
+      const totPcs = cadPartsForSheet.reduce((acc, p) => acc + (parseInt(p.qty) || 1), 0);
+      cadChrome += `<text x="${schX + 5}" y="${schY + 7.6}" font-size="5.6" font-family="Inter,monospace" font-weight="800" fill="#ffffff">CUTTING SCHEDULE / कटिंग लिस्ट (${cadPartsForSheet.length} प्रकार • कुल ${totPcs} पीस • यूनिट: ${u})</text>`;
+      for (let c = 0; c < cadSchedCols; c++) {
+        const cx = schX + c * colW;
+        if (c > 0) cadChrome += `<line x1="${cx}" y1="${schY + hdrH}" x2="${cx}" y2="${schY + hdrH + subH + cadSchedRows * cadSchedRowH}" stroke="#0f172a" stroke-width="0.8" />`;
+        const wNo = 16, wW = 28, wL = 28, wQ = 18, wE = 26;
+        const wName = Math.max(40, colW - wNo - wW - wL - wQ - wE);
+        const x1 = cx + wNo, x2 = x1 + wName, x3 = x2 + wW, x4 = x3 + wL, x5 = x4 + wQ;
+        cadChrome += `<rect x="${cx}" y="${schY + hdrH}" width="${colW}" height="${subH}" fill="#f1f5f9" stroke="#0f172a" stroke-width="0.45" />`;
+        [x1, x2, x3, x4, x5].forEach(lx => {
+          cadChrome += `<line x1="${lx}" y1="${schY + hdrH}" x2="${lx}" y2="${schY + hdrH + subH + cadSchedRows * cadSchedRowH}" stroke="#94a3b8" stroke-width="0.4" />`;
+        });
+        const hy = schY + hdrH + 6.2;
+        cadChrome += `<text x="${cx + wNo / 2}" y="${hy}" font-size="4.6" font-family="monospace" font-weight="800" fill="#0f172a" text-anchor="middle">#</text>`;
+        cadChrome += `<text x="${x1 + 3}" y="${hy}" font-size="4.6" font-family="Inter" font-weight="800" fill="#0f172a">पुर्ज़ा (PART)</text>`;
+        cadChrome += `<text x="${x3 - 2}" y="${hy}" font-size="4.6" font-family="monospace" font-weight="800" fill="#0f172a" text-anchor="end">चौ.(W)</text>`;
+        cadChrome += `<text x="${x4 - 2}" y="${hy}" font-size="4.6" font-family="monospace" font-weight="800" fill="#0f172a" text-anchor="end">लं.(L)</text>`;
+        cadChrome += `<text x="${x4 + wQ / 2}" y="${hy}" font-size="4.6" font-family="monospace" font-weight="800" fill="#0f172a" text-anchor="middle">संख्या</text>`;
+        cadChrome += `<text x="${x5 + wE / 2}" y="${hy}" font-size="4.6" font-family="monospace" font-weight="800" fill="#0f172a" text-anchor="middle">टेप</text>`;
+        for (let r = 0; r < cadSchedRows; r++) {
+          const pIdx = c * cadSchedRows + r;
+          if (pIdx >= cadPartsForSheet.length) break;
+          const p = cadPartsForSheet[pIdx];
+          const ry = schY + hdrH + subH + r * cadSchedRowH;
+          if (r % 2 === 1) cadChrome += `<rect x="${cx}" y="${ry}" width="${colW}" height="${cadSchedRowH}" fill="#f8fafc" />`;
+          cadChrome += `<line x1="${cx}" y1="${ry + cadSchedRowH}" x2="${cx + colW}" y2="${ry + cadSchedRowH}" stroke="#cbd5e1" stroke-width="0.35" />`;
+          const ty = ry + 6.7;
+          const maxChars = Math.max(12, Math.floor(wName / 3.2));
+          const pName = String(p.name || '');
+          const pNameShort = pName.length > maxChars ? pName.slice(0, maxChars - 1) + '…' : pName;
+          cadChrome += `<text x="${cx + wNo / 2}" y="${ty}" font-size="${fSc * 0.9}" font-family="monospace" font-weight="700" fill="#0369a1" text-anchor="middle">${pIdx + 1}</text>`;
+          cadChrome += `<text x="${x1 + 2.5}" y="${ty}" font-size="${fSc * 0.88}" font-family="Inter" font-weight="600" fill="#0f172a">${cdEscHtml(pNameShort)}</text>`;
+          cadChrome += `<text x="${x3 - 2}" y="${ty}" font-size="${fSc * 0.92}" font-family="monospace" font-weight="700" fill="#0f172a" text-anchor="end">${p.width}</text>`;
+          cadChrome += `<text x="${x4 - 2}" y="${ty}" font-size="${fSc * 0.92}" font-family="monospace" font-weight="700" fill="#0f172a" text-anchor="end">${p.length}</text>`;
+          cadChrome += `<text x="${x4 + wQ / 2}" y="${ty}" font-size="${fSc * 0.92}" font-family="monospace" font-weight="700" fill="#0f172a" text-anchor="middle">${p.qty}</text>`;
+          cadChrome += `<text x="${x5 + wE / 2}" y="${ty}" font-size="${fSc * 0.78}" font-family="monospace" fill="#334155" text-anchor="middle">${cdEscHtml(p.edges || '—')}</text>`;
+        }
+      }
+    }
+
+    // Genuine PC Engineering Title Block (Bottom full-width inside border)
+    const tbX = mIn;
+    const tbW = innerW;
+    const colRightW = Math.min(tbW * 0.56, 265);
+    const colSplitX = tbX + tbW - colRightW;
+    const todayStr = new Date().toLocaleDateString('en-IN');
+    const effBackMode = (cfg.back === '0' || !cfg.back) ? 'बिना बैक' : ((cfg.backMode === 'groove') ? 'झिरी (Groove)' : ((cfg.backOpenSides && cfg.backOpenSides !== 'none') ? 'पटाम (Patam)' : 'चिपकी (Glue)'));
+    const approxScale = Math.max(1, Math.round(100 / Math.max(0.5, fCm * 2.6)));
+    const tbQuote = est.grandTotal > 0 ? `₹${est.grandTotal.toLocaleString('en-IN')}` : '—';
+    cadChrome += `<rect x="${tbX}" y="${tbY}" width="${tbW}" height="${cadTbH}" fill="#ffffff" stroke="#0f172a" stroke-width="1.15" />`;
+    cadChrome += `<line x1="${colSplitX}" y1="${tbY}" x2="${colSplitX}" y2="${tbY + cadTbH}" stroke="#0f172a" stroke-width="0.9" />`;
+    cadChrome += `<line x1="${tbX}" y1="${tbY + 22}" x2="${tbX + tbW}" y2="${tbY + 22}" stroke="#0f172a" stroke-width="0.7" />`;
+    // Left Title Block: Notes + Project Title
+    cadChrome += `<text x="${tbX + 6}" y="${tbY + 8}" font-size="4.4" font-family="monospace" font-weight="700" fill="#64748b">PROJECT / CLIENT (शीर्षक)</text>`;
+    cadChrome += `<text x="${tbX + 6}" y="${tbY + 18}" font-size="7.2" font-family="Inter" font-weight="800" fill="#0f172a">${cdEscHtml((pMeta.clientName ? pMeta.clientName + ' — ' : '') + ((cfg.isDoorMode || cfg.isDoorOnlyMode) ? 'DOOR SHOP DRAWING' : 'CABINET SHOP DRAWING'))}</text>`;
+    cadChrome += `<text x="${tbX + 6}" y="${tbY + 30}" font-size="4.5" font-family="monospace" font-weight="700" fill="#64748b">SPEC / MATERIAL (विवरण)</text>`;
+    cadChrome += `<text x="${tbX + 6}" y="${tbY + 40}" font-size="5.6" font-family="Inter" font-weight="700" fill="#0f172a">बोर्ड: ${cdRoundUnit(safeT)}${u} • बैक: ${effBackMode}${pMeta.finishCode ? ' • कोड: ' + cdEscHtml(pMeta.finishCode) : ''}</text>`;
+    // Right Title Block grid: DWG NO / SCALE / UNIT / DATE / SIZE / AREA / QUOTE + 3rd Angle Projection Symbol
+    const rCol1 = colSplitX + colRightW * 0.30;
+    const rCol2 = colSplitX + colRightW * 0.58;
+    const rCol3 = colSplitX + colRightW * 0.80;
+    [rCol1, rCol2, rCol3].forEach(lx => {
+      cadChrome += `<line x1="${lx}" y1="${tbY}" x2="${lx}" y2="${tbY + cadTbH}" stroke="#0f172a" stroke-width="0.55" />`;
+    });
+    const tbCell = (cx0, cy0, label, val, fVal) =>
+      `<text x="${cx0 + 3.5}" y="${cy0 + 7}" font-size="4.0" font-family="monospace" font-weight="700" fill="#64748b">${label}</text>` +
+      `<text x="${cx0 + 3.5}" y="${cy0 + 17}" font-size="${fVal || 5.7}" font-family="monospace" font-weight="800" fill="#0f172a">${val}</text>`;
+    cadChrome += tbCell(colSplitX, tbY, 'DWG NO.', 'A-01 / R0', 5.4);
+    cadChrome += tbCell(rCol1, tbY, 'SIZE (W×H×D)', `${cfg.W}×${cfg.H}×${cfg.D}`, 5.1);
+    cadChrome += tbCell(rCol2, tbY, 'SCALE', `NTS (~1:${approxScale})`, 4.9);
+    cadChrome += tbCell(rCol3, tbY, 'UNIT', String(u).toUpperCase(), 5.6);
+    cadChrome += tbCell(colSplitX, tbY + 22, 'FRONT AREA', `${est.billableFrontSqFt.toFixed(1)} ft²`, 5.2);
+    cadChrome += tbCell(rCol1, tbY + 22, 'BOARD / SHEET', `${est.mainSqFt.toFixed(1)}ft² (~${est.mainSheets})`, 4.8);
+    cadChrome += tbCell(rCol2, tbY + 22, 'DATE', todayStr, 4.9);
+    // 3rd-Angle Projection Symbol in bottom-right cell
+    const px = rCol3 + 11, py = tbY + 34;
+    cadChrome += `<text x="${rCol3 + 3.5}" y="${tbY + 28}" font-size="3.6" font-family="monospace" font-weight="700" fill="#64748b">PROJ. / ₹</text>`;
+    cadChrome += `<polygon points="${px - 5},${py - 2.5} ${px + 4},${py - 4.5} ${px + 4},${py + 4.5} ${px - 5},${py + 2.5}" fill="none" stroke="#0f172a" stroke-width="0.7" />`;
+    cadChrome += `<circle cx="${px + 13}" cy="${py}" r="4.5" fill="none" stroke="#0f172a" stroke-width="0.7" />`;
+    cadChrome += `<circle cx="${px + 13}" cy="${py}" r="2.2" fill="none" stroke="#0f172a" stroke-width="0.7" />`;
+    cadChrome += `<line x1="${px - 7}" y1="${py}" x2="${px + 20}" y2="${py}" stroke="#475569" stroke-width="0.4" stroke-dasharray="2,1" />`;
+    cadChrome += `<line x1="${px + 13}" y1="${py - 6}" x2="${px + 13}" y2="${py + 6}" stroke="#475569" stroke-width="0.4" stroke-dasharray="2,1" />`;
+    if (tbQuote !== '—') {
+      cadChrome += `<text x="${rCol3 + (colRightW * 0.20) - 3}" y="${tbY + 42.5}" font-size="4.4" font-family="monospace" font-weight="800" fill="#0369a1" text-anchor="end">${tbQuote}</text>`;
+    }
   }
 
   let projectBanner = '';
@@ -17491,9 +18135,12 @@ function cdDrawSvgPreview() {
     if (est.plinthSqFt > 0) bParts.push(`प्लिंथ: ${est.plinthSqFt.toFixed(1)} Sq.Ft (~${est.plinthSheets} शीट)`);
     if (est.tapeM > 0) bParts.push(`टेप: ${est.tapeM.toFixed(1)}m`);
     if (est.grandTotal > 0) bParts.push(`अनुमान: ₹${est.grandTotal.toLocaleString('en-IN')}`);
-    const bFont = Math.max(4.0, Math.min(6.4, totalW * 0.015));
-    projectBanner += `<rect x="10" y="9" width="${Math.max(40, totalW - 20)}" height="14" rx="2.5" fill="${pal.isCad ? '#f1f5f9' : '#f8fafc'}" stroke="#cbd5e1" stroke-width="0.7" />`;
-    projectBanner += `<text x="${totalW / 2}" y="18.2" font-size="${bFont}" font-family="Inter" font-weight="700" fill="#0f172a" text-anchor="middle">${cdEscHtml(bParts.join('  •  '))}</text>`;
+    const bFont = Math.max(4.0, Math.min(6.4, totalW * 0.014));
+    const bX = pal.isCad ? 18 : 10;
+    const bY = pal.isCad ? 17 : 9;
+    const bW = Math.max(40, totalW - bX * 2);
+    projectBanner += `<rect x="${bX}" y="${bY}" width="${bW}" height="14" rx="${pal.isCad ? '0' : '2.5'}" fill="${pal.isCad ? '#ffffff' : '#f8fafc'}" stroke="${pal.isCad ? '#0f172a' : '#cbd5e1'}" stroke-width="${pal.isCad ? '0.65' : '0.7'}" />`;
+    projectBanner += `<text x="${totalW / 2}" y="${bY + 9.2}" font-size="${bFont}" font-family="Inter" font-weight="700" fill="#0f172a" text-anchor="middle">${cdEscHtml(bParts.join('  •  '))}</text>`;
   }
 
   let svg = `<svg viewBox="0 0 ${totalW} ${totalH}" data-vb-w="${totalW}" data-vb-h="${totalH}" data-view-mode="${viewMode}" style="${svgStyle}" xmlns="http://www.w3.org/2000/svg">`;
@@ -17575,9 +18222,30 @@ window.cdDownloadPDF = async function() {
       svgContainer.style.display = 'block';
     }
     if (prevZoom !== 1) { cdSvgZoom = 1; cdDrawSvgPreview(); }
-    const canvas = await html2canvas(svgContainer, { scale: 2, backgroundColor: '#fff' });
-    const imgData = canvas.toDataURL('image/png', 1.0);
-    doc.addImage(imgData, 'PNG', 15, 50, 180, 118);
+    let imgData = null;
+    let drawW = 180, drawH = 118;
+    try {
+      const pdfSvgRes = await cdCapture2dSvgAsImage('all', 3600);
+      const pCanvas = document.createElement('canvas');
+      pCanvas.width = pdfSvgRes.width;
+      pCanvas.height = pdfSvgRes.height;
+      const pCtx = pCanvas.getContext('2d');
+      pCtx.fillStyle = '#ffffff';
+      pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
+      pCtx.imageSmoothingEnabled = true;
+      pCtx.imageSmoothingQuality = 'high';
+      pCtx.drawImage(pdfSvgRes.img, 0, 0, pCanvas.width, pCanvas.height);
+      imgData = pCanvas.toDataURL('image/png', 1.0);
+      const maxPdfW = 182, maxPdfH = 120;
+      const aspect = pCanvas.width / Math.max(1, pCanvas.height);
+      if (maxPdfW / maxPdfH > aspect) { drawH = maxPdfH; drawW = maxPdfH * aspect; }
+      else { drawW = maxPdfW; drawH = maxPdfW / aspect; }
+    } catch (_) {
+      const canvas = await html2canvas(svgContainer, { scale: 3.5, backgroundColor: '#fff' });
+      imgData = canvas.toDataURL('image/png', 1.0);
+    }
+    const drawX = 14 + (182 - drawW) / 2;
+    doc.addImage(imgData, 'PNG', drawX, 49, drawW, drawH, undefined, 'FAST');
   } catch(err) {
     console.error("SVG to Image error: ", err);
     doc.text('Preview image could not be generated.', 15, 52);
@@ -17763,13 +18431,16 @@ async function cdCapture2dSvgAsImage(targetView, targetWidthPx) {
     if (!svgEl) throw new Error('SVG not rendered');
     const vbW = parseFloat(svgEl.getAttribute('data-vb-w')) || 600;
     const vbH = parseFloat(svgEl.getAttribute('data-vb-h')) || 500;
-    const wPx = targetWidthPx || 2400;
+    const wPx = Math.min(4800, Math.max(1200, targetWidthPx || 4000));
     const hPx = Math.max(400, Math.round((vbH / Math.max(1, vbW)) * wPx));
 
     const clone = svgEl.cloneNode(true);
+    if (!clone.getAttribute('viewBox')) clone.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
     clone.setAttribute('width', String(wPx));
     clone.setAttribute('height', String(hPx));
-    clone.setAttribute('style', 'display:block;background:#ffffff;');
+    clone.setAttribute('shape-rendering', 'geometricPrecision');
+    clone.setAttribute('text-rendering', 'geometricPrecision');
+    clone.setAttribute('style', 'display:block;background:#ffffff;shape-rendering:geometricPrecision;text-rendering:geometricPrecision;');
     const xml = new XMLSerializer().serializeToString(clone);
     const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(svgBlob);
@@ -17822,9 +18493,11 @@ window.cdBuild2dOneImageCanvas = async function() {
   const est = cdCurrentCfg._lastEstimate || cdComputeEstimateMetrics(cdCurrentCfg, cdLastParts);
   const meta = est.meta || cdGetProjectMeta();
 
+  const S = 1.5; // Render at 3600px Ultra-HD using logical 2400px layout coordinates
   const W = 2400;
   const pad = 42;
-  const svgRes = await cdCapture2dSvgAsImage('all', W - pad * 2);
+  const svgRes = await cdCapture2dSvgAsImage('all', Math.round((W - pad * 2) * S));
+  const svgLogicalH = Math.round(svgRes.height / S);
 
   const headerH = 148;
   const hwText = (document.getElementById('cdHardwareList')?.innerText || '').replace(/\s*\n\s*/g, '  •  ').trim();
@@ -17834,12 +18507,15 @@ window.cdBuild2dOneImageCanvas = async function() {
   const tableTitleH = 56;
   const footerH = 48;
   const totalRows = cdLastParts.length;
-  const totalH = headerH + 24 + svgRes.height + 24 + hwBoxH + tableTitleH + tableHeaderH + totalRows * rowH + footerH;
+  const totalH = headerH + 24 + svgLogicalH + 24 + hwBoxH + tableTitleH + tableHeaderH + totalRows * rowH + footerH;
 
   const canvas = document.createElement('canvas');
-  canvas.width = W;
-  canvas.height = totalH;
+  canvas.width = Math.round(W * S);
+  canvas.height = Math.round(totalH * S);
   const ctx = canvas.getContext('2d');
+  ctx.scale(S, S);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, totalH);
@@ -17868,13 +18544,13 @@ window.cdBuild2dOneImageCanvas = async function() {
   ].filter(Boolean).join('   |   ');
   ctx.fillText(subParts, pad, 108);
 
-  // Vector 2D Blueprint (Front + Side + Top all-in-one)
+  // Vector 2D Blueprint (Front + Side + Top all-in-one, drawn at full Ultra-HD backing pixels)
   let curY = headerH + 20;
   ctx.strokeStyle = '#cbd5e1';
   ctx.lineWidth = 2;
-  ctx.strokeRect(pad - 2, curY - 2, svgRes.width + 4, svgRes.height + 4);
-  ctx.drawImage(svgRes.img, pad, curY, svgRes.width, svgRes.height);
-  curY += svgRes.height + 24;
+  ctx.strokeRect(pad - 2, curY - 2, (W - pad * 2) + 4, svgLogicalH + 4);
+  ctx.drawImage(svgRes.img, pad, curY, W - pad * 2, svgLogicalH);
+  curY += svgLogicalH + 24;
 
   // Hardware strip
   if (hwText) {
@@ -17967,14 +18643,16 @@ window.cdDownload2dHd = async function(action) {
   if (!cdCurrentCfg) return;
   try {
     const viewNow = (cdSvgView === '3d') ? 'all' : (cdSvgView || 'all');
-    const svgRes = await cdCapture2dSvgAsImage(viewNow, 2400);
+    const svgRes = await cdCapture2dSvgAsImage(viewNow, 4200);
     const canvas = document.createElement('canvas');
-    canvas.width = svgRes.width + 60;
-    canvas.height = svgRes.height + 60;
+    canvas.width = svgRes.width + 80;
+    canvas.height = svgRes.height + 80;
     const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(svgRes.img, 30, 30, svgRes.width, svgRes.height);
+    ctx.drawImage(svgRes.img, 40, 40, svgRes.width, svgRes.height);
     const meta = (cdCurrentCfg && cdCurrentCfg.projectMeta) || cdGetProjectMeta();
     const safeSlug = (meta.clientName || '').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
     await cdDeliverHdCanvas(canvas, (safeSlug ? safeSlug + '-' : '') + `cabinet-2d-${viewNow}-HD.png`, action || 'download');
@@ -18007,12 +18685,15 @@ window.cdCapture3dHd = async function(action) {
     const shot = await window.cdCapture3dSingleHd();
     if (!shot) return;
     const img = await cdLoadImage(shot.dataUrl);
-    const pad = 28;
-    const headH = 82;
+    const S3 = Math.max(1, img.width / 1920);
+    const pad = Math.round(28 * S3);
+    const headH = Math.round(82 * S3);
     const canvas = document.createElement('canvas');
     canvas.width = img.width + pad * 2;
     canvas.height = img.height + headH + pad;
     const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#0f172a';
@@ -18020,12 +18701,12 @@ window.cdCapture3dHd = async function(action) {
     const meta = (cdCurrentCfg && cdCurrentCfg.projectMeta) || cdGetProjectMeta();
     const u = window.currentUnit || 'cm';
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 30px Inter, Arial, sans-serif';
-    ctx.fillText((meta.clientName ? meta.clientName + ' — ' : '') + `3D स्टूडियो HD व्यू (${shot.label})`, pad, 38);
+    ctx.font = `800 ${Math.round(30 * S3)}px Inter, Arial, sans-serif`;
+    ctx.fillText((meta.clientName ? meta.clientName + ' — ' : '') + `3D स्टूडियो HD व्यू (${shot.label})`, pad, Math.round(38 * S3));
     ctx.fillStyle = '#99f6e4';
-    ctx.font = '600 21px Inter, Arial, sans-serif';
-    ctx.fillText(`साइज: ${cdCurrentCfg.W} × ${cdCurrentCfg.H} × ${cdCurrentCfg.D} ${u}` + (meta.finishCode ? `  |  फिनिश: ${meta.finishCode}` : ''), pad, 68);
-    ctx.drawImage(img, pad, headH + 10);
+    ctx.font = `600 ${Math.round(21 * S3)}px Inter, Arial, sans-serif`;
+    ctx.fillText(`साइज: ${cdCurrentCfg.W} × ${cdCurrentCfg.H} × ${cdCurrentCfg.D} ${u}` + (meta.finishCode ? `  |  फिनिश: ${meta.finishCode}` : ''), pad, Math.round(68 * S3));
+    ctx.drawImage(img, pad, headH + Math.round(10 * S3));
     const safeSlug = (meta.clientName || '').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
     await cdDeliverHdCanvas(canvas, (safeSlug ? safeSlug + '-' : '') + 'almari-3d-view-HD.png', action || 'download');
   } catch (err) {
@@ -18061,13 +18742,17 @@ window.cdBuild3dMultiAngleCanvas = async function() {
   const pad = 34;
   const headerH = 126;
   const rows = 4;
+  const S3M = 1.5; // Crisp ~2958px wide multi-angle pack using logical layout coords
   const canvasW = pad * 2 + cols * tileW + (cols - 1) * gap;
   const canvasH = headerH + pad + rows * tileH + (rows - 1) * gap + pad;
 
   const canvas = document.createElement('canvas');
-  canvas.width = canvasW;
-  canvas.height = canvasH;
+  canvas.width = Math.round(canvasW * S3M);
+  canvas.height = Math.round(canvasH * S3M);
   const ctx = canvas.getContext('2d');
+  ctx.scale(S3M, S3M);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.fillStyle = '#f1f5f9';
   ctx.fillRect(0, 0, canvasW, canvasH);
 
@@ -18177,16 +18862,23 @@ window.cdExportAllInOneCombo = async function(action) {
       await cdDeliverHdCanvas(c2d, (safeSlug ? safeSlug + '-' : '') + 'almari-complete-2d-HD.png', action || 'download');
       return;
     }
-    const W = Math.max(c2d.width, c3d.width);
-    const scale2d = W / c2d.width;
-    const scale3d = W / c3d.width;
-    const h2 = Math.round(c2d.height * scale2d);
-    const h3 = Math.round(c3d.height * scale3d);
+    let W = Math.max(c2d.width, c3d.width);
     const gap = 24;
+    let h2 = Math.round(c2d.height * (W / c2d.width));
+    let h3 = Math.round(c3d.height * (W / c3d.width));
+    const maxComboH = 12000;
+    if (h2 + gap + h3 > maxComboH) {
+      const k = (maxComboH - gap) / Math.max(1, h2 + h3);
+      W = Math.round(W * k);
+      h2 = Math.round(h2 * k);
+      h3 = Math.round(h3 * k);
+    }
     const combo = document.createElement('canvas');
     combo.width = W;
     combo.height = h2 + gap + h3;
     const ctx = combo.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = '#e2e8f0';
     ctx.fillRect(0, 0, combo.width, combo.height);
     ctx.drawImage(c2d, 0, 0, W, h2);
@@ -27474,7 +28166,7 @@ function saveGeneratedOffcuts(materialId) {
                 const rightColWidth = (pW - pMargin * 2 - gutter) * 0.44;
                 const rightColX = pMargin + leftColWidth + gutter;
 
-                const imgData = highResCanvas.toDataURL('image/jpeg', 0.85);
+                const imgData = highResCanvas.toDataURL('image/png', 1.0);
                 const imgProps = doc.getImageProperties(imgData);
                 let imgW = leftColWidth;
                 let imgH = (imgProps.height * imgW) / imgProps.width;
@@ -27484,7 +28176,7 @@ function saveGeneratedOffcuts(materialId) {
                 }
                 const imgX = pMargin + (leftColWidth - imgW) / 2;
                 const imgY = py + (availableHeight - imgH) / 2;
-                doc.addImage(imgData, 'JPEG', imgX, imgY, imgW, imgH);
+                doc.addImage(imgData, 'PNG', imgX, imgY, imgW, imgH, undefined, 'FAST');
 
                 // कटिंग टेबल डेटा
                 const allPiecesOnSheet = sheet.placedPieces.flatMap(p_meta => p_meta.subPieces || [p_meta]);
@@ -28762,7 +29454,7 @@ if (viewType === 'original') {
 
         try {
             const canvas = await html2canvas(listContainer, {
-                scale: 2,
+                scale: 3,
                 useCORS: true,
                 backgroundColor: '#ffffff'
             });
@@ -29557,7 +30249,7 @@ function initializeApp() {
                     const rightColX = pMargin + leftColWidth + gutter;
 
                     // इमेज को बची जगह में फिट करें (aspect ratio बनाए रखते हुए)
-                    const imgData = highResCanvas.toDataURL('image/jpeg', 0.85);
+                    const imgData = highResCanvas.toDataURL('image/png', 1.0);
                     const imgProps = doc.getImageProperties(imgData);
                     let imgW = leftColWidth;
                     let imgH = (imgProps.height * imgW) / imgProps.width;
@@ -29567,7 +30259,7 @@ function initializeApp() {
                     }
                     const imgX = pMargin + (leftColWidth - imgW) / 2;
                     const imgY = py + (availableHeight - imgH) / 2;
-                    doc.addImage(imgData, 'JPEG', imgX, imgY, imgW, imgH);
+                    doc.addImage(imgData, 'PNG', imgX, imgY, imgW, imgH, undefined, 'FAST');
 
                     // कटिंग टेबल डेटा तैयार करें
                     const allPiecesOnSheet = sheet.placedPieces.flatMap(p_meta => p_meta.subPieces || [p_meta]);
@@ -32016,6 +32708,7 @@ function registerPWA(){
     boxOpts = boxOpts || {};
     const { THREE } = st.deps;
     const u = get3dCtx().unit || 'cm';
+    const cdRU = (typeof window.cdRoundUnit === 'function') ? window.cdRoundUnit : (v => Math.round(v * 100) / 100);
     const W = (boxOpts.W !== undefined ? boxOpts.W : cfg.W) * mScale;
     const H = (boxOpts.H !== undefined ? boxOpts.H : cfg.H) * mScale;
     const D = cfg.D * mScale;
@@ -32033,9 +32726,17 @@ function registerPWA(){
     const lp = (uNs === 2) || (boxOpts.ns === undefined && f === '21B');
     const rp = (uNs === 2) || (boxOpts.ns !== undefined ? uNs >= 1 : f === '21');
 
-    const bmode = cfg.backMode || (boxOpts.boxLayout && boxOpts.boxLayout.bmode) || 'glue';
+    const layout = boxOpts.boxLayout || cfg._mainBoxLayout || {};
+    const bmode = cfg.backMode || (layout && layout.bmode) || 'glue';
     const tb = cfg.back ? Math.max(0.004, (cfg.backT || 0.6) * 0.01) : 0;
-    const isGrooveBack = (bmode === 'groove' || f === '23');
+    const isGrooveBack = !!(cfg.back && tb > 0 && (bmode === 'groove' || f === '23'));
+    const bp3d = (layout && layout.backPatam)
+      ? layout.backPatam
+      : (typeof window.cdCalcBackPatam === 'function' ? window.cdCalcBackPatam(cfg.T, (typeof window.cdFromCm === 'function' ? window.cdFromCm(cfg.backT || 0.6) : (cfg.backT || 0.6)), !!cfg.back, bmode, f, cfg.backOpenSides || 'none', cfg.backPatamLipMm) : { active: false });
+    const isPatamBack = !!(cfg.back && tb > 0 && !isGrooveBack && bp3d && bp3d.active);
+    const isGlueBack = !!(cfg.back && tb > 0 && !isGrooveBack && !isPatamBack);
+    const patamLipM = isPatamBack ? Math.min(Math.max(0.001, T - 0.002), Math.max(0.001, (bp3d.lipMm || 5) * 0.001)) : 0;
+    const innerBackOff3d = isGrooveBack ? (tb + 0.01) : (isPatamBack ? tb : 0);
     const fs = Math.max(0, cfg.frontSetback || 0) * mScale;
     const Dc = (f === '24') ? Math.max(0.04, D - 0.018) : D;
     const frontZ = modZ0 + D / 2;
@@ -32045,7 +32746,6 @@ function registerPWA(){
     const skY = boxBotY + skirtH;
     const botPanelY = (isIntSkirt || isSepSkirt) ? skY : boxBotY;
 
-    const layout = boxOpts.boxLayout || cfg._mainBoxLayout || {};
     const mo = boxOpts.modAsmOffset || 0;
     const modGrp = new THREE.Group();
     modGrp.position.set(modX0, 0, 0);
@@ -32106,21 +32806,41 @@ function registerPWA(){
       return;
     }
 
-    // Standard / Module Box Carcass
-    // Side Panels
+    // Standard / Module Box Carcass (exact Patam stepped rebate on open sides/top & depth trim on closed parts)
     const y1L = !boxOpts.noTop ? (A[0] ? boxTopY : boxTopY - T) : boxTopY;
     const y2L = isIntSkirt && A[2] ? boxBotY : (A[2] ? (isSepSkirt ? skY : boxBotY) : botPanelY + T);
     const y1R = !boxOpts.noTop ? (A[1] ? boxTopY : boxTopY - T) : boxTopY;
     const y2R = isIntSkirt && A[3] ? boxBotY : (A[3] ? (isSepSkirt ? skY : boxBotY) : botPanelY + T);
-    const sideCenterZ = backZ + Dc / 2;
+    const sLTrim = isPatamBack ? (bp3d.left ? 0 : tb) : 0;
+    const sRTrim = isPatamBack ? (bp3d.right ? 0 : tb) : 0;
+    const topTrim = isPatamBack ? (bp3d.top ? 0 : tb) : 0;
+    const botTrim = isPatamBack ? tb : 0;
+    const sideLD = Math.max(0.02, Dc - sLTrim);
+    const sideRD = Math.max(0.02, Dc - sRTrim);
+    const sideCenterZL = backZ + sLTrim + sideLD / 2;
+    const sideCenterZR = backZ + sRTrim + sideRD / 2;
 
     if (lp) {
       const sh = Math.max(0.01, y1L - y2L);
-      addPanel(modGrp, T, sh, Dc, -W / 2 + T / 2, y2L + sh / 2, sideCenterZ, mats.carcassMat, { label: 'साइड पैनल (बायाँ)', dims: `${cfg.D}×${cfg.H} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: mo + 30, vec: { x: -0.35, y: 0, z: 0 } } });
+      if (isPatamBack && bp3d.left) {
+        const innerSlabT = Math.max(0.002, T - patamLipM);
+        const innerSlabD = Math.max(0.02, Dc - tb);
+        addPanel(modGrp, patamLipM, sh, Dc, -W / 2 + patamLipM / 2, y2L + sh / 2, backZ + Dc / 2, mats.carcassMat, { label: `साइड पैनल (बायाँ)${bp3d.note || ''}`, dims: `${cfg.D}×${cfg.H} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: mo + 30, vec: { x: -0.35, y: 0, z: 0 } } });
+        addPanel(modGrp, innerSlabT, sh, innerSlabD, -W / 2 + patamLipM + innerSlabT / 2, y2L + sh / 2, backZ + tb + innerSlabD / 2, mats.carcassMat, { label: `साइड पैनल (बायाँ)${bp3d.note || ''}`, dims: `${cfg.D}×${cfg.H} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: mo + 30, vec: { x: -0.35, y: 0, z: 0 } } });
+      } else {
+        addPanel(modGrp, T, sh, sideLD, -W / 2 + T / 2, y2L + sh / 2, sideCenterZL, mats.carcassMat, { label: 'साइड पैनल (बायाँ)', dims: `${cdRU(sideLD / mScale)}×${cfg.H} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: mo + 30, vec: { x: -0.35, y: 0, z: 0 } } });
+      }
     }
     if (rp) {
       const sh = Math.max(0.01, y1R - y2R);
-      addPanel(modGrp, T, sh, Dc, W / 2 - T / 2, y2R + sh / 2, sideCenterZ, mats.carcassMat, { label: 'साइड पैनल (दायाँ)', dims: `${cfg.D}×${cfg.H} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: mo + 32, vec: { x: 0.35, y: 0, z: 0 } } });
+      if (isPatamBack && bp3d.right) {
+        const innerSlabT = Math.max(0.002, T - patamLipM);
+        const innerSlabD = Math.max(0.02, Dc - tb);
+        addPanel(modGrp, patamLipM, sh, Dc, W / 2 - patamLipM / 2, y2R + sh / 2, backZ + Dc / 2, mats.carcassMat, { label: `साइड पैनल (दायाँ)${bp3d.note || ''}`, dims: `${cfg.D}×${cfg.H} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: mo + 32, vec: { x: 0.35, y: 0, z: 0 } } });
+        addPanel(modGrp, innerSlabT, sh, innerSlabD, W / 2 - patamLipM - innerSlabT / 2, y2R + sh / 2, backZ + tb + innerSlabD / 2, mats.carcassMat, { label: `साइड पैनल (दायाँ)${bp3d.note || ''}`, dims: `${cfg.D}×${cfg.H} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: mo + 32, vec: { x: 0.35, y: 0, z: 0 } } });
+      } else {
+        addPanel(modGrp, T, sh, sideRD, W / 2 - T / 2, y2R + sh / 2, sideCenterZR, mats.carcassMat, { label: 'साइड पैनल (दायाँ)', dims: `${cdRU(sideRD / mScale)}×${cfg.H} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: mo + 32, vec: { x: 0.35, y: 0, z: 0 } } });
+      }
     }
 
     // Top & Bottom Panels
@@ -32128,6 +32848,8 @@ function registerPWA(){
     const tw = Math.max(0.02, W - (lp && A[0] ? T : 0) - (rp && A[1] ? T : 0));
     const bxL = -W / 2 + (lp && A[2] ? T : 0);
     const bw = Math.max(0.02, W - (lp && A[2] ? T : 0) - (rp && A[3] ? T : 0));
+    const botD3d = Math.max(0.02, Dc - botTrim);
+    const botCenterZ = backZ + botTrim + botD3d / 2;
 
     if (!boxOpts.noTop) {
       if (f === '19') {
@@ -32139,20 +32861,28 @@ function registerPWA(){
         const dFrontStyleTop = cfg.drawerFrontStyle || (layout && layout.drawerFrontStyle) || 'inside';
         const dfZTop = (dFrontStyleTop === 'overlay') ? frontZ : (frontZ - fs - T);
         const topPattiZ = (topHandleType === 'lpatti') ? Math.max(backZ + T, dfZTop - gap2m - T) : Math.max(backZ + T, dfZTop - T);
-        const frontRailZ = topPattiActive ? Math.max(backZ + railD, topPattiZ - railD / 2) : (backZ + Dc - railD / 2);
-        addPanel(modGrp, tw, T, railD, txL + tw / 2, boxTopY - T / 2, backZ + railD / 2, mats.carcassMat, { label: 'ऊपर रेल (पीछे)' }, { x: 0, y: 0.18, z: -0.08 }, null, { asm: { order: mo + 50, vec: { x: 0, y: 0.30, z: -0.10 } } });
+        const rearRailZ = backZ + botTrim + railD / 2;
+        const frontRailZ = topPattiActive ? Math.max(backZ + botTrim + railD, topPattiZ - railD / 2) : (backZ + Dc - railD / 2);
+        addPanel(modGrp, tw, T, railD, txL + tw / 2, boxTopY - T / 2, rearRailZ, mats.carcassMat, { label: 'ऊपर रेल (पीछे)' }, { x: 0, y: 0.18, z: -0.08 }, null, { asm: { order: mo + 50, vec: { x: 0, y: 0.30, z: -0.10 } } });
         addPanel(modGrp, tw, T, railD, txL + tw / 2, boxTopY - T / 2, frontRailZ, mats.carcassMat, { label: 'ऊपर रेल (आगे)' }, { x: 0, y: 0.18, z: 0.08 }, null, { asm: { order: mo + 51, vec: { x: 0, y: 0.30, z: 0.10 } } });
         if (layout && layout.hasMainTop) {
           const mtW = Math.max(W, (layout.mainTopW || cfg.W) * mScale);
           const mtD = (layout.mainTopD || cfg.D) * mScale;
-          const backShift = (!isGrooveBack && cfg.back && tb > 0) ? tb : 0;
+          const backShift = isGlueBack ? tb : 0;
           addPanel(modGrp, mtW, T, mtD, 0, boxTopY + T / 2, (backZ - backShift) + mtD / 2, mats.doorMat, { label: 'मेन टॉप (रेल ऊपर)', dims: `${cfg.D}×${layout.mainTopW || cfg.W} ${u}` }, { x: 0, y: 0.3, z: 0 }, null, { asm: { order: mo + 53, vec: { x: 0, y: 0.36, z: 0 } } });
         }
+      } else if (isPatamBack && bp3d.top) {
+        const innerSlabT = Math.max(0.002, T - patamLipM);
+        const innerSlabD = Math.max(0.02, Dc - tb);
+        addPanel(modGrp, tw, patamLipM, Dc, txL + tw / 2, boxTopY - patamLipM / 2, backZ + Dc / 2, mats.carcassMat, { label: `टॉप पैनल${bp3d.note || ''}`, dims: `${cfg.D}×${cfg.W} ${u}` }, { x: 0, y: 0.22, z: 0 }, null, { asm: { order: mo + 50, vec: { x: 0, y: 0.34, z: 0 } } });
+        addPanel(modGrp, tw, innerSlabT, innerSlabD, txL + tw / 2, boxTopY - patamLipM - innerSlabT / 2, backZ + tb + innerSlabD / 2, mats.carcassMat, { label: `टॉप पैनल${bp3d.note || ''}`, dims: `${cfg.D}×${cfg.W} ${u}` }, { x: 0, y: 0.22, z: 0 }, null, { asm: { order: mo + 50, vec: { x: 0, y: 0.34, z: 0 } } });
       } else {
-        addPanel(modGrp, tw, T, Dc, txL + tw / 2, boxTopY - T / 2, sideCenterZ, mats.carcassMat, { label: 'टॉप पैनल', dims: `${cfg.D}×${cfg.W} ${u}` }, { x: 0, y: 0.22, z: 0 }, null, { asm: { order: mo + 50, vec: { x: 0, y: 0.34, z: 0 } } });
+        const topD3d = Math.max(0.02, Dc - topTrim);
+        const topCenterZ = backZ + topTrim + topD3d / 2;
+        addPanel(modGrp, tw, T, topD3d, txL + tw / 2, boxTopY - T / 2, topCenterZ, mats.carcassMat, { label: 'टॉप पैनल', dims: `${cdRU(topD3d / mScale)}×${cfg.W} ${u}` }, { x: 0, y: 0.22, z: 0 }, null, { asm: { order: mo + 50, vec: { x: 0, y: 0.34, z: 0 } } });
       }
     }
-    addPanel(modGrp, bw, T, Dc, bxL + bw / 2, botPanelY + T / 2, sideCenterZ, mats.carcassMat, { label: 'बॉटम पैनल', dims: `${cfg.D}×${cfg.W} ${u}` }, { x: 0, y: -0.08, z: 0 }, null, { asm: { order: mo + 20, vec: { x: 0, y: 0.28, z: 0 } } });
+    addPanel(modGrp, bw, T, botD3d, bxL + bw / 2, botPanelY + T / 2, botCenterZ, mats.carcassMat, { label: 'बॉटम पैनल', dims: `${cdRU(botD3d / mScale)}×${cfg.W} ${u}` }, { x: 0, y: -0.08, z: 0 }, null, { asm: { order: mo + 20, vec: { x: 0, y: 0.28, z: 0 } } });
 
     // Skirting (respecting frontOnly / frontBack / allFour & separate plinth, cleanly recessed behind full-cover/inside doors)
     const modDoorRecess = (!boxOpts.noDoors && (cfg.doors || 0) > 0 && (cfg.doorCover === 'full' || cfg.doorPlacement === 'inside' || cfg.doorPlacement === 'slide'))
@@ -32201,24 +32931,47 @@ function registerPWA(){
       addPanel(modGrp, ffW, H - (isSepSkirt ? skirtH : 0), T, W / 2 - ffW / 2, (isSepSkirt ? skY : boxBotY) + (H - (isSepSkirt ? skirtH : 0)) / 2, frontZ - T / 2, mats.carcassMat, { label: 'फेस-फ्रेम खड़ी (R)' }, null, null, { asm: { order: mo + 36, vec: { x: 0, y: 0, z: 0.28 } } });
     }
 
-    // Back Panel (Glue vs Groove)
+    // Back Panel (Glue vs Patam vs Groove — exact physical Z, width & height matching cut list)
     if (cfg.back && tb > 0) {
-      const bpZ = isGrooveBack ? (backZ + 0.01 + tb / 2) : (backZ - tb / 2);
-      const bpW = isGrooveBack ? Math.max(0.02, W - (lp ? T * 0.8 : 0) - (rp ? T * 0.8 : 0)) : Math.max(0.02, W - 0.004);
       const botRef = (isSepSkirt || isIntSkirt) ? skY : boxBotY;
-      const bpH = isGrooveBack
-        ? Math.max(0.05, (boxOpts.noTop ? boxTopY : boxTopY - T * 0.4) - (botPanelY + T * 0.4))
-        : Math.max(0.05, (boxTopY - botRef) - 0.004);
-      const bpY = (isGrooveBack ? (botPanelY + T * 0.4) : (botRef + 0.002)) + bpH / 2;
-      addPanel(modGrp, bpW, bpH, tb, 0, bpY, bpZ, mats.backMat, { label: isGrooveBack ? 'बैक पैनल (खांटी / Groove)' : 'बैक पैनल' }, { x: 0, y: 0, z: -0.32 }, null, { asm: { order: mo + 40, vec: isGrooveBack ? { x: 0, y: 0.36, z: 0 } : { x: 0, y: 0, z: -0.38 } } });
+      let bpZ = backZ - tb / 2;
+      let bpW = Math.max(0.02, W - 0.004);
+      let bpH = Math.max(0.05, (boxTopY - botRef) - 0.004);
+      let bpXCenter = 0;
+      let bpYBottom = botRef + 0.002;
+      let bpLabel = 'बैक पैनल';
+      if (isPatamBack) {
+        const lOff = bp3d.left ? patamLipM : 0.002;
+        const rOff = bp3d.right ? patamLipM : 0.002;
+        const tOff = bp3d.top ? patamLipM : 0.002;
+        bpZ = backZ + tb / 2;
+        bpW = Math.max(0.02, W - lOff - rOff);
+        bpXCenter = -W / 2 + lOff + bpW / 2;
+        bpH = Math.max(0.05, (boxTopY - botRef) - tOff - 0.002);
+        bpYBottom = botRef + 0.002;
+        bpLabel = 'बैक पैनल (पटाम)';
+      } else if (isGrooveBack) {
+        const grv = Math.min(T * 0.85, f === '23' ? 0.004 : 0.008);
+        bpZ = backZ + 0.01 + tb / 2;
+        const lIn = lp ? Math.max(0, T - grv) : 0;
+        const rIn = rp ? Math.max(0, T - grv) : 0;
+        bpW = Math.max(0.02, W - lIn - rIn);
+        bpXCenter = -W / 2 + lIn + bpW / 2;
+        const yTopGroove = boxOpts.noTop ? boxTopY : (boxTopY - T + grv);
+        const yBotGroove = botPanelY + T - grv;
+        bpH = Math.max(0.05, yTopGroove - yBotGroove);
+        bpYBottom = yBotGroove;
+        bpLabel = 'बैक पैनल (झिरी / Groove)';
+      }
+      addPanel(modGrp, bpW, bpH, tb, bpXCenter, bpYBottom + bpH / 2, bpZ, mats.backMat, { label: bpLabel }, { x: 0, y: 0, z: -0.32 }, null, { asm: { order: mo + 40, vec: isGrooveBack ? { x: 0, y: 0.36, z: 0 } : { x: 0, y: 0, z: -0.38 } } });
     }
 
     // Compartments, Partitions, Drawers, Shelves, Hanger Rod
     const compCount = (f === '17' || f === '18') ? Math.max(2, cfg.compartments || 1) : Math.max(1, cfg.compartments || 1);
     const innerStartX = -W / 2 + (lp ? T : 0);
     const innerSpanW = Math.max(0.02, W - (lp ? T : 0) - (rp ? T : 0));
-    const shelfD = Math.max(0.04, Dc - (isGrooveBack ? (tb + 0.01) : 0) - fs);
-    const shelfZ = backZ + (isGrooveBack ? (tb + 0.01) : 0) + shelfD / 2;
+    const shelfD = Math.max(0.04, Dc - innerBackOff3d - fs);
+    const shelfZ = backZ + innerBackOff3d + shelfD / 2;
     const usableTopY = boxOpts.noTop ? boxTopY : (boxTopY - T);
     const usableBotY = botPanelY + T;
     const usableH = Math.max(0.02, usableTopY - usableBotY);
@@ -32283,7 +33036,6 @@ function registerPWA(){
     const botOff3d = (chType3d === 'undermount') ? 0 : 0.02;
     const boxBotClear3d = (chType3d === 'undermount') ? 0.015 : 0.02;
     const hingePack = 0.04 + T;
-    const cdRU = (typeof window.cdRoundUnit === 'function') ? window.cdRoundUnit : (v => Math.round(v * 100) / 100);
 
     const calcBankBotY3d = (bankH) => {
       if (bankH >= usableH - T * 0.5) return usableBotY;
@@ -33050,15 +33802,64 @@ function registerPWA(){
       addPanel(parent, skW, skH, T, 0, skH / 2, zBack + T / 2 + (L.sep ? 0.025 : 0.005), mats.skirtMat, { label: 'स्कर्टिंग पीछे', dims: `${cdRU(L.skirt)}×${cdRU(L.sep ? L.W : L.Wi)} ${u}` }, { x: 0, y: -0.1, z: -0.14 }, null, { asm: { order: 2, vec: { x: 0, y: -0.15, z: -0.25 } } });
     }
 
-    // Outer Carcass
-    addPanel(parent, T, Hc, D, -W / 2 + T / 2, baseY + Hc / 2, 0, mats.carcassMat, { label: 'साइड पैनल बायाँ', dims: `${cdRU(L.D)}×${cdRU(L.Hc)} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: 10, vec: { x: -0.45, y: 0, z: 0 } } });
-    addPanel(parent, T, Hc, D, W / 2 - T / 2, baseY + Hc / 2, 0, mats.carcassMat, { label: 'साइड पैनल दायाँ', dims: `${cdRU(L.D)}×${cdRU(L.Hc)} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: 11, vec: { x: 0.45, y: 0, z: 0 } } });
-    addPanel(parent, W - 2 * T, T, D, 0, baseY + uM + T / 2, 0, mats.carcassMat, { label: 'बॉटम', dims: `${cdRU(L.D)}×${cdRU(L.Wi)} ${u}` }, { x: 0, y: -0.12, z: 0 }, null, { asm: { order: 12, vec: { x: 0, y: 0.22, z: 0 } } });
-    addPanel(parent, W - 2 * T, T, D, 0, baseY + Hc - T / 2, 0, mats.carcassMat, { label: 'टॉप', dims: `${cdRU(L.D)}×${cdRU(L.Wi)} ${u}` }, { x: 0, y: 0.2, z: 0 }, null, { asm: { order: 13, vec: { x: 0, y: 0.38, z: 0 } } });
-    if (L.back) {
-      const bT = Math.max(0.004, L.backT * mScale);
-      const bH = Hc - uM;
-      addPanel(parent, W - (L.backMode === 'groove' ? T : 0), bH, bT, 0, baseY + uM + bH / 2, zBack + (L.backMode === 'groove' ? 0.01 + bT / 2 : -bT / 2), mats.backMat, { label: 'बैक पैनल', dims: `${cdRU(L.Wi)}×${cdRU(L.Hi)} ${u}` }, { x: 0, y: 0, z: -0.28 }, null, { asm: { order: 14, vec: { x: 0, y: 0, z: -0.42 } } });
+    // Outer Carcass (exact Patam rebate pocket & Groove/Patam depth matching cut list)
+    const bpFb = L.backPatam || { active: false, left: false, right: false, top: false, lipMm: 5, note: '' };
+    const bT = L.back ? Math.max(0.004, L.backT * mScale) : 0;
+    const isGrooveFb = !!(L.back && bT > 0 && L.backMode === 'groove');
+    const isPatamFb = !!(L.back && bT > 0 && !isGrooveFb && bpFb.active);
+    const lipFb = isPatamFb ? Math.min(Math.max(0.001, T - 0.002), Math.max(0.001, (bpFb.lipMm || 5) * 0.001)) : 0;
+    const sLTrimFb = isPatamFb ? (bpFb.left ? 0 : bT) : 0;
+    const sRTrimFb = isPatamFb ? (bpFb.right ? 0 : bT) : 0;
+    const topTrimFb = isPatamFb ? (bpFb.top ? 0 : bT) : 0;
+    const botTrimFb = isPatamFb ? bT : 0;
+    const sLDFb = Math.max(0.02, D - sLTrimFb);
+    const sRDFb = Math.max(0.02, D - sRTrimFb);
+    const topDFb = Math.max(0.02, D - topTrimFb);
+    const botDFb = Math.max(0.02, D - botTrimFb);
+
+    if (isPatamFb && bpFb.left) {
+      const inT = Math.max(0.002, T - lipFb), inD = Math.max(0.02, D - bT);
+      addPanel(parent, lipFb, Hc, D, -W / 2 + lipFb / 2, baseY + Hc / 2, 0, mats.carcassMat, { label: `साइड पैनल बायाँ${bpFb.note || ''}`, dims: `${cdRU(L.D)}×${cdRU(L.Hc)} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: 10, vec: { x: -0.45, y: 0, z: 0 } } });
+      addPanel(parent, inT, Hc, inD, -W / 2 + lipFb + inT / 2, baseY + Hc / 2, zBack + bT + inD / 2, mats.carcassMat, { label: `साइड पैनल बायाँ${bpFb.note || ''}`, dims: `${cdRU(L.D)}×${cdRU(L.Hc)} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: 10, vec: { x: -0.45, y: 0, z: 0 } } });
+    } else {
+      addPanel(parent, T, Hc, sLDFb, -W / 2 + T / 2, baseY + Hc / 2, zBack + sLTrimFb + sLDFb / 2, mats.carcassMat, { label: 'साइड पैनल बायाँ', dims: `${cdRU(sLDFb / mScale)}×${cdRU(L.Hc)} ${u}` }, { x: -0.25, y: 0, z: 0 }, null, { asm: { order: 10, vec: { x: -0.45, y: 0, z: 0 } } });
+    }
+    if (isPatamFb && bpFb.right) {
+      const inT = Math.max(0.002, T - lipFb), inD = Math.max(0.02, D - bT);
+      addPanel(parent, lipFb, Hc, D, W / 2 - lipFb / 2, baseY + Hc / 2, 0, mats.carcassMat, { label: `साइड पैनल दायाँ${bpFb.note || ''}`, dims: `${cdRU(L.D)}×${cdRU(L.Hc)} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: 11, vec: { x: 0.45, y: 0, z: 0 } } });
+      addPanel(parent, inT, Hc, inD, W / 2 - lipFb - inT / 2, baseY + Hc / 2, zBack + bT + inD / 2, mats.carcassMat, { label: `साइड पैनल दायाँ${bpFb.note || ''}`, dims: `${cdRU(L.D)}×${cdRU(L.Hc)} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: 11, vec: { x: 0.45, y: 0, z: 0 } } });
+    } else {
+      addPanel(parent, T, Hc, sRDFb, W / 2 - T / 2, baseY + Hc / 2, zBack + sRTrimFb + sRDFb / 2, mats.carcassMat, { label: 'साइड पैनल दायाँ', dims: `${cdRU(sRDFb / mScale)}×${cdRU(L.Hc)} ${u}` }, { x: 0.25, y: 0, z: 0 }, null, { asm: { order: 11, vec: { x: 0.45, y: 0, z: 0 } } });
+    }
+    addPanel(parent, W - 2 * T, T, botDFb, 0, baseY + uM + T / 2, zBack + botTrimFb + botDFb / 2, mats.carcassMat, { label: 'बॉटम', dims: `${cdRU(botDFb / mScale)}×${cdRU(L.Wi)} ${u}` }, { x: 0, y: -0.12, z: 0 }, null, { asm: { order: 12, vec: { x: 0, y: 0.22, z: 0 } } });
+    if (isPatamFb && bpFb.top) {
+      const inT = Math.max(0.002, T - lipFb), inD = Math.max(0.02, D - bT);
+      addPanel(parent, W - 2 * T, lipFb, D, 0, baseY + Hc - lipFb / 2, 0, mats.carcassMat, { label: `टॉप${bpFb.note || ''}`, dims: `${cdRU(L.D)}×${cdRU(L.Wi)} ${u}` }, { x: 0, y: 0.2, z: 0 }, null, { asm: { order: 13, vec: { x: 0, y: 0.38, z: 0 } } });
+      addPanel(parent, W - 2 * T, inT, inD, 0, baseY + Hc - lipFb - inT / 2, zBack + bT + inD / 2, mats.carcassMat, { label: `टॉप${bpFb.note || ''}`, dims: `${cdRU(L.D)}×${cdRU(L.Wi)} ${u}` }, { x: 0, y: 0.2, z: 0 }, null, { asm: { order: 13, vec: { x: 0, y: 0.38, z: 0 } } });
+    } else {
+      addPanel(parent, W - 2 * T, T, topDFb, 0, baseY + Hc - T / 2, zBack + topTrimFb + topDFb / 2, mats.carcassMat, { label: 'टॉप', dims: `${cdRU(topDFb / mScale)}×${cdRU(L.Wi)} ${u}` }, { x: 0, y: 0.2, z: 0 }, null, { asm: { order: 13, vec: { x: 0, y: 0.38, z: 0 } } });
+    }
+    if (L.back && bT > 0) {
+      let bW = W, bH = Hc - uM, bX = 0, bY = baseY + uM + bH / 2, bZ = zBack - bT / 2, bLbl = 'बैक पैनल';
+      if (isPatamFb) {
+        const lOff = bpFb.left ? lipFb : 0.002;
+        const rOff = bpFb.right ? lipFb : 0.002;
+        const tOff = bpFb.top ? lipFb : 0.002;
+        bW = Math.max(0.02, W - lOff - rOff);
+        bX = -W / 2 + lOff + bW / 2;
+        bH = Math.max(0.05, (Hc - uM) - tOff - 0.002);
+        bY = baseY + uM + 0.002 + bH / 2;
+        bZ = zBack + bT / 2;
+        bLbl = 'बैक पैनल (पटाम)';
+      } else if (isGrooveFb) {
+        const grv = Math.min(T * 0.85, 0.006);
+        bW = Math.max(0.02, (W - 2 * T) + 2 * grv);
+        bH = Math.max(0.05, (Hc - uM - 2 * T) + 2 * grv);
+        bY = baseY + uM + T - grv + bH / 2;
+        bZ = zBack + 0.01 + bT / 2;
+        bLbl = 'बैक पैनल (झिरी / Groove)';
+      }
+      addPanel(parent, bW, bH, bT, bX, bY, bZ, mats.backMat, { label: bLbl, dims: `${cdRU(bW / mScale)}×${cdRU(bH / mScale)} ${u}` }, { x: 0, y: 0, z: -0.28 }, null, { asm: { order: 14, vec: { x: 0, y: 0, z: -0.42 } } });
     }
 
     const toXm = (ux) => -W / 2 + T + ux * mScale;
@@ -34445,8 +35246,9 @@ function registerPWA(){
     const prevExpTarget = st.expTarget;
     const prevDoors = st.animDoors.map(d => ({ localOpen: d.localOpen, localCur: d.localCur }));
 
-    const snapW = st.isSoftwareGl ? 940 : 1280;
-    const snapH = st.isSoftwareGl ? 620 : 840;
+    const maxTexPose = (st.renderer && st.renderer.capabilities && st.renderer.capabilities.maxTextureSize) || 4096;
+    const snapW = Math.min(maxTexPose, st.isSoftwareGl ? 1200 : 1680);
+    const snapH = Math.min(maxTexPose, st.isSoftwareGl ? 792 : 1108);
     const results = [];
 
     try {
@@ -34529,8 +35331,9 @@ function registerPWA(){
     const prevW = Math.max(280, (mount && mount.clientWidth) || 640);
     const prevH = Math.max(240, (mount && mount.clientHeight) || 440);
     const prevPR = st.renderer.getPixelRatio();
-    const hdW = st.isSoftwareGl ? 1280 : 1920;
-    const hdH = st.isSoftwareGl ? 760 : 1140;
+    const maxTexHd = (st.renderer && st.renderer.capabilities && st.renderer.capabilities.maxTextureSize) || 4096;
+    const hdW = Math.min(maxTexHd, st.isSoftwareGl ? 1600 : 2880);
+    const hdH = Math.min(maxTexHd, st.isSoftwareGl ? 950 : 1710);
     try {
       st.renderer.setPixelRatio(1);
       st.renderer.setSize(hdW, hdH, false);
