@@ -971,6 +971,15 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
 .cd-mica-btn.cd-m-custom { background:#2563eb; color:#ffffff; border-color:#1e40af; }
 .cd-mica-legend { font-size:0.8em; color:#475569; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
 .cd-mica-dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:3px; vertical-align:middle; }
+.cd-mica-stack { display:flex; flex-direction:column; gap:3px; min-width:116px; }
+.cd-mica-row { display:flex; align-items:center; gap:3px; }
+.cd-mica-row-sel { flex:1 1 auto; min-width:0; max-width:96px; font-size:0.7em; padding:2px 3px; border:1px solid #cbd5e1; border-radius:4px; background:#fff; color:#0f172a; font-family:inherit; }
+.cd-mica-row-sel.cd-sel-outer { border-color:#d97706; background:#fffbeb; color:#92400e; font-weight:700; }
+.cd-mica-row-sel.cd-sel-inner { border-color:#0f766e; background:#f0fdfa; color:#115e59; font-weight:700; }
+.cd-mica-row-sel.cd-sel-custom { border-color:#2563eb; background:#eff6ff; color:#1e40af; font-weight:700; }
+.mat-group-hdr { list-style:none; padding:6px 10px; margin:8px 0 4px; border-radius:7px; font-size:0.84em; font-weight:800; display:flex; align-items:center; justify-content:space-between; }
+.mat-group-board { background:#fef3c7; border:1px solid #f59e0b; color:#92400e; }
+.mat-group-mica { background:#ccfbf1; border:1px solid #14b8a6; color:#0f766e; }
 .cd-del-btn { background:#e74c3c; color:#fff; border:none; border-radius:4px; width:24px; height:24px; cursor:pointer; font-size:.85em; display:flex; align-items:center; justify-content:center; margin:0 auto; }
 .cd-del-btn:hover { background:#c0392b; }
 .cd-add-row-btn { width:100%; margin-top:8px; padding:8px; background:#eaf4ff; border:1px dashed #4A90E2; color:#2980b9; border-radius:6px; font-weight:600; cursor:pointer; font-size:.9em; }
@@ -3022,10 +3031,17 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
         </div>
         <div class="cd-mica-bar-grid">
           <div>
-            <label>बाहर वाला सनमाइका (Design):</label>
-            <select id="cdAutoMicaOuter" onchange="cdSaveMicaPrefs(); cdApplyAutoSunmica(true);"></select>
+            <label>अंदर-बाहर सनमाइका तरीका:</label>
+            <select id="cdAutoMicaSameMode" onchange="cdSyncAutoMicaSameUI(); cdSaveMicaPrefs(); cdApplyAutoSunmica(true);">
+              <option value="diff">अलग-अलग (बाहर ≠ अंदर)</option>
+              <option value="same">एक जैसी (बाहर = अंदर)</option>
+            </select>
           </div>
           <div>
+            <label id="cdAutoMicaOuterLbl">बाहर वाला सनमाइका (Design):</label>
+            <select id="cdAutoMicaOuter" onchange="cdSaveMicaPrefs(); cdApplyAutoSunmica(true);"></select>
+          </div>
+          <div id="cdAutoMicaInnerWrap">
             <label>अंदर वाला सनमाइका (Liner):</label>
             <select id="cdAutoMicaInner" onchange="cdSaveMicaPrefs(); cdApplyAutoSunmica(true);"></select>
           </div>
@@ -3043,11 +3059,15 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             <button type="button" class="cd-mica-act cd-mica-act-clr" onclick="cdClearAllPartMica()" title="सभी पुर्ज़ों से T/B सनमाइका हटाएँ">✕ सब हटाएँ</button>
           </div>
         </div>
+        <div id="cdAutoMicaSameNote" style="display:none;background:#ccfbf1;border:1px solid #5eead4;color:#0f766e;padding:4px 8px;border-radius:6px;font-weight:700;font-size:0.86em;">
+          ℹ️ अभी बाहर और अंदर दोनों तरफ़ एक ही सनमाइका शीट लगेगी — अलग-अलग शीट नहीं बनेगी।
+        </div>
         <div class="cd-mica-legend">
           <span><i class="cd-mica-dot" style="background:#f59e0b;"></i><b>बा</b> = बाहर</span>
           <span><i class="cd-mica-dot" style="background:#0f766e;"></i><b>अं</b> = अंदर</span>
+          <span><i class="cd-mica-dot" style="background:#2563eb;"></i><b>कस्टम</b> = सेव सनमाइका</span>
           <span><i class="cd-mica-dot" style="background:#e2e8f0;border:1px solid #94a3b8;"></i><b>—</b> = खाली</span>
-          <span>| किसी भी पुर्ज़े के <b>T</b> या <b>B</b> बटन पर टैप करके बदलें या हटाएँ</span>
+          <span>| हर पीस के आगे सेव की हुई सनमाइका ड्रॉपडाउन से सीधे चुनें</span>
         </div>
       </div>
 
@@ -13860,7 +13880,52 @@ function cdRenderPartsTable() {
   const micaBtnMeta = (val, sideLbl) => {
     if (val === 'outer') return { cls: 'cd-m-outer', txt: sideLbl + ':बा', ttl: `${sideLbl}: बाहर वाला सनमाइका (टैप करके बदलें)` };
     if (val === 'inner') return { cls: 'cd-m-inner', txt: sideLbl + ':अं', ttl: `${sideLbl}: अंदर वाला सनमाइका (टैप करके बदलें)` };
+    if (val && String(val).startsWith('mat:')) return { cls: 'cd-m-custom', txt: sideLbl + ':🎨', ttl: `${sideLbl}: चुनी हुई सेव सनमाइका (टैप करके बदलें)` };
     return { cls: '', txt: sideLbl + ':—', ttl: `${sideLbl}: खाली / नहीं लगाना (टैप करके लगाएँ)` };
+  };
+  const allMatsForRow = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : [];
+  const isMicaRowFn = (typeof window.isSunmicaMaterial === 'function')
+    ? window.isSunmicaMaterial
+    : (m => !!(m && ((parseFloat(m.thickness) > 0 && parseFloat(m.thickness) <= 2.5) || /sunmica|सनमाइका|सुनमिका|laminate|लैमिनेट|liner|लाइनर|mica|माइका|veneer|विनीयर|acrylic|एक्रिलिक/i.test(String(m.name || '')))));
+  const savedMicaMats = allMatsForRow.filter(m => m && isMicaRowFn(m));
+  const isSameModeRow = (document.getElementById('cdAutoMicaSameMode')?.value === 'same');
+  const buildRowMicaSelect = (partIdx, side, curVal) => {
+    const sel = document.createElement('select');
+    sel.className = 'cd-mica-row-sel';
+    const addOpt = (v, t) => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = t; sel.appendChild(o);
+    };
+    addOpt('', '— खाली —');
+    if (isSameModeRow) {
+      addOpt('outer', 'अंदर-बाहर (ऑटो)');
+    } else {
+      addOpt('outer', 'बाहर (ऑटो)');
+      addOpt('inner', 'अंदर (ऑटो)');
+    }
+    if (savedMicaMats.length) {
+      const grp = document.createElement('optgroup');
+      grp.label = 'सेव सनमाइका';
+      savedMicaMats.forEach(m => {
+        const o = document.createElement('option');
+        o.value = 'mat:' + m.id;
+        o.textContent = m.name;
+        grp.appendChild(o);
+      });
+      sel.appendChild(grp);
+    }
+    const targetVal = (isSameModeRow && curVal === 'inner') ? 'outer' : (curVal || '');
+    sel.value = sel.querySelector(`option[value="${targetVal}"]`) ? targetVal : '';
+    if (sel.value === 'outer') sel.classList.add('cd-sel-outer');
+    else if (sel.value === 'inner') sel.classList.add('cd-sel-inner');
+    else if (sel.value.startsWith('mat:')) sel.classList.add('cd-sel-custom');
+    sel.onchange = function() {
+      const key = side === 'B' ? 'sunmicaB' : 'sunmicaT';
+      cdLastParts[partIdx][key] = this.value;
+      cdRenderPartsTable();
+      cdUpdateCopyTextArea();
+    };
+    return sel;
   };
 
   cdLastParts.forEach((p, i) => {
@@ -13907,17 +13972,23 @@ function cdRenderPartsTable() {
     tdE.appendChild(eGroup); tr.appendChild(tdE);
 
     const tdM = document.createElement('td'); tdM.style.textAlign = 'center';
-    const mGroup = document.createElement('div'); mGroup.className = 'cd-mica-group';
+    const mStack = document.createElement('div'); mStack.className = 'cd-mica-stack';
+    const mRowT = document.createElement('div'); mRowT.className = 'cd-mica-row';
     const mT = micaBtnMeta(p.sunmicaT || '', 'T');
     const bT = document.createElement('button');
     bT.type = 'button'; bT.className = 'cd-mica-btn ' + mT.cls; bT.textContent = mT.txt; bT.title = mT.ttl;
     bT.onclick = function() { window.cdTogglePartMica(i, 'T'); };
+    mRowT.appendChild(bT);
+    mRowT.appendChild(buildRowMicaSelect(i, 'T', p.sunmicaT || ''));
+    const mRowB = document.createElement('div'); mRowB.className = 'cd-mica-row';
     const mB = micaBtnMeta(p.sunmicaB || '', 'B');
     const bB = document.createElement('button');
     bB.type = 'button'; bB.className = 'cd-mica-btn ' + mB.cls; bB.textContent = mB.txt; bB.title = mB.ttl;
     bB.onclick = function() { window.cdTogglePartMica(i, 'B'); };
-    mGroup.appendChild(bT); mGroup.appendChild(bB);
-    tdM.appendChild(mGroup); tr.appendChild(tdM);
+    mRowB.appendChild(bB);
+    mRowB.appendChild(buildRowMicaSelect(i, 'B', p.sunmicaB || ''));
+    mStack.appendChild(mRowT); mStack.appendChild(mRowB);
+    tdM.appendChild(mStack); tr.appendChild(tdM);
 
     const tdDel = document.createElement('td');
     const delBtn = document.createElement('button');
@@ -13962,8 +14033,20 @@ function cdUpdateCopyTextArea() {
     header = `${projLine}दरवाज़ा व चौखट ${cdRoundUnit(DL.W)}×${cdRoundUnit(DL.H)} ${u} | पल्ला: ${cdRoundUnit(DL.leafW)}×${cdRoundUnit(DL.leafH)}×${cdRoundUnit(DL.doorThick)} ${u} | ${DL.sheetMm}mm शीट: ${cdRoundUnit(DL.sheetW)}×${cdRoundUnit(DL.sheetH)} ${u} | चपटी ${cdRoundUnit(DL.chaptiW)}${u} + फ्रेम ${cdRoundUnit(DL.sidePattiW)}/${cdRoundUnit(DL.midPattiW)}${u}\n`;
   }
   const fmtMicaTag = (p) => {
-    const t = p.sunmicaT ? (p.sunmicaT === 'outer' ? 'बा' : 'अं') : '';
-    const b = p.sunmicaB ? (p.sunmicaB === 'outer' ? 'बा' : 'अं') : '';
+    const isSame = document.getElementById('cdAutoMicaSameMode')?.value === 'same';
+    const mats = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : [];
+    const lbl = (v) => {
+      if (!v) return '';
+      if (String(v).startsWith('mat:')) {
+        const id = parseInt(String(v).slice(4), 10);
+        const found = mats.find(m => m && m.id === id);
+        return found ? found.name : 'कस्टम';
+      }
+      if (isSame) return 'एक-जैसी';
+      return v === 'outer' ? 'बा' : 'अं';
+    };
+    const t = lbl(p.sunmicaT);
+    const b = lbl(p.sunmicaB);
     if (!t && !b) return '';
     return ` [माइका: ${[t ? 'T:' + t : '', b ? 'B:' + b : ''].filter(Boolean).join(',')}]`;
   };
@@ -18194,13 +18277,82 @@ window.cdSendToLayout = function() {
 
   if (typeof window.addCabinetPartsDirect === 'function') {
     const rlCur = cdCurrentCfg && cdCurrentCfg._radiusLayout;
-    const outerSelId = parseInt(document.getElementById('cdAutoMicaOuter')?.value || '') || null;
-    const innerSelId = parseInt(document.getElementById('cdAutoMicaInner')?.value || '') || null;
-    const resolveMicaId = (slot) => {
-      if (slot === 'outer') return outerSelId;
-      if (slot === 'inner') return innerSelId;
-      return null;
+    const isSameMode = (document.getElementById('cdAutoMicaSameMode')?.value === 'same');
+    const rawOuterVal = String(document.getElementById('cdAutoMicaOuter')?.value || '');
+    const rawInnerVal = isSameMode ? rawOuterVal : String(document.getElementById('cdAutoMicaInner')?.value || '');
+    let outerSelId = null;
+    let innerSelId = null;
+
+    const ensureSeparateMicaMat = (slot) => {
+      if (typeof window.ensureMaterialByName !== 'function') return null;
+      if (isSameMode) {
+        return window.ensureMaterialByName('सनमाइका (अंदर-बाहर एक जैसी)', {
+          thickness: 1,
+          sheetWidthCm: 122,
+          sheetLengthCm: 244,
+          color: '#0f766e',
+          hasGrain: false,
+          isSunmica: true
+        });
+      }
+      if (slot === 'inner') {
+        return window.ensureMaterialByName('अंदर की सनमाइका (लाइनर)', {
+          thickness: 1,
+          sheetWidthCm: 122,
+          sheetLengthCm: 244,
+          color: '#0f766e',
+          hasGrain: false,
+          isSunmica: true
+        });
+      }
+      return window.ensureMaterialByName('बाहरी सनमाइका (डिज़ाइन)', {
+        thickness: 1,
+        sheetWidthCm: 122,
+        sheetLengthCm: 244,
+        color: '#f59e0b',
+        hasGrain: true,
+        isSunmica: true
+      });
     };
+
+    const hasOuterNeed = cdLastParts.some(p => p.sunmicaT === 'outer' || p.sunmicaB === 'outer' || (isSameMode && (p.sunmicaT === 'inner' || p.sunmicaB === 'inner')));
+    const hasInnerNeed = !isSameMode && cdLastParts.some(p => p.sunmicaT === 'inner' || p.sunmicaB === 'inner');
+
+    if (rawOuterVal === '__AUTO_OUTER__') {
+      outerSelId = hasOuterNeed ? ensureSeparateMicaMat('outer') : null;
+    } else {
+      outerSelId = parseInt(rawOuterVal, 10) || null;
+    }
+    if (isSameMode) {
+      innerSelId = outerSelId;
+    } else if (rawInnerVal === '__AUTO_INNER__') {
+      innerSelId = hasInnerNeed ? ensureSeparateMicaMat('inner') : null;
+    } else {
+      innerSelId = parseInt(rawInnerVal, 10) || null;
+    }
+
+    const resolveMicaId = (slot, partMatId) => {
+      if (!slot) return null;
+      let pickedId = null;
+      if (String(slot).startsWith('mat:')) {
+        pickedId = parseInt(String(slot).slice(4), 10) || null;
+      } else if (slot === 'outer') {
+        pickedId = outerSelId;
+      } else if (slot === 'inner') {
+        pickedId = isSameMode ? outerSelId : innerSelId;
+      }
+      if (!pickedId) return null;
+      // Guard: never allow Sunmica to share the exact same materialId as the board itself!
+      if (partMatId && pickedId === partMatId) {
+        const sepId = ensureSeparateMicaMat(slot === 'inner' ? 'inner' : 'outer');
+        if (isSameMode) { outerSelId = sepId; innerSelId = sepId; }
+        else if (slot === 'outer') outerSelId = sepId;
+        else innerSelId = sepId;
+        pickedId = sepId;
+      }
+      return pickedId;
+    };
+
     const added = window.addCabinetPartsDirect(cdLastParts.map(p => {
       let autoShape = p.shape ? JSON.parse(JSON.stringify(p.shape)) : null;
       if (!autoShape && rlCur && p.name && p.name.includes('मेन सब-टॉप')) {
@@ -18213,19 +18365,21 @@ window.cdSendToLayout = function() {
           }
         };
       }
+      const partMatId = resolvePartMatId(p);
       return {
         name: p.name,
         width: p.width,
         length: p.length,
         qty: p.qty,
         edges: p.edges || '',
-        materialId: resolvePartMatId(p),
+        materialId: partMatId,
         materialLabel: p.material || '',
-        sunmicaTop: resolveMicaId(p.sunmicaT),
-        sunmicaBottom: resolveMicaId(p.sunmicaB),
+        sunmicaTop: resolveMicaId(p.sunmicaT, partMatId),
+        sunmicaBottom: resolveMicaId(p.sunmicaB, partMatId),
         shape: autoShape
       };
     }));
+    if (typeof window.cdPopulateAutoMicaDropdowns === 'function') window.cdPopulateAutoMicaDropdowns();
     if (added > 0) {
       const msg = (cdCurrentCfg && cdCurrentCfg.isDoorOnlyMode)
         ? `✅ फ्रेम (18mm ब्लॉकबोर्ड) और दरवाज़ा शीट अलग-अलग शीट में (${added} प्रकार) लेआउट में भेज दिए!`
@@ -18373,9 +18527,21 @@ function cdLoadMicaPrefs() {
   } catch (e) { return {}; }
 }
 
+window.cdSyncAutoMicaSameUI = function() {
+  const sameSel = document.getElementById('cdAutoMicaSameMode');
+  const innerWrap = document.getElementById('cdAutoMicaInnerWrap');
+  const outerLbl = document.getElementById('cdAutoMicaOuterLbl');
+  const sameNote = document.getElementById('cdAutoMicaSameNote');
+  const isSame = !!(sameSel && sameSel.value === 'same');
+  if (innerWrap) innerWrap.style.display = isSame ? 'none' : '';
+  if (outerLbl) outerLbl.textContent = isSame ? 'अंदर-बाहर सनमाइका (दोनों तरफ़):' : 'बाहर वाला सनमाइका (Design):';
+  if (sameNote) sameNote.style.display = isSame ? 'block' : 'none';
+};
+
 window.cdSaveMicaPrefs = function() {
   try {
     const prefs = {
+      sameMode: document.getElementById('cdAutoMicaSameMode')?.value || 'diff',
       outerId: document.getElementById('cdAutoMicaOuter')?.value || '',
       innerId: document.getElementById('cdAutoMicaInner')?.value || '',
       sideMode: document.getElementById('cdAutoMicaSideMode')?.value || 'both'
@@ -18385,34 +18551,61 @@ window.cdSaveMicaPrefs = function() {
 };
 
 window.cdPopulateAutoMicaDropdowns = function() {
+  const sameEl = document.getElementById('cdAutoMicaSameMode');
   const outerEl = document.getElementById('cdAutoMicaOuter');
   const innerEl = document.getElementById('cdAutoMicaInner');
   const sideEl = document.getElementById('cdAutoMicaSideMode');
   if (!outerEl || !innerEl) return;
   const prefs = cdLoadMicaPrefs();
+  if (sameEl && prefs.sameMode && (prefs.sameMode === 'same' || prefs.sameMode === 'diff') && !sameEl.dataset.cdSameInit) {
+    sameEl.value = prefs.sameMode;
+    sameEl.dataset.cdSameInit = '1';
+  }
   const prevOuter = outerEl.value || prefs.outerId || '';
   const prevInner = innerEl.value || prefs.innerId || '';
   const mats = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : [];
-  const fill = (el, val) => {
+  const isMicaFn = (typeof window.isSunmicaMaterial === 'function')
+    ? window.isSunmicaMaterial
+    : (m => !!(m && ((parseFloat(m.thickness) > 0 && parseFloat(m.thickness) <= 2.5) || /sunmica|सनमाइका|सुनमिका|laminate|लैमिनेट|liner|लाइनर|mica|माइका|veneer|विनीयर|acrylic|एक्रिलिक/i.test(String(m.name || '')))));
+  const micaMats = mats.filter(m => m && isMicaFn(m));
+  const fill = (el, val, autoVal, autoLabel, preferMatchFn) => {
     el.innerHTML = '';
+    const optAuto = document.createElement('option');
+    optAuto.value = autoVal;
+    optAuto.textContent = autoLabel;
+    el.appendChild(optAuto);
+    if (micaMats.length) {
+      const grp = document.createElement('optgroup');
+      grp.label = '🎨 आपकी सेव सनमाइका शीटें';
+      micaMats.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = String(m.id);
+        opt.textContent = m.name;
+        grp.appendChild(opt);
+      });
+      el.appendChild(grp);
+    }
     const optNone = document.createElement('option');
-    optNone.value = ''; optNone.textContent = '— खाली / नहीं लगाना —';
+    optNone.value = '';
+    optNone.textContent = '— खाली / नहीं लगाना —';
     el.appendChild(optNone);
-    mats.forEach(m => {
-      if (!m) return;
-      const opt = document.createElement('option');
-      opt.value = String(m.id);
-      opt.textContent = `${m.name} (${m.thickness}mm)`;
-      el.appendChild(opt);
-    });
-    if (val && el.querySelector(`option[value="${val}"]`)) el.value = String(val);
-    else el.value = '';
+
+    if (val === '' && el.dataset.cdMicaInit === '1') {
+      el.value = '';
+    } else if (val && el.querySelector(`option[value="${val}"]`)) {
+      el.value = String(val);
+    } else {
+      const preferred = preferMatchFn ? micaMats.find(preferMatchFn) : null;
+      el.value = preferred ? String(preferred.id) : autoVal;
+    }
+    el.dataset.cdMicaInit = '1';
   };
-  fill(outerEl, prevOuter);
-  fill(innerEl, prevInner);
+  fill(outerEl, prevOuter, '__AUTO_OUTER__', '✨ अलग शीट: बाहरी सनमाइका (डिज़ाइन)', m => /बाहर|outer|design|डिज़ाइन/i.test(String(m.name || '')));
+  fill(innerEl, prevInner, '__AUTO_INNER__', '✨ अलग शीट: अंदर की सनमाइका (लाइनर)', m => /अंदर|inner|liner|लाइनर/i.test(String(m.name || '')));
   if (sideEl && prefs.sideMode && ['both', 'left', 'right', 'none'].includes(prefs.sideMode)) {
     sideEl.value = prefs.sideMode;
   }
+  if (typeof window.cdSyncAutoMicaSameUI === 'function') window.cdSyncAutoMicaSameUI();
 };
 
 function cdGetExposedEdgeMap(cfg) {
@@ -21240,7 +21433,8 @@ const workerCode = `
                 kerf: d.kerf || 0.4,
                 hasGrain: !!d.hasGrain,
                 sheetName: matName,
-                color: d.color || '#64748b'
+                color: d.color || '#64748b',
+                isSunmica: !!d.isSunmica
             };
             materials.push(newMat);
             if (typeof renderMaterialList === 'function') renderMaterialList();
@@ -23678,9 +23872,28 @@ delCellC.appendChild(delBtnC);
                     sunmicaTopSelect.style.fontSize = '0.78em';
                     sunmicaTopSelect.title = 'टॉप साइड सुनमिका';
                     populateSunmicaDropdowns(sunmicaTopSelect, p.sunmicaTop || '');
+                    const micaBadge = document.createElement('div');
+                    const updateMicaBadge = () => {
+                        const hasT = !!p.sunmicaTop;
+                        const hasB = !!p.sunmicaBottom;
+                        if (hasT && hasB) {
+                            const same = p.sunmicaTop === p.sunmicaBottom;
+                            micaBadge.textContent = same ? '2-साइड (एक जैसी)' : '2-साइड (अलग-अलग)';
+                            micaBadge.style.cssText = 'font-size:0.68em;font-weight:700;color:#9a3412;background:#fef3c7;border:1px solid #f59e0b;border-radius:4px;padding:1px 4px;text-align:center;';
+                        } else if (hasT || hasB) {
+                            micaBadge.textContent = hasT ? '1-साइड (टॉप)' : '1-साइड (बॉटम)';
+                            micaBadge.style.cssText = 'font-size:0.68em;font-weight:700;color:#0f766e;background:#ccfbf1;border:1px solid #14b8a6;border-radius:4px;padding:1px 4px;text-align:center;';
+                        } else {
+                            micaBadge.textContent = 'बिना सनमाइका';
+                            micaBadge.style.cssText = 'font-size:0.66em;color:#64748b;text-align:center;';
+                        }
+                    };
+                    updateMicaBadge();
+
                     sunmicaTopSelect.onchange = (e) => {
                         const val = parseInt(e.target.value);
                         p.sunmicaTop = isNaN(val) ? null : val;
+                        updateMicaBadge();
                         autoSaveData(); saveStateToHistory();
                     };
 
@@ -23692,6 +23905,7 @@ delCellC.appendChild(delBtnC);
                     sunmicaBottomSelect.onchange = (e) => {
                         const val = parseInt(e.target.value);
                         p.sunmicaBottom = isNaN(val) ? null : val;
+                        updateMicaBadge();
                         autoSaveData(); saveStateToHistory();
                     };
 
@@ -23710,6 +23924,7 @@ delCellC.appendChild(delBtnC);
 
                     sunmicaWrap.appendChild(topRow);
                     sunmicaWrap.appendChild(bottomRow);
+                    sunmicaWrap.appendChild(micaBadge);
                     sunmicaCell.appendChild(sunmicaWrap);
 
                     // 7. Rotation Button
@@ -24512,35 +24727,56 @@ function loadProjectByName(projectName) {
             if (materials.length === 0) {
                 noMaterialsMessageEl.style.display = 'block';
                 materialListEl.style.display = 'none';
-            } else {
-                noMaterialsMessageEl.style.display = 'none';
-                materialListEl.style.display = 'block';
-                materials.forEach(material => {
-                    const li = document.createElement('li');
-                    
-                    const contentSpan = document.createElement('span');
-                    contentSpan.className = 'material-item-content';
-                    const colorDot = `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${getMaterialColor(material)};margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,0.15);"></span>`;
-                    contentSpan.innerHTML = `${colorDot}<strong>${material.name}</strong> <small>(${material.thickness}mm, ${convertFromCm(material.sheetWidth, currentUnit)}x${convertFromCm(material.sheetLength, currentUnit)} ${currentUnit})</small>`;
-                    
-                    const buttonsDiv = document.createElement('div');
-                    const editBtn = document.createElement('button');
-                    editBtn.textContent = getLangString('editBtn');
-                    editBtn.className = 'edit-btn';
-                    editBtn.onclick = () => editMaterial(material.id);
+                return;
+            }
+            noMaterialsMessageEl.style.display = 'none';
+            materialListEl.style.display = 'block';
 
-                    const deleteBtn = document.createElement('button');
-                    deleteBtn.textContent = getLangString('deleteProjectBtn');
-                    deleteBtn.className = 'material-delete-btn';
-                    deleteBtn.onclick = () => deleteMaterial(material.id);
-                    
-                    buttonsDiv.appendChild(editBtn);
-                    buttonsDiv.appendChild(deleteBtn);
+            const boardMats = materials.filter(m => !isSunmicaMaterial(m));
+            const micaMats = materials.filter(m => isSunmicaMaterial(m));
 
-                    li.appendChild(contentSpan);
-                    li.appendChild(buttonsDiv);
-                    materialListEl.appendChild(li);
-                });
+            const appendMatItem = (material, isMica) => {
+                const li = document.createElement('li');
+                li.style.borderLeft = isMica ? '3px solid #14b8a6' : '3px solid #d97706';
+                const contentSpan = document.createElement('span');
+                contentSpan.className = 'material-item-content';
+                const colorDot = `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${getMaterialColor(material)};margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,0.15);"></span>`;
+                const metaText = isMica
+                    ? `${convertFromCm(material.sheetWidth, currentUnit)}x${convertFromCm(material.sheetLength, currentUnit)} ${currentUnit}`
+                    : `${material.thickness}mm, ${convertFromCm(material.sheetWidth, currentUnit)}x${convertFromCm(material.sheetLength, currentUnit)} ${currentUnit}`;
+                contentSpan.innerHTML = `${colorDot}<strong>${material.name}</strong> <small>(${metaText})</small>`;
+
+                const buttonsDiv = document.createElement('div');
+                const editBtn = document.createElement('button');
+                editBtn.textContent = getLangString('editBtn');
+                editBtn.className = 'edit-btn';
+                editBtn.onclick = () => editMaterial(material.id);
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = getLangString('deleteProjectBtn');
+                deleteBtn.className = 'material-delete-btn';
+                deleteBtn.onclick = () => deleteMaterial(material.id);
+
+                buttonsDiv.appendChild(editBtn);
+                buttonsDiv.appendChild(deleteBtn);
+                li.appendChild(contentSpan);
+                li.appendChild(buttonsDiv);
+                materialListEl.appendChild(li);
+            };
+
+            if (boardMats.length > 0) {
+                const hdrB = document.createElement('li');
+                hdrB.className = 'mat-group-hdr mat-group-board';
+                hdrB.innerHTML = `<span>🪵 मुख्य बोर्ड / प्लाई शीट</span><span>${boardMats.length}</span>`;
+                materialListEl.appendChild(hdrB);
+                boardMats.forEach(m => appendMatItem(m, false));
+            }
+            if (micaMats.length > 0) {
+                const hdrM = document.createElement('li');
+                hdrM.className = 'mat-group-hdr mat-group-mica';
+                hdrM.innerHTML = `<span>🎨 सनमाइका / लैमिनेट शीट</span><span>${micaMats.length}</span>`;
+                materialListEl.appendChild(hdrM);
+                micaMats.forEach(m => appendMatItem(m, true));
             }
         }
         
@@ -24580,7 +24816,9 @@ function loadProjectByName(projectName) {
         
         function populateMaterialDropdowns(targetDropdown = null) {
             const dropdowns = targetDropdown ? [targetDropdown] : [partMaterialEl, manualOffcutMaterialEl];
-            
+            const boardMats = materials.filter(m => !isSunmicaMaterial(m));
+            const micaMats = materials.filter(m => isSunmicaMaterial(m));
+
             dropdowns.forEach(dropdown => {
                 if (!dropdown) return;
                 const currentVal = dropdown.value;
@@ -24592,30 +24830,67 @@ function loadProjectByName(projectName) {
                     option.disabled = true;
                     dropdown.appendChild(option);
                 } else {
-                    materials.forEach(material => {
-                        const option = document.createElement('option');
-                        option.value = material.id;
-                        option.textContent = `${material.name} (${material.thickness}mm)`;
-                        dropdown.appendChild(option);
-                    });
+                    if (boardMats.length > 0) {
+                        const grpB = document.createElement('optgroup');
+                        grpB.label = '🪵 मुख्य बोर्ड / प्लाई शीट';
+                        boardMats.forEach(material => {
+                            const option = document.createElement('option');
+                            option.value = material.id;
+                            option.textContent = `${material.name} (${material.thickness}mm)`;
+                            grpB.appendChild(option);
+                        });
+                        dropdown.appendChild(grpB);
+                    }
+                    if (micaMats.length > 0 && dropdown !== partMaterialEl) {
+                        const grpM = document.createElement('optgroup');
+                        grpM.label = '🎨 सनमाइका / लैमिनेट शीट';
+                        micaMats.forEach(material => {
+                            const option = document.createElement('option');
+                            option.value = material.id;
+                            option.textContent = material.name;
+                            grpM.appendChild(option);
+                        });
+                        dropdown.appendChild(grpM);
+                    }
+                    if (boardMats.length === 0 && micaMats.length > 0 && dropdown === partMaterialEl) {
+                        micaMats.forEach(material => {
+                            const option = document.createElement('option');
+                            option.value = material.id;
+                            option.textContent = material.name;
+                            dropdown.appendChild(option);
+                        });
+                    }
                 }
                 if (currentVal && dropdown.querySelector(`option[value="${currentVal}"]`)) {
                     dropdown.value = currentVal;
-                } else if (materials.length > 0) {
-                    if (dropdown.options.length > 0) {
-                       dropdown.value = dropdown.options[0].value;
-                    }
+                } else if (boardMats.length > 0) {
+                    dropdown.value = String(boardMats[0].id);
+                } else if (dropdown.options.length > 0) {
+                    dropdown.value = dropdown.options[0].value;
                 }
             });
             updateSheetSettingsBasedOnMaterial();
             if (!targetDropdown) {
                 populateSunmicaDropdowns();
+                if (typeof window.cdPopulateAutoMicaDropdowns === 'function') window.cdPopulateAutoMicaDropdowns();
                 if (typeof window.cdPopulateDoorOnlySheetOptions === 'function') window.cdPopulateDoorOnlySheetOptions();
             }
         }
 
+        function isSunmicaMaterial(m) {
+            if (!m) return false;
+            if (m.isSunmica) return true;
+            const nm = String(m.name || '').toLowerCase();
+            if (/sunmica|सनमाइका|सुनमिका|laminate|लैमिनेट|liner|लाइनर|mica|माइका|veneer|विनीयर|acrylic|एक्रिलिक/.test(nm)) return true;
+            const th = parseFloat(m.thickness);
+            return !isNaN(th) && th > 0 && th <= 2.5;
+        }
+        window.isSunmicaMaterial = isSunmicaMaterial;
+
         function populateSunmicaDropdowns(targetDropdown = null, currentVal = undefined) {
             const dropdowns = targetDropdown ? [targetDropdown] : [document.getElementById('sunmicaTopDropdown'), document.getElementById('sunmicaBottomDropdown')];
+            const micaMats = materials.filter(m => isSunmicaMaterial(m));
+            const boardMats = materials.filter(m => !isSunmicaMaterial(m));
             dropdowns.forEach(dropdown => {
                 if (!dropdown) return;
                 const preserveVal = currentVal !== undefined ? currentVal : dropdown.value;
@@ -24624,12 +24899,37 @@ function loadProjectByName(projectName) {
                 noneOption.value = '';
                 noneOption.textContent = getLangString('sunmicaNoneOption');
                 dropdown.appendChild(noneOption);
-                materials.forEach(material => {
-                    const option = document.createElement('option');
-                    option.value = material.id;
-                    option.textContent = `${material.name} (${material.thickness}mm)`;
-                    dropdown.appendChild(option);
-                });
+
+                if (micaMats.length > 0) {
+                    const grp = document.createElement('optgroup');
+                    grp.label = '🎨 सनमाइका / लैमिनेट';
+                    micaMats.forEach(material => {
+                        const option = document.createElement('option');
+                        option.value = material.id;
+                        option.textContent = material.name;
+                        grp.appendChild(option);
+                    });
+                    dropdown.appendChild(grp);
+                } else {
+                    const hintOpt = document.createElement('option');
+                    hintOpt.value = '';
+                    hintOpt.disabled = true;
+                    hintOpt.textContent = '(अलग सनमाइका मटेरियल जोड़ें)';
+                    dropdown.appendChild(hintOpt);
+                }
+
+                // Preserve an already-assigned board material only if legacy data referenced it
+                const legacyMatch = preserveVal ? boardMats.find(m => String(m.id) === String(preserveVal)) : null;
+                if (legacyMatch) {
+                    const grpOld = document.createElement('optgroup');
+                    grpOld.label = '⚠️ अन्य (बोर्ड — बदल लें)';
+                    const optOld = document.createElement('option');
+                    optOld.value = legacyMatch.id;
+                    optOld.textContent = `${legacyMatch.name} (${legacyMatch.thickness}mm)`;
+                    grpOld.appendChild(optOld);
+                    dropdown.appendChild(grpOld);
+                }
+
                 if (preserveVal && dropdown.querySelector(`option[value="${preserveVal}"]`)) {
                     dropdown.value = preserveVal;
                 } else {
@@ -24890,13 +25190,28 @@ function loadProjectByName(projectName) {
         // चलता है कि यह किस मूल पीस से जुड़ा है।
         function buildSunmicaVirtualPieces() {
             const virtualPieces = [];
+            const ensureSafeMicaId = (micaId, boardMatId, faceLabel) => {
+                if (!micaId) return null;
+                if (boardMatId && parseInt(micaId, 10) === parseInt(boardMatId, 10) && typeof window.ensureMaterialByName === 'function') {
+                    const isBottom = faceLabel === 'Bottom';
+                    return window.ensureMaterialByName(
+                        isBottom ? 'अंदर की सनमाइका (लाइनर)' : 'बाहरी सनमाइका (डिज़ाइन)',
+                        { thickness: 1, sheetWidthCm: 122, sheetLengthCm: 244, color: isBottom ? '#0f766e' : '#f59e0b', hasGrain: !isBottom, isSunmica: true }
+                    );
+                }
+                return micaId;
+            };
             pieces.forEach(p => {
+                const isBoth = !!(p.sunmicaTop && p.sunmicaBottom);
+                const sideTag = isBoth ? '2-साइड' : '1-साइड';
                 if (p.sunmicaTop) {
+                    const safeTopId = ensureSafeMicaId(p.sunmicaTop, p.materialId, 'Top');
+                    if (safeTopId !== p.sunmicaTop) p.sunmicaTop = safeTopId;
                     virtualPieces.push({
                         ...p,
                         id: `sunmica-top-${p.id}`,
-                        name: `${p.name} [सुनमिका-टॉप]`,
-                        materialId: p.sunmicaTop,
+                        name: `${p.name} [सनमाइका-T • ${sideTag}]`,
+                        materialId: safeTopId,
                         edgeBanding: { L1: false, L2: false, W1: false, W2: false },
                         allowRotationOnGrainedSheet: false,
                         isSetPiece: false,
@@ -24905,15 +25220,18 @@ function loadProjectByName(projectName) {
                         sunmicaBottom: null,
                         isSunmicaPiece: true,
                         sunmicaFace: 'Top',
+                        sunmicaSideCount: isBoth ? 2 : 1,
                         linkedPieceId: p.id
                     });
                 }
                 if (p.sunmicaBottom) {
+                    const safeBotId = ensureSafeMicaId(p.sunmicaBottom, p.materialId, 'Bottom');
+                    if (safeBotId !== p.sunmicaBottom) p.sunmicaBottom = safeBotId;
                     virtualPieces.push({
                         ...p,
                         id: `sunmica-bottom-${p.id}`,
-                        name: `${p.name} [सुनमिका-बॉटम]`,
-                        materialId: p.sunmicaBottom,
+                        name: `${p.name} [सनमाइका-B • ${sideTag}]`,
+                        materialId: safeBotId,
                         edgeBanding: { L1: false, L2: false, W1: false, W2: false },
                         allowRotationOnGrainedSheet: false,
                         isSetPiece: false,
@@ -24922,6 +25240,7 @@ function loadProjectByName(projectName) {
                         sunmicaBottom: null,
                         isSunmicaPiece: true,
                         sunmicaFace: 'Bottom',
+                        sunmicaSideCount: isBoth ? 2 : 1,
                         linkedPieceId: p.id
                     });
                 }
@@ -24958,13 +25277,46 @@ function loadProjectByName(projectName) {
                 return;
             }
             
+            const parseLayoutGroupKey = (key) => {
+                const s = String(key || '');
+                const idx = s.indexOf('__');
+                if (idx < 0) return { baseId: parseInt(s, 10), sideMode: '' };
+                return { baseId: parseInt(s.slice(0, idx), 10), sideMode: s.slice(idx + 2) };
+            };
+            const getBoardSideLabel = (sideMode) => {
+                if (sideMode === 'double') return 'डबल-साइड शीट (2 तरफ़)';
+                if (sideMode === 'single') return 'सिंगल-साइड शीट (1 तरफ़)';
+                if (sideMode === 'plain') return 'बिना सनमाइका (प्लेन)';
+                return '';
+            };
+
             const allPiecesForCalculation = [...pieces, ...buildSunmicaVirtualPieces()];
 
-            const piecesByMaterial = allPiecesForCalculation.reduce((acc, piece) => {
-                if (!acc[piece.materialId]) {
-                    acc[piece.materialId] = [];
+            // Detect which board materials have ANY sunmica attached so we split
+            // Single-Side pieces onto Single-Side sheets and Double-Side pieces onto Double-Side sheets!
+            const boardMatsWithMica = new Set();
+            pieces.forEach(p => {
+                if (p && (p.sunmicaTop || p.sunmicaBottom)) {
+                    boardMatsWithMica.add(parseInt(p.materialId, 10));
                 }
-                acc[piece.materialId].push(piece);
+            });
+
+            const piecesByMaterial = allPiecesForCalculation.reduce((acc, piece) => {
+                let groupKey = String(piece.materialId);
+                if (!piece.isSunmicaPiece) {
+                    const matIdNum = parseInt(piece.materialId, 10);
+                    const matObj = materials.find(m => m.id === matIdNum);
+                    if (matObj && !isSunmicaMaterial(matObj) && boardMatsWithMica.has(matIdNum)) {
+                        const hasT = !!piece.sunmicaTop;
+                        const hasB = !!piece.sunmicaBottom;
+                        const sideKind = (hasT && hasB) ? 'double' : ((hasT || hasB) ? 'single' : 'plain');
+                        groupKey = `${matIdNum}__${sideKind}`;
+                    }
+                }
+                if (!acc[groupKey]) {
+                    acc[groupKey] = [];
+                }
+                acc[groupKey].push(piece);
                 return acc;
             }, {});
 
@@ -25001,7 +25353,7 @@ function loadProjectByName(projectName) {
                         const allUnplaced = Object.values(combinedResults).flatMap(r => r.unplaced);
                         if(allUnplaced.length > 0) {
                             const firstUnplaced = allUnplaced[0];
-                            const materialName = materials.find(m => m.id === firstUnplaced.materialId)?.name || "Unknown";
+                            const materialName = materials.find(m => m.id === parseInt(firstUnplaced.materialId, 10))?.name || "Unknown";
                             showNotification(getLangString("unplacedPiecesError", {count: allUnplaced.length, name: firstUnplaced.name, materialName: materialName}), 'warning', 6000);
                         }
                     }
@@ -25020,11 +25372,12 @@ function loadProjectByName(projectName) {
                  return;
             }
 
-            for (const materialId in piecesByMaterial) {
-                const material = materials.find(m => m.id === parseInt(materialId));
+            for (const groupKey in piecesByMaterial) {
+                const { baseId, sideMode } = parseLayoutGroupKey(groupKey);
+                const material = materials.find(m => m.id === baseId);
                 if (!material) continue;
                 
-                const materialPieces = piecesByMaterial[materialId];
+                const materialPieces = piecesByMaterial[groupKey];
                 const piecesForWorker = [];
                 const processedSetIds = new Set();
                 
@@ -25063,10 +25416,11 @@ function loadProjectByName(projectName) {
                 });
 
                 let stockItemsToWorker = [];
-                if (useOffcutsCheckboxEl && useOffcutsCheckboxEl.checked) {
+                // Do not double-claim a single unlaminated offcut across separate Single/Double pressed-sheet buckets
+                if (useOffcutsCheckboxEl && useOffcutsCheckboxEl.checked && (!sideMode || sideMode === 'plain')) {
                     const materialOffcuts = savedOffcuts
                         .flatMap(batch => batch.offcutsInBatch)
-                        .filter(oc => oc.isIndividuallyAvailable && oc.materialId === parseInt(materialId));
+                        .filter(oc => oc.isIndividuallyAvailable && oc.materialId === baseId);
                     
                     const offcutsForWorker = materialOffcuts.map(oc => ({
                         width: oc.width, length: oc.length,
@@ -25078,11 +25432,12 @@ function loadProjectByName(projectName) {
                     stockItemsToWorker.push(...offcutsForWorker);
                 }
                 
+                const sideSuffix = getBoardSideLabel(sideMode);
                 stockItemsToWorker.push({
                     width: material.sheetWidth, length: material.sheetLength,
-                    name: material.sheetName || material.name,
+                    name: sideSuffix ? `${material.name} — ${sideSuffix}` : (material.sheetName || material.name),
                     hasGrain: material.hasGrain, cost: material.cost,
-                    isOffcut: false, originalStockId: `STD-${material.name}`
+                    isOffcut: false, originalStockId: `STD-${material.name}${sideMode ? '-' + sideMode : ''}`
                 });
                 
                 stockItemsToWorker.sort((a,b) => (a.width * a.length) - (b.width * b.length));
@@ -25092,7 +25447,7 @@ function loadProjectByName(projectName) {
                     stockItems: stockItemsToWorker,
                     kerfWidth: material.kerf,
                     strategy: selectedStrategy,
-                    materialId: material.id
+                    materialId: groupKey
                 };
                 layoutWorker.postMessage({ type: 'CALCULATE_LAYOUT', data: workerData });
             }
@@ -25176,12 +25531,60 @@ function displayAllResults(layoutsByMaterial) {
     let grandTotalFullSheets = 0;
     let grandTotalOffcutsUsed = 0;
     let totalProjectCost = 0;
+    let boardFullSheets = 0, boardOffcuts = 0, boardCost = 0;
+    let micaFullSheets = 0, micaOffcuts = 0, micaCost = 0;
     let edgeTapeTotalsByMaterial = {};
-    let tableBodyHTML = '';
+    let boardRowsHTML = '';
+    let micaRowsHTML = '';
 
-    for(const materialId in layoutsByMaterial) {
-        const material = materials.find(m => m.id === parseInt(materialId));
-        if (!material) continue;
+    // Helper to read composite group keys ("1__single", "1__double", "1__plain", or "3")
+    const parseGrp = (key) => {
+        const s = String(key || '');
+        const idx = s.indexOf('__');
+        if (idx < 0) return { baseId: parseInt(s, 10), sideMode: '' };
+        return { baseId: parseInt(s.slice(0, idx), 10), sideMode: s.slice(idx + 2) };
+    };
+    const sideRank = { single: 0, double: 1, plain: 2, '': 3 };
+    const sideShortLabel = {
+        single: 'सिंगल-साइड शीट (1 तरफ़)',
+        double: 'डबल-साइड शीट (2 तरफ़)',
+        plain: 'बिना सनमाइका (प्लेन)',
+        '': ''
+    };
+    const sideBadgeMeta = {
+        single: { txt: '1-साइड शीट', bg: '#0f766e' },
+        double: { txt: '2-साइड शीट', bg: '#c2410c' },
+        plain: { txt: 'प्लेन बोर्ड', bg: '#64748b' },
+        '': { txt: 'बोर्ड / प्लाई', bg: '#b45309' }
+    };
+
+    // Always separate & sort: Board (Single -> Double -> Plain) FIRST -> Sunmica / Laminate AFTER!
+    const allMatKeys = Object.keys(layoutsByMaterial).filter(id => materials.some(m => m.id === parseGrp(id).baseId));
+    const isGroupSunmica = (materialId) => {
+        const { baseId, sideMode } = parseGrp(materialId);
+        if (sideMode === 'single' || sideMode === 'double' || sideMode === 'plain') return false;
+        const material = materials.find(m => m.id === baseId);
+        if (!material) return false;
+        if (isSunmicaMaterial(material)) return true;
+        const sheets = (layoutsByMaterial[materialId] && layoutsByMaterial[materialId].sheets) || [];
+        const allPlaced = sheets.flatMap(s => (s.placedPieces || []).flatMap(p => p.subPieces || p));
+        return allPlaced.length > 0 && allPlaced.every(p => p && p.isSunmicaPiece);
+    };
+    const boardMatKeys = allMatKeys.filter(id => !isGroupSunmica(id)).sort((a, b) => {
+        const pa = parseGrp(a), pb = parseGrp(b);
+        return (pa.baseId - pb.baseId) || ((sideRank[pa.sideMode] ?? 9) - (sideRank[pb.sideMode] ?? 9));
+    });
+    const micaMatKeys = allMatKeys.filter(id => isGroupSunmica(id));
+    const orderedMatKeys = [...boardMatKeys, ...micaMatKeys];
+
+    let renderedBoardBanner = false;
+    let renderedMicaBanner = false;
+
+    orderedMatKeys.forEach(materialId => {
+        const { baseId, sideMode } = parseGrp(materialId);
+        const material = materials.find(m => m.id === baseId);
+        if (!material) return;
+        const isMicaGroup = micaMatKeys.includes(materialId);
 
         const resultData = layoutsByMaterial[materialId];
         const sheets = resultData.sheets;
@@ -25192,6 +25595,11 @@ function displayAllResults(layoutsByMaterial) {
         grandTotalFullSheets += fullSheetsUsed;
         grandTotalOffcutsUsed += offcutsUsed;
         totalProjectCost += materialCost;
+        if (isMicaGroup) {
+            micaFullSheets += fullSheetsUsed; micaOffcuts += offcutsUsed; micaCost += materialCost;
+        } else {
+            boardFullSheets += fullSheetsUsed; boardOffcuts += offcutsUsed; boardCost += materialCost;
+        }
 
         const totalSheetAreaCm2 = sheets.reduce((sum, s) => sum + s.width * s.height, 0);
         const totalPiecesAreaCm2 = sheets.reduce((sum, s) => sum + s.placedPieces.reduce((psum, p) => {
@@ -25199,22 +25607,39 @@ function displayAllResults(layoutsByMaterial) {
             return psum + a;
         }, 0), 0);
         const wastagePercentage = totalSheetAreaCm2 > 0 ? ((totalSheetAreaCm2 - totalPiecesAreaCm2) / totalSheetAreaCm2) * 100 : 0;
-        
-        tableBodyHTML += `
-            <tr>
-                <td>${material.name}</td>
-                <td class="text-right">${fullSheetsUsed}</td>
-                <td class="text-right">${offcutsUsed > 0 ? offcutsUsed : '-'}</td>
-                <td class="text-right">${wastagePercentage.toFixed(1)}%</td>
-                <td class="text-right">${materialCost > 0 ? materialCost.toFixed(2) : '-'}</td>
-            </tr>
-        `;
-        
+
+        if (!isMicaGroup && !renderedBoardBanner && boardMatKeys.length > 0 && micaMatKeys.length > 0) {
+            const boardBanner = document.createElement('div');
+            boardBanner.style.cssText = 'margin:14px 0 8px;padding:8px 12px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-weight:800;font-size:0.95em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;';
+            boardBanner.innerHTML = `<span>🪵 भाग 1: मुख्य बोर्ड / प्लाई शीट (सिंगल व डबल अलग-अलग)</span><span style="font-size:0.85em;background:#fff;padding:2px 8px;border-radius:999px;border:1px solid #fcd34d;">कुल बोर्ड शीट: ${boardMatKeys.reduce((s, k) => s + ((layoutsByMaterial[k]?.sheets || []).filter(sh => !sh.isOffcutSheet).length), 0)}</span>`;
+            sheetsContainerEl.appendChild(boardBanner);
+            renderedBoardBanner = true;
+        }
+        if (isMicaGroup && !renderedMicaBanner) {
+            const micaBanner = document.createElement('div');
+            micaBanner.style.cssText = 'margin:20px 0 8px;padding:8px 12px;border-radius:8px;background:#ccfbf1;border:1px solid #14b8a6;color:#0f766e;font-weight:800;font-size:0.95em;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;';
+            const micaBannerLabel = micaMatKeys.length === 1
+                ? '🎨 भाग 2: सनमाइका शीट (अंदर + बाहर एक जैसी)'
+                : '🎨 भाग 2: सनमाइका शीटें (अंदर और बाहर अलग-अलग)';
+            micaBanner.innerHTML = `<span>${micaBannerLabel}</span><span style="font-size:0.85em;background:#fff;padding:2px 8px;border-radius:999px;border:1px solid #5eead4;">कुल सनमाइका शीट: ${micaMatKeys.reduce((s, k) => s + ((layoutsByMaterial[k]?.sheets || []).filter(sh => !sh.isOffcutSheet).length), 0)}</span>`;
+            sheetsContainerEl.appendChild(micaBanner);
+            renderedMicaBanner = true;
+        }
+
         const materialBlock = document.createElement('div');
         materialBlock.className = 'material-result-block';
+        const bm = sideBadgeMeta[sideMode] || sideBadgeMeta[''];
+        materialBlock.style.borderLeft = isMicaGroup ? '4px solid #14b8a6' : `4px solid ${bm.bg}`;
+        materialBlock.style.paddingLeft = '8px';
         const title = document.createElement('h3');
         const matColorDot = `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${getMaterialColor(material)};margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,0.15);"></span>`;
-        title.innerHTML = matColorDot + getLangString("resultsForMaterial", {materialName: `<strong>${material.name}</strong>`});
+        const typeBadge = isMicaGroup
+            ? `<span style="margin-left:8px;font-size:0.68em;background:#0f766e;color:#fff;padding:2px 7px;border-radius:999px;vertical-align:middle;">${micaMatKeys.length === 1 ? 'एक जैसी सनमाइका' : 'सनमाइका शीट'}</span>`
+            : `<span style="margin-left:8px;font-size:0.68em;background:${bm.bg};color:#fff;padding:2px 7px;border-radius:999px;vertical-align:middle;">${bm.txt}</span>`;
+        const headingName = (!isMicaGroup && sideMode)
+            ? `${material.name} — ${sideShortLabel[sideMode]}`
+            : material.name;
+        title.innerHTML = matColorDot + getLangString("resultsForMaterial", {materialName: `<strong>${headingName}</strong>`}) + typeBadge;
         materialBlock.appendChild(title);
         const materialSheetsContainer = document.createElement('div');
         materialSheetsContainer.className = 'sheets-container';
@@ -25224,8 +25649,8 @@ function displayAllResults(layoutsByMaterial) {
         materialBlock.appendChild(materialWastageSection);
         sheetsContainerEl.appendChild(materialBlock);
         renderMaterialLayout(material, sheets, document.createElement('div'), materialSheetsContainer, materialWastageSection);
-        
-        edgeTapeTotalsByMaterial[materialId] = { lengthCm: 0, name: material.name };
+
+        edgeTapeTotalsByMaterial[materialId] = { lengthCm: 0, name: headingName };
         sheets.forEach(sheet => {
             const allPiecesOnSheet = sheet.placedPieces.flatMap(p => p.subPieces || p);
             allPiecesOnSheet.forEach(p => {
@@ -25237,49 +25662,199 @@ function displayAllResults(layoutsByMaterial) {
                 edgeTapeTotalsByMaterial[materialId].lengthCm += pieceTapeCm;
             });
         });
-    }
-    
+    });
+
+    // Separate Card 1: Board / Ply sheets ONLY — Single-Side Sheet, Double-Side Sheet, Plain Sheet as separate rows!
+    const showBoardCost = boardCost > 0;
+    const showMicaCost = micaCost > 0;
+    let totalBoardPieces = 0;
+    const buildBoardCardRows = () => boardMatKeys.map(materialId => {
+        const { baseId, sideMode } = parseGrp(materialId);
+        const material = materials.find(m => m.id === baseId);
+        const resultData = layoutsByMaterial[materialId];
+        const sheets = resultData.sheets;
+        const fullSheetsUsed = sheets.filter(s => !s.isOffcutSheet).length;
+        const offcutsUsed = sheets.length - fullSheetsUsed;
+        const materialCost = fullSheetsUsed * (material.cost || 0);
+        const totalSheetAreaCm2 = sheets.reduce((sum, s) => sum + s.width * s.height, 0);
+        const totalPiecesAreaCm2 = sheets.reduce((sum, s) => sum + s.placedPieces.reduce((psum, p) => {
+            const a = (p.shape && p.shape.type && p.shape.type !== 'rect' && typeof p.area === 'number' && p.area > 0) ? p.area : (p.placedWidth * p.placedLength);
+            return psum + a;
+        }, 0), 0);
+        const wastagePercentage = totalSheetAreaCm2 > 0 ? ((totalSheetAreaCm2 - totalPiecesAreaCm2) / totalSheetAreaCm2) * 100 : 0;
+        const pieceCountOnGroup = sheets.reduce((sum, s) => sum + s.placedPieces.reduce((ps, p) => ps + (p.subPieces ? p.subPieces.length : 1), 0), 0);
+        totalBoardPieces += pieceCountOnGroup;
+        const bm = sideBadgeMeta[sideMode] || sideBadgeMeta[''];
+        const labelHTML = sideMode
+            ? `<div><strong>${material.name}</strong></div><div style="margin-top:2px;"><span style="display:inline-block;font-size:0.72em;font-weight:800;color:#fff;background:${bm.bg};padding:1px 6px;border-radius:999px;">${sideShortLabel[sideMode]}</span></div>`
+            : `<strong>${material.name}</strong>`;
+        return `<tr>
+            <td>${labelHTML}${offcutsUsed > 0 ? `<div style="font-size:0.74em;color:#64748b;">+${offcutsUsed} ऑफ़कट</div>` : ''}</td>
+            <td class="text-right"><strong>${fullSheetsUsed}</strong></td>
+            <td class="text-right">${pieceCountOnGroup} पीस</td>
+            <td class="text-right">${wastagePercentage.toFixed(1)}%</td>
+            ${showBoardCost ? `<td class="text-right">${materialCost > 0 ? materialCost.toFixed(2) : '-'}</td>` : ''}
+        </tr>`;
+    }).join('');
+
+    const boardSingleSheets = boardMatKeys.filter(k => parseGrp(k).sideMode === 'single').reduce((s, k) => s + ((layoutsByMaterial[k]?.sheets || []).filter(sh => !sh.isOffcutSheet).length), 0);
+    const boardDoubleSheets = boardMatKeys.filter(k => parseGrp(k).sideMode === 'double').reduce((s, k) => s + ((layoutsByMaterial[k]?.sheets || []).filter(sh => !sh.isOffcutSheet).length), 0);
+    const boardPlainSheets = boardMatKeys.filter(k => parseGrp(k).sideMode === 'plain').reduce((s, k) => s + ((layoutsByMaterial[k]?.sheets || []).filter(sh => !sh.isOffcutSheet).length), 0);
+    const hasSplitBoardSheets = boardSingleSheets > 0 || boardDoubleSheets > 0;
+
+    const boardSplitPillsHTML = hasSplitBoardSheets ? `
+        <div style="display:grid;grid-template-columns:repeat(${boardPlainSheets > 0 ? 3 : 2},minmax(0,1fr));gap:6px;margin-bottom:9px;">
+            <div style="background:#fff;border:1.5px solid #0f766e;border-radius:7px;padding:6px 7px;text-align:center;">
+                <div style="font-size:0.72em;color:#0f766e;font-weight:700;">सिंगल-साइड शीट</div>
+                <div style="font-size:1.12em;font-weight:800;color:#115e59;">${boardSingleSheets} शीट</div>
+                <div style="font-size:0.68em;color:#0f766e;">1 तरफ़ प्रेस</div>
+            </div>
+            <div style="background:#fff;border:1.5px solid #c2410c;border-radius:7px;padding:6px 7px;text-align:center;">
+                <div style="font-size:0.72em;color:#c2410c;font-weight:700;">डबल-साइड शीट</div>
+                <div style="font-size:1.12em;font-weight:800;color:#9a3412;">${boardDoubleSheets} शीट</div>
+                <div style="font-size:0.68em;color:#c2410c;">2 तरफ़ प्रेस</div>
+            </div>
+            ${boardPlainSheets > 0 ? `<div style="background:#fff;border:1px solid #94a3b8;border-radius:7px;padding:6px 7px;text-align:center;">
+                <div style="font-size:0.72em;color:#475569;font-weight:700;">बिना सनमाइका</div>
+                <div style="font-size:1.12em;font-weight:800;color:#334155;">${boardPlainSheets} शीट</div>
+                <div style="font-size:0.68em;color:#64748b;">प्लेन बोर्ड</div>
+            </div>` : ''}
+        </div>
+    ` : '';
+
+    const boardCardHTML = boardMatKeys.length > 0 ? `
+        <div id="boardSummaryCard" style="border:1.5px solid #f59e0b;border-radius:10px;background:#fffbeb;padding:10px;margin-top:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <span style="font-weight:800;color:#92400e;font-size:0.95em;">🪵 मुख्य बोर्ड / प्लाई शीट</span>
+                <span style="background:#f59e0b;color:#fff;font-weight:800;font-size:0.8em;padding:2px 9px;border-radius:999px;">कुल बोर्ड शीट: ${boardFullSheets}</span>
+            </div>
+            ${boardSplitPillsHTML}
+            <div style="overflow-x:auto;">
+                <table style="margin:0;background:#fff;border-radius:6px;overflow:hidden;">
+                    <thead>
+                        <tr style="background:#fef3c7;color:#78350f;">
+                            <th>बोर्ड प्रकार</th>
+                            <th class="text-right">शीट</th>
+                            <th class="text-right">कटने वाले पीस</th>
+                            <th class="text-right">वेस्टेज</th>
+                            ${showBoardCost ? `<th class="text-right">खर्च</th>` : ''}
+                        </tr>
+                    </thead>
+                    <tbody>${buildBoardCardRows()}</tbody>
+                    <tfoot>
+                        <tr style="background:#fef3c7;font-weight:800;color:#78350f;">
+                            <td>कुल बोर्ड</td>
+                            <td class="text-right">${boardFullSheets}</td>
+                            <td class="text-right">${totalBoardPieces} पीस</td>
+                            <td></td>
+                            ${showBoardCost ? `<td class="text-right">${boardCost.toFixed(2)}</td>` : ''}
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    ` : '';
+
+    // Separate Card 2: Sunmica / Laminate sheets ONLY (single combined card if same, per-sheet rows if different!)
+    let s1Qty = 0, s2Qty = 0, s0Qty = 0;
+    let s1AreaCm2 = 0, s2FaceAreaCm2 = 0;
+    const perMicaArea = {};
+    (pieces || []).forEach(p => {
+        const q = Math.max(1, parseInt(p.quantity) || 1);
+        const aCm2 = (typeof p.area === 'number' && p.area > 0) ? p.area : ((parseFloat(p.width) || 0) * (parseFloat(p.length) || 0));
+        const hasT = !!p.sunmicaTop;
+        const hasB = !!p.sunmicaBottom;
+        if (hasT) perMicaArea[p.sunmicaTop] = (perMicaArea[p.sunmicaTop] || 0) + aCm2 * q;
+        if (hasB) perMicaArea[p.sunmicaBottom] = (perMicaArea[p.sunmicaBottom] || 0) + aCm2 * q;
+        if (hasT && hasB) { s2Qty += q; s2FaceAreaCm2 += aCm2 * q * 2; }
+        else if (hasT || hasB) { s1Qty += q; s1AreaCm2 += aCm2 * q; }
+        else { s0Qty += q; }
+    });
+    const toSqFt = (cm2) => (cm2 / 929.0304).toFixed(1);
+    const hasDiffMicaSheets = micaMatKeys.length > 1;
+
+    const sunmicaBreakdownHTML = micaMatKeys.length > 0 ? `
+        <div id="sunmicaSummaryCard" style="margin-top:14px;border:1.5px solid #14b8a6;border-radius:10px;background:#f0fdfa;padding:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <span style="font-weight:800;color:#0f766e;font-size:0.95em;">🎨 सनमाइका शीट (${hasDiffMicaSheets ? 'अंदर और बाहर अलग-अलग' : 'अंदर + बाहर एक जैसी'})</span>
+                <span style="background:#0f766e;color:#fff;font-weight:800;font-size:0.8em;padding:2px 9px;border-radius:999px;">कुल सनमाइका शीट: ${micaFullSheets}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px;">
+                <div style="background:#fff;border:1px solid #5eead4;border-radius:7px;padding:6px 7px;text-align:center;">
+                    <div style="font-size:0.72em;color:#0f766e;font-weight:700;">सिंगल-साइड</div>
+                    <div style="font-size:1.08em;font-weight:800;color:#115e59;">${s1Qty} पीस</div>
+                    <div style="font-size:0.68em;color:#0f766e;">${toSqFt(s1AreaCm2)} sq.ft</div>
+                </div>
+                <div style="background:#fff;border:1px solid #fbbf24;border-radius:7px;padding:6px 7px;text-align:center;">
+                    <div style="font-size:0.72em;color:#92400e;font-weight:700;">डबल-साइड</div>
+                    <div style="font-size:1.08em;font-weight:800;color:#78350f;">${s2Qty} पीस</div>
+                    <div style="font-size:0.68em;color:#92400e;">${toSqFt(s2FaceAreaCm2)} sq.ft</div>
+                </div>
+                <div style="background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px 7px;text-align:center;">
+                    <div style="font-size:0.72em;color:#475569;font-weight:700;">बिना सनमाइका</div>
+                    <div style="font-size:1.08em;font-weight:800;color:#334155;">${s0Qty} पीस</div>
+                    <div style="font-size:0.68em;color:#64748b;">कोई T/B नहीं</div>
+                </div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table style="margin:0;background:#fff;border-radius:6px;overflow:hidden;">
+                    <thead>
+                        <tr style="background:#ccfbf1;color:#0f766e;">
+                            <th>${hasDiffMicaSheets ? 'सनमाइका मटेरियल' : 'एक जैसी सनमाइका'}</th>
+                            <th class="text-right">शीट</th>
+                            <th class="text-right">क्षेत्रफल</th>
+                            <th class="text-right">वेस्टेज</th>
+                            ${showMicaCost ? `<th class="text-right">खर्च</th>` : ''}
+                        </tr>
+                    </thead>
+                    <tbody>${micaMatKeys.map(materialId => {
+                        const material = materials.find(m => m.id === parseInt(materialId));
+                        const sheets = layoutsByMaterial[materialId].sheets;
+                        const fullSh = sheets.filter(s => !s.isOffcutSheet).length;
+                        const offSh = sheets.length - fullSh;
+                        const mCost = fullSh * (material.cost || 0);
+                        const shArea = sheets.reduce((sum, s) => sum + s.width * s.height, 0);
+                        const pArea = sheets.reduce((sum, s) => sum + s.placedPieces.reduce((ps, p) => ps + ((p.shape && p.shape.type && p.shape.type !== 'rect' && typeof p.area === 'number' && p.area > 0) ? p.area : (p.placedWidth * p.placedLength)), 0), 0);
+                        const wast = shArea > 0 ? ((shArea - pArea) / shArea) * 100 : 0;
+                        return `<tr>
+                            <td><strong>${material.name}</strong>${offSh > 0 ? `<div style="font-size:0.75em;color:#64748b;">+${offSh} ऑफ़कट</div>` : ''}</td>
+                            <td class="text-right"><strong>${fullSh}</strong></td>
+                            <td class="text-right">${toSqFt(perMicaArea[materialId] || pArea)} sq.ft</td>
+                            <td class="text-right">${wast.toFixed(1)}%</td>
+                            ${showMicaCost ? `<td class="text-right">${mCost > 0 ? mCost.toFixed(2) : '-'}</td>` : ''}
+                        </tr>`;
+                    }).join('')}</tbody>
+                    ${hasDiffMicaSheets ? `<tfoot>
+                        <tr style="background:#ccfbf1;font-weight:800;color:#0f766e;">
+                            <td>कुल सनमाइका</td>
+                            <td class="text-right">${micaFullSheets}</td>
+                            <td class="text-right">${toSqFt(s1AreaCm2 + s2FaceAreaCm2)} sq.ft</td>
+                            <td></td>
+                            ${showMicaCost ? `<td class="text-right">${micaCost.toFixed(2)}</td>` : ''}
+                        </tr>
+                    </tfoot>` : ''}
+                </table>
+            </div>
+        </div>
+    ` : '';
+
     resultsSummaryEl.innerHTML = `<div id="full-summary-capture-area"></div>`;
     const fullSummaryCaptureArea = document.getElementById('full-summary-capture-area');
 
-    // --- STEP 1: displayAllResults के अंदर इसे बदलें ---
     let overallSummaryHTML = `
         <div>
             <h3 class="summary-section-title">
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                     <span>${getLangString("calculationSummaryTitle")}</span>
-                    
-                    <!-- लॉक बटन यहाँ जोड़ा गया है -->
-                    <button id="lockResultBtn" onclick="toggleResultLock()" 
+                    <button id="lockResultBtn" onclick="toggleResultLock()"
                             style="font-size:0.8em; padding:6px 12px; border-radius:4px; border:none; cursor:pointer; background:#95a5a6; color:white; display:flex; align-items:center; gap:5px;">
                         🔓 Lock This Result
                     </button>
                 </div>
-
-                <button class="sheet-share-btn section-share-btn" title="शेयर" 
+                <button class="sheet-share-btn section-share-btn" title="शेयर"
                         onclick="shareElementAsImage('full-summary-capture-area', 'Summary', 'shareSummaryText')">🔗 शेयर</button>
             </h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>${getLangString("tableHeaderMaterial")}</th>
-                        <th class="text-right">${getLangString("tableHeaderFullSheets")}</th>
-                        <th class="text-right">${getLangString("tableHeaderOffcuts")}</th>
-                        <th class="text-right">${getLangString("tableHeaderWastage")}</th>
-                        <th class="text-right">${getLangString("tableHeaderCost")}</th>
-                    </tr>
-                </thead>
-                <tbody>${tableBodyHTML}</tbody>
-                <tfoot>
-                    <tr>
-                        <td><strong>${getLangString("tableFooterTotal")}</strong></td>
-                        <td class="text-right"><strong>${grandTotalFullSheets}</strong></td>
-                        <td class="text-right"><strong>${grandTotalOffcutsUsed > 0 ? grandTotalOffcutsUsed : '-'}</strong></td>
-                        <td></td>
-                        <td class="text-right"><strong>${totalProjectCost.toFixed(2)}</strong></td>
-                    </tr>
-                </tfoot>
-            </table>
+            ${boardCardHTML}
         </div>
     `;
 
@@ -25326,7 +25901,7 @@ function displayAllResults(layoutsByMaterial) {
         `;
     }
 
-    fullSummaryCaptureArea.innerHTML = overallSummaryHTML + tapeTableHTML;
+    fullSummaryCaptureArea.innerHTML = overallSummaryHTML + sunmicaBreakdownHTML + tapeTableHTML;
     document.getElementById('masterListBtnContainer').style.display = 'block';
     const parkBar = document.getElementById('pieceParkingControlBar');
     if (parkBar) parkBar.style.display = 'block';
@@ -27750,14 +28325,19 @@ function saveGeneratedOffcuts(materialId) {
             });
         }
 
-        // 2. हर मटेरियल की ज़रूरी शीट काउंट (बोर्ड और सुनमिका, दोनों lastCalculatedLayouts से)
+        // 2. हर मटेरियल की ज़रूरी शीट काउंट (सिंगल/डबल बोर्ड शीट और सनमाइका अलग-अलग)
         for (const materialId in lastCalculatedLayouts) {
-            const material = materials.find(m => m.id === parseInt(materialId));
+            const keyStr = String(materialId);
+            const sepIdx = keyStr.indexOf('__');
+            const baseId = sepIdx >= 0 ? parseInt(keyStr.slice(0, sepIdx), 10) : parseInt(keyStr, 10);
+            const sideMode = sepIdx >= 0 ? keyStr.slice(sepIdx + 2) : '';
+            const sideLbl = sideMode === 'double' ? ' (डबल-साइड)' : (sideMode === 'single' ? ' (सिंगल-साइड)' : (sideMode === 'plain' ? ' (प्लेन)' : ''));
+            const material = materials.find(m => m.id === baseId);
             const sheets = (lastCalculatedLayouts[materialId] && lastCalculatedLayouts[materialId].sheets) || [];
             if (material && sheets.length > 0) {
                 hardwareItems.push({
                     id: `auto-sheets-${materialId}`,
-                    name: material.name,
+                    name: `${material.name}${sideLbl}`,
                     qty: sheets.length,
                     unit: getLangString('unitSheet'),
                     note: `${convertFromCm(material.sheetWidth, currentUnit)}×${convertFromCm(material.sheetLength, currentUnit)} ${currentUnit}`,
@@ -27905,13 +28485,18 @@ if (viewType === 'original') {
         const masterList = {};
         const matColorMap = {};
         for (const materialId in lastCalculatedLayouts) {
-            const material = materials.find(m => m.id === parseInt(materialId));
+            const keyStr = String(materialId);
+            const sepIdx = keyStr.indexOf('__');
+            const baseId = sepIdx >= 0 ? parseInt(keyStr.slice(0, sepIdx), 10) : parseInt(keyStr, 10);
+            const sideMode = sepIdx >= 0 ? keyStr.slice(sepIdx + 2) : '';
+            const sideLbl = sideMode === 'double' ? ' — डबल-साइड शीट' : (sideMode === 'single' ? ' — सिंगल-साइड शीट' : (sideMode === 'plain' ? ' — प्लेन शीट' : ''));
+            const material = materials.find(m => m.id === baseId);
             if (!material) continue;
-            matColorMap[material.name] = getMaterialColor(material);
+            const matName = `${material.name}${sideLbl}`;
+            matColorMap[matName] = getMaterialColor(material);
             const resultData = lastCalculatedLayouts[materialId];
             const allPieces = resultData.sheets.flatMap(sheet => sheet.placedPieces.flatMap(p_meta => p_meta.subPieces || [p_meta]));
             allPieces.forEach(p => {
-                const matName = material.name;
                 const thickness = `${material.thickness}mm`;
                 let edgeString = [];
                 if (p.edgeBanding) {
@@ -27975,11 +28560,16 @@ if (viewType === 'original') {
     } else { // 'sheet' view
         // ... (यह हिस्सा भी पहले जैसा ही रहेगा, बस कुछ लाइनें जोड़ी जाएंगी)
         for (const materialId in lastCalculatedLayouts) {
-            const material = materials.find(m => m.id === parseInt(materialId));
+            const keyStr = String(materialId);
+            const sepIdx = keyStr.indexOf('__');
+            const baseId = sepIdx >= 0 ? parseInt(keyStr.slice(0, sepIdx), 10) : parseInt(keyStr, 10);
+            const sideMode = sepIdx >= 0 ? keyStr.slice(sepIdx + 2) : '';
+            const sideLbl = sideMode === 'double' ? ' — डबल-साइड शीट' : (sideMode === 'single' ? ' — सिंगल-साइड शीट' : (sideMode === 'plain' ? ' — प्लेन शीट' : ''));
+            const material = materials.find(m => m.id === baseId);
             if (!material) continue;
             const materialTitle = document.createElement('h3');
             const matDotSheet = `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${getMaterialColor(material)};margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,0.15);"></span>`;
-            materialTitle.innerHTML = matDotSheet + material.name;
+            materialTitle.innerHTML = matDotSheet + material.name + sideLbl;
             container.appendChild(materialTitle);
             const resultData = lastCalculatedLayouts[materialId];
             resultData.sheets.forEach(sheet => {
