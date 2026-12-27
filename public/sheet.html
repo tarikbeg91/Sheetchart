@@ -2214,12 +2214,49 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
           </div>
           <div>
             <label class="cd-label"><span class="cd-sn">1.1</span><span id="cdDoorWLbl">बाहरी चौड़ाई — W</span> (<span class="cd-unit-inline">cm</span>)</label>
-            <input type="number" id="cdDoorW" class="cd-input" value="100" step="0.1" min="20" oninput="cdOnDoorInputChange()">
+            <input type="number" id="cdDoorW" class="cd-input" value="101.5" step="0.1" min="20" oninput="cdOnDoorInputChange()">
           </div>
           <div>
             <label class="cd-label"><span class="cd-sn">1.2</span><span id="cdDoorHLbl">बाहरी ऊँचाई — H</span> (<span class="cd-unit-inline">cm</span>)</label>
-            <input type="number" id="cdDoorH" class="cd-input" value="210" step="0.1" min="40" oninput="cdOnDoorInputChange()">
+            <input type="number" id="cdDoorH" class="cd-input" value="263" step="0.1" min="40" oninput="cdOnDoorInputChange()">
           </div>
+          <div id="cdDoorSimpleDepthWrap">
+            <label class="cd-label"><span class="cd-sn">1.3</span>फ़्रेम गहराई — D (<span class="cd-unit-inline">cm</span>)</label>
+            <input type="number" id="cdDoorSimpleDepth" class="cd-input" value="20" step="0.1" min="4" oninput="cdSyncSimpleDepthToMain(this.value)">
+          </div>
+        </div>
+        <div id="cdHdhMrAddBar" style="display:none; background:#fff7ed; border:1.5px solid #fdba74; border-radius:8px; padding:8px; margin-bottom:8px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:flex-end;">
+            <div style="flex:1.5; min-width:120px;">
+              <label class="cd-label" style="margin-bottom:2px;">दरवाज़ा नाम</label>
+              <input type="text" id="cdHdhMrName" class="cd-input" placeholder="जैसे: D1 / बेडरूम" onkeydown="if(event.key==='Enter'){event.preventDefault();cdAddHdhMrDoor();}">
+            </div>
+            <div style="width:78px;">
+              <label class="cd-label" style="margin-bottom:2px;">संख्या (Qty)</label>
+              <input type="number" id="cdHdhMrQty" class="cd-input" value="1" min="1" step="1" onkeydown="if(event.key==='Enter'){event.preventDefault();cdAddHdhMrDoor();}">
+            </div>
+            <button type="button" id="cdHdhMrAddBtn" onclick="cdAddHdhMrDoor()" style="background:#0f766e; color:#fff; border:none; border-radius:6px; padding:9px 14px; font-size:0.86em; font-weight:700; cursor:pointer; white-space:nowrap;">➕ दरवाज़ा जोड़ें</button>
+          </div>
+          <div id="cdHdhMrQueueWrap" style="display:none; margin-top:8px;"></div>
+        </div>
+        <div id="cdDoorCalcBridgeBox" style="background:#f0fdfa;border:1.5px solid #2dd4bf;border-radius:8px;padding:7px 10px;font-size:0.8em;color:#0f172a;line-height:1.45;margin-bottom:8px;">
+          🔄 बाहरी चौखट व दरवाज़ा पल्ला का आपसी नाप यहाँ दिखेगा...
+        </div>
+        <button type="button" id="cdDoorAdvToggleBtn" onclick="cdToggleDoorInnerSettings()" style="width:100%; background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px; font-size:0.84em; font-weight:700; cursor:pointer; margin-bottom:2px;">⚙️ अंदर के साइज व सेटिंग्स दिखाएँ ▾</button>
+      </div>
+      <div id="cdDoorInnerSettingsWrap" style="display:none;">
+      <div class="cd-opt-cat">
+        <div class="cd-grid cd-2" id="cdHdhMrHiddenMatWrap" style="margin-bottom:8px; background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:7px;">
+          <div>
+            <label class="cd-label" style="margin-bottom:2px;">2-साइड डोर शीट मटेरियल (डिफ़ॉल्ट 9mm)</label>
+            <select id="cdHdhMrSavedMat" class="cd-select" onchange="cdOnDoorInputChange()"></select>
+          </div>
+          <div>
+            <label class="cd-label" style="margin-bottom:2px;">अंदर का फ़्रेम मटेरियल (डिफ़ॉल्ट ब्लॉकबोर्ड)</label>
+            <select id="cdHdhMrCoreSavedMat" class="cd-select" onchange="cdOnDoorInputChange()"></select>
+          </div>
+        </div>
+        <div class="cd-grid cd-4" style="margin-bottom:8px;">
           <div>
             <label class="cd-label"><span class="cd-sn">1.3</span>चौखट प्रकार (Chaukhat)</label>
             <select id="cdDoorFrameMode" class="cd-select" onchange="cdToggleDoorFrameUI(); cdOnDoorInputChange();">
@@ -2249,7 +2286,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
           </div>
           <div>
             <label class="cd-label"><span class="cd-sn">1.6</span>मेन फ़्रेम गहराई / दीवार (<span class="cd-unit-inline">cm</span>)</label>
-            <input type="number" id="cdDoorFrameDepth" class="cd-input" value="10" step="0.1" min="4" oninput="cdOnDoorInputChange()">
+            <input type="number" id="cdDoorFrameDepth" class="cd-input" value="20" step="0.1" min="4" oninput="cdSyncMainDepthToSimple(this.value)">
           </div>
           <div>
             <label class="cd-label"><span class="cd-sn">1.7</span>अंदरूनी फ़्रेम मोटाई (<span class="cd-unit-inline">cm</span>)</label>
@@ -2278,9 +2315,6 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
               <option value="प्लाई">प्लायवुड (Ply)</option>
             </select>
           </div>
-        </div>
-        <div id="cdDoorCalcBridgeBox" style="background:#f0fdfa;border:1.5px solid #2dd4bf;border-radius:8px;padding:7px 10px;font-size:0.8em;color:#0f172a;line-height:1.45;">
-          🔄 बाहरी चौखट व दरवाज़ा पल्ला का आपसी नाप यहाँ दिखेगा...
         </div>
       </div>
 
@@ -2366,6 +2400,10 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
                 <option value="0">लॉक ब्लॉक नहीं</option>
               </select>
             </div>
+            <div style="margin-top:5px;">
+              <label class="cd-label" style="margin-bottom:2px;"><span class="cd-sn">3.8b</span>केंदा (KB) चौड़ाई (<span class="cd-unit-inline">cm</span>, 0=बंद)</label>
+              <input type="number" id="cdDoorKendaWidth" class="cd-input" value="8" step="0.5" min="0" oninput="cdOnDoorInputChange()">
+            </div>
           </div>
         </div>
         <div class="cd-grid cd-4" style="margin-bottom:8px;">
@@ -2416,6 +2454,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
         <div id="cdDoorLiveSummary" style="background:linear-gradient(135deg,#f0fdfa,#eff6ff);border:1.5px solid #5eead4;border-radius:8px;padding:8px 10px;font-size:0.8em;color:#0f172a;line-height:1.5;">
           📐 दरवाज़ा गणना तैयार हो रही है...
         </div>
+      </div>
       </div>
     </div>
 
@@ -2659,7 +2698,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
       </div>
     </div>
 
-    <div class="cd-opt-cat">
+    <div id="cdProjectQuoteSection" class="cd-opt-cat">
       <div class="cd-opt-cat-head"><span>7. प्रोजेक्ट, रेशा और कोटेशन (वैकल्पिक)</span></div>
       <div class="cd-grid cd-3" style="margin-bottom:8px;">
         <div><label class="cd-label"><span class="cd-sn">7.1</span>क्लाइंट / रूम नाम</label>
@@ -3559,6 +3598,15 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
       </div>
       <button class="cd-add-row-btn" onclick="cdAddRow()">➕ नया पुर्ज़ा जोड़ें</button>
 
+      <div id="cdDoorFrameExtraWrap" style="display:none; margin-top:12px;">
+        <button type="button" id="cdToggleDoorFrameExtraBtn" onclick="cdToggleDoorFrameExtraList()" style="width:100%; background:#fff7ed; color:#9a3412; border:1px solid #fdba74; border-radius:6px; padding:7px 10px; font-size:0.85em; font-weight:700; cursor:pointer;">🪵 फ़्रेम व चपटी की अलग लिस्ट दिखाएँ ▾</button>
+        <div id="cdDoorFrameExtraBody" style="display:none; margin-top:6px; border:1px solid #fed7aa; border-radius:8px; background:#fffbeb; padding:8px;">
+          <div style="font-size:0.82em; font-weight:700; color:#9a3412; margin-bottom:6px;">बाहरी फ़्रेम + अंदर का 45° फ़्रेम + डोर चपटी (मुख्य शीट लिस्ट से अलग)</div>
+          <div id="cdDoorFrameExtraTableWrap"></div>
+          <button type="button" class="cd-btn cd-btn-secondary" style="margin-top:8px; padding:6px 12px; font-size:0.82em;" onclick="cdCopyDoorFrameExtraList()">📋 फ़्रेम व चपटी लिस्ट कॉपी करें</button>
+        </div>
+      </div>
+
       <div style="margin-top:14px;">
         <label class="cd-label">कॉपी करने के लिए लिस्ट (टेक्स्ट)</label>
         <textarea id="cdCopyTextArea" readonly style="width:100%; height:115px; font-size:.82em; padding:8px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc; color:#1e293b; box-sizing:border-box; font-family:inherit;"></textarea>
@@ -4327,7 +4375,7 @@ const CD_TEMPLATES = {
   doorDoublePair:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_DOUBLE, name:'डबल पल्ला (जोड़ी) + चौखट', defaults:{W:150,H:210,frameMode:'3',frameFace:7.5,frameDepth:10,rebate:1.2,leafCount:2,doorSwing:'left',hasJali:0,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1}},
   doorWithJali:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_JALI, name:'डबल पताम चौखट (मेन + जाली)', defaults:{W:100,H:210,frameMode:'3',frameFace:7.5,frameDepth:14,rebate:1.2,leafCount:1,doorSwing:'left',hasJali:1,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1}},
   doorPallaOnly:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_PALLA, name:'केवल दरवाज़ा पल्ला (चपटी+फ्रेम)', defaults:{W:90,H:205,frameMode:'0',frameFace:6.5,frameDepth:10,rebate:1.2,leafCount:1,doorSwing:'left',hasJali:0,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1}},
-  doorSolidHdhMr:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_FLUSH_FRAME, name:'HDHMR बोर्ड डोर + चौखट (45° कलम)', defaults:{W:100,H:210,inputMode:'outer',frameMode:'3',frameFace:2,frameDepth:10,innerFrameThick:2.5,innerFrameDepth:4.5,rebate:0,leafCount:1,doorSwing:'right',hasJali:0,topGapMm:2,sideGapMm:2.5,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetMatType:'HDHMR',sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1,coreType:'battenFrame',chaptiJoint:'miter',hasStopper:0,hasArchitrave:1,hingeCount:4,faceFinish:'separate'}},
+  doorSolidHdhMr:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_FLUSH_FRAME, name:'HDHMR बोर्ड डोर + चौखट (45° कलम)', defaults:{W:101.5,H:263,inputMode:'outer',frameMode:'3',frameFace:2,frameDepth:20,innerFrameThick:2.5,innerFrameDepth:4.5,rebate:0,leafCount:1,doorSwing:'right',hasJali:0,topGapMm:2,sideGapMm:2.5,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:9,sheetMatType:'HDHMR',sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:0,kendaWidth:8,coreType:'battenFrame',chaptiJoint:'miter',hasStopper:0,hasArchitrave:0,hingeCount:4,faceFinish:'none',simpleSplitMode:true}},
   doorDesignerPanel:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_GLASS, name:'डिज़ाइनर ग्लास / फ्लूटेड पल्ला', defaults:{W:100,H:215,frameMode:'3',frameFace:6.5,frameDepth:10,rebate:1.2,leafCount:1,doorSwing:'left',hasJali:0,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:9,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'grid',lockBlock:1}},
   chest:{cat:'drawerGroup', icon:SVG_CHEST, name:'दराज़-भरी (4 चेस्ट)',defaults:{W:90,H:120,D:50,T:1.8,doors:0,compartments:1,shelves:0,drawers:4,drawerH:25,back:1,joinery:'sideOut',skirt:10,skirtType:'integrated'}},
   miniDrawerTaper:{cat:'drawerGroup', isMiniDrawerTpl:true, icon:SVG_MINI_TAPER, name:'28A. टेपर (अंदर पट्टी)', defaults:{W:225,H:42,D:55,T:1.8,doors:0,compartments:3,shelves:0,drawers:1,drawerH:28.4,back:1,backMode:'glue',joinery:'miniDrawerTaper',topRailsMainTop:true,skirt:10,skirtType:'integrated',drawerFrontStyle:'overlay',drawerCover:'full',drawerTopCover:'insideTop',drawerHandleType:'taper',drawerHandlePos:'top',drawerPattiSideMode:'inside'}},
@@ -9887,7 +9935,10 @@ function cdApplyTemplate(key) {
   const doorOnlySec = document.getElementById('cdDoorOnlySection');
   const freeBoxSec = document.getElementById('cdFreeBoxSection');
   const matTypeSec = document.getElementById('cdMaterialTypeSection');
-  if (matTypeSec) matTypeSec.style.display = tpl.isDoorOnlyMode ? 'none' : '';
+  const projQuoteSec = document.getElementById('cdProjectQuoteSection');
+  const hideForSimpleDoor = !!(tpl.isDoorMode && d && d.simpleSplitMode);
+  if (matTypeSec) matTypeSec.style.display = (tpl.isDoorOnlyMode || hideForSimpleDoor) ? 'none' : '';
+  if (projQuoteSec) projQuoteSec.style.display = hideForSimpleDoor ? 'none' : '';
   if (freeBoxSec) freeBoxSec.style.display = tpl.isFreeBoxMode ? 'block' : 'none';
   if (typeof window.cdSyncFreeBoxToolbarVisibility === 'function') {
     window.cdSyncFreeBoxToolbarVisibility(!!tpl.isFreeBoxMode);
@@ -9955,7 +10006,8 @@ function cdApplyTemplate(key) {
     sv('cdDoorLeafCount', d.leafCount ?? 1);
     sv('cdDoorSwing', d.doorSwing ?? 'left');
     sv('cdDoorFrameFace', cdRoundUnit(cdFromCm(d.frameFace ?? 2)));
-    sv('cdDoorFrameDepth', cdRoundUnit(cdFromCm(d.frameDepth ?? 10)));
+    sv('cdDoorFrameDepth', cdRoundUnit(cdFromCm(d.frameDepth ?? 20)));
+    sv('cdDoorSimpleDepth', cdRoundUnit(cdFromCm(d.frameDepth ?? 20)));
     sv('cdDoorInnerFrameThick', cdRoundUnit(cdFromCm(d.innerFrameThick ?? 0)));
     sv('cdDoorInnerFrameDepth', cdRoundUnit(cdFromCm(d.innerFrameDepth ?? 4.5)));
     sv('cdDoorRebate', cdRoundUnit(cdFromCm(d.rebate ?? 1.2)));
@@ -9974,12 +10026,19 @@ function cdApplyTemplate(key) {
     sv('cdDoorFreeGap', cdRoundUnit(cdFromCm(d.freeGap ?? 20)));
     sv('cdDoorBattenStyle', d.battenStyle ?? 'horiz');
     sv('cdDoorLockBlock', d.lockBlock ?? 1);
+    sv('cdDoorKendaWidth', cdRoundUnit(cdFromCm(d.kendaWidth ?? (d.simpleSplitMode ? 8 : 0))));
     sv('cdDoorCoreType', d.coreType ?? 'battenFrame');
     sv('cdDoorChaptiJoint', d.chaptiJoint ?? 'butt');
     sv('cdDoorHasStopper', d.hasStopper ?? 0);
     sv('cdDoorHasArchitrave', d.hasArchitrave ?? 0);
     sv('cdDoorHingeCount', d.hingeCount ?? 'auto');
     sv('cdDoorFaceFinish', d.faceFinish ?? 'none');
+    const isSimple = !!d.simpleSplitMode;
+    if (isSimple && typeof window.cdPopulateHdhMrMaterialOptions === 'function') window.cdPopulateHdhMrMaterialOptions();
+    if (typeof window.cdToggleDoorInnerSettings === 'function') window.cdToggleDoorInnerSettings(!isSimple);
+    const hdhBar = document.getElementById('cdHdhMrAddBar');
+    if (hdhBar) hdhBar.style.display = isSimple ? 'block' : 'none';
+    if (isSimple && typeof window.cdRenderHdhMrQueue === 'function') window.cdRenderHdhMrQueue();
     if (key === 'doorDesignerPanel') {
       const df = document.getElementById('cdDoorFinish');
       const af = document.getElementById('cdAluFrame');
@@ -10474,15 +10533,62 @@ function cdReadDoorCfgFromDom() {
     freeGap: Math.max(cdFromCm(4), num('cdDoorFreeGap', cdFromCm(20))),
     battenStyle: document.getElementById('cdDoorBattenStyle')?.value || 'horiz',
     lockBlock: (document.getElementById('cdDoorLockBlock')?.value || '1') === '1',
+    kendaWidth: num('cdDoorKendaWidth', cdFromCm(8)),
     coreType: document.getElementById('cdDoorCoreType')?.value || 'battenFrame',
     chaptiJoint: document.getElementById('cdDoorChaptiJoint')?.value || 'butt',
     hasStopper: (document.getElementById('cdDoorHasStopper')?.value || '0') === '1',
     hasArchitrave: parseInt(document.getElementById('cdDoorHasArchitrave')?.value || '0', 10) || 0,
     hingeCount: document.getElementById('cdDoorHingeCount')?.value || 'auto',
     faceFinish: document.getElementById('cdDoorFaceFinish')?.value || 'none',
+    simpleSplitMode: (typeof cdCurrentTpl !== 'undefined' && cdCurrentTpl === 'doorSolidHdhMr'),
+    sheetMaterialId: null,
+    coreMaterialId: null,
+    coreMatName: '18mm ब्लॉकबोर्ड (दरवाज़ा फ्रेम)',
+    maxSheetLen: cdFromCm(244),
+    maxSheetWid: cdFromCm(122),
+    coreMaxSheetLen: cdFromCm(244),
+    coreMaxSheetWid: cdFromCm(122),
     mainMatName: document.getElementById('cdMainMaterial')?.value || 'प्लायवुड',
     doorMatName: document.getElementById('cdDoorMatName')?.value || 'दरवाज़ा शीट'
   };
+  if (outDoorCfg.simpleSplitMode) {
+    const allMats = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : [];
+    const smSel = document.getElementById('cdHdhMrSavedMat');
+    const smVal = smSel ? String(smSel.value || '') : '';
+    if (smVal.startsWith('mat:')) {
+      const mId = parseInt(smVal.slice(4), 10);
+      const foundMat = allMats.find(m => m && m.id === mId);
+      if (foundMat) {
+        outDoorCfg.sheetMaterialId = foundMat.id;
+        outDoorCfg.sheetMatType = foundMat.name;
+        outDoorCfg.sheetMm = parseFloat(foundMat.thickness) || 9;
+        const rawL = parseFloat(foundMat.sheetLength) || 244;
+        const rawW = parseFloat(foundMat.sheetWidth) || 122;
+        outDoorCfg.maxSheetLen = cdFromCm(Math.max(rawL, rawW));
+        outDoorCfg.maxSheetWid = cdFromCm(Math.min(rawL, rawW));
+      }
+    } else {
+      outDoorCfg.sheetMm = 9;
+      outDoorCfg.sheetMatType = 'HDHMR';
+      outDoorCfg.maxSheetLen = cdFromCm(244);
+      outDoorCfg.maxSheetWid = cdFromCm(122);
+    }
+    const cmSel = document.getElementById('cdHdhMrCoreSavedMat');
+    const cmVal = cmSel ? String(cmSel.value || '') : '';
+    if (cmVal.startsWith('mat:')) {
+      const cId = parseInt(cmVal.slice(4), 10);
+      const foundCore = allMats.find(m => m && m.id === cId);
+      if (foundCore) {
+        outDoorCfg.coreMaterialId = foundCore.id;
+        outDoorCfg.coreMatName = foundCore.name;
+        const rawCL = parseFloat(foundCore.sheetLength) || 244;
+        const rawCW = parseFloat(foundCore.sheetWidth) || 122;
+        outDoorCfg.coreMaxSheetLen = cdFromCm(Math.max(rawCL, rawCW));
+        outDoorCfg.coreMaxSheetWid = cdFromCm(Math.min(rawCL, rawCW));
+      }
+    }
+  }
+  return outDoorCfg;
 }
 
 function cdBuildDoorLayout(cfg) {
@@ -10534,8 +10640,13 @@ function cdBuildDoorLayout(cfg) {
     leafH = Math.max(cdFromCm(20), pataamH - topGap - botGap);
   }
 
+  const simpleSplitMode = !!cfg.simpleSplitMode;
+  const outerFrameTopLen = hasFrame ? W : 0;
+  const outerFrameSideLen = hasFrame ? Math.max(cdFromCm(10), H - sideMult * frameFace) : 0;
   const innerFrameVertLen = hasInnerFrame ? Math.max(cdFromCm(10), H - sideMult * frameFace) : 0;
-  const innerFrameTopLen = hasInnerFrame ? Math.max(cdFromCm(10), innerClearW) : 0;
+  const innerFrameTopLen = hasInnerFrame
+    ? (simpleSplitMode ? Math.max(cdFromCm(10), W - 2 * frameFace) : Math.max(cdFromCm(10), innerClearW))
+    : 0;
   const sheetMatType = cfg.sheetMatType || 'HDHMR';
 
   const doorThick = Math.max(cdFromCm(1.8), cfg.doorThickCm || cdFromCm(4.2));
@@ -10576,6 +10687,11 @@ function cdBuildDoorLayout(cfg) {
   const horizRailTopLen = Math.max(0, coreW - 2 * sidePattiW);
   const lockBlockH = Math.min(cavityH * 0.5, cdFromCm(25));
   const lockBlockW = Math.min(cavityW * 0.48, sidePattiW);
+  const kendaCfgW = Math.max(0, cfg.kendaWidth !== undefined ? cfg.kendaWidth : (simpleSplitMode ? cdFromCm(8) : 0));
+  const kendaLen = (battenStyle === 'vert' && vertCount > 0) ? cavityH
+    : ((battenStyle === 'grid' && vertCount > 0) ? actualGapX : cavityW);
+  const kendaW = (kendaCfgW > 0 && kendaLen > 0.5) ? Math.min(kendaCfgW, kendaLen) : 0;
+  const kendaH = (kendaCfgW > 0 && kendaLen > 0.5) ? Math.max(kendaCfgW, kendaLen) : 0;
 
   const coreType = cfg.coreType || 'battenFrame';
   const chaptiJoint = cfg.chaptiJoint || 'butt';
@@ -10586,7 +10702,8 @@ function cdBuildDoorLayout(cfg) {
   const faceFinish = cfg.faceFinish || 'none';
 
   return {
-    fCm, inputMode, W, H, hasFrame, frameSides, frameFace, frameDepth,
+    fCm, inputMode, simpleSplitMode, W, H, hasFrame, frameSides, frameFace, frameDepth,
+    outerFrameTopLen, outerFrameSideLen,
     hasInnerFrame, innerFrameThick, innerFrameDepth, innerFrameVertLen, innerFrameTopLen, rebate,
     hasJali: !!(hasFrame && cfg.hasJali),
     leafCount, doorSwing: cfg.doorSwing || 'left',
@@ -10595,10 +10712,18 @@ function cdBuildDoorLayout(cfg) {
     totalDoorSpanW, leafW, leafH, doorThick,
     chaptiW, chaptiJoint, sheetMm, sheetMatType, sheetT, coreThick,
     coreType, coreW, coreH, sheetW, sheetH,
+    sheetMaterialId: cfg.sheetMaterialId || null,
+    coreMaterialId: cfg.coreMaterialId || null,
+    coreMatName: cfg.coreMatName || '18mm ब्लॉकबोर्ड (दरवाज़ा फ्रेम)',
+    maxSheetLen: (typeof cfg.maxSheetLen === 'number' && cfg.maxSheetLen > 0) ? cfg.maxSheetLen : cdFromCm(244),
+    maxSheetWid: (typeof cfg.maxSheetWid === 'number' && cfg.maxSheetWid > 0) ? cfg.maxSheetWid : cdFromCm(122),
+    coreMaxSheetLen: (typeof cfg.coreMaxSheetLen === 'number' && cfg.coreMaxSheetLen > 0) ? cfg.coreMaxSheetLen : cdFromCm(244),
+    coreMaxSheetWid: (typeof cfg.coreMaxSheetWid === 'number' && cfg.coreMaxSheetWid > 0) ? cfg.coreMaxSheetWid : cdFromCm(122),
     sidePattiW, midPattiW, targetFreeGap, battenStyle,
     cavityW, cavityH, horizRailTopLen,
     horizCount, actualGapY, vertCount, actualGapX,
     lockBlock: !!cfg.lockBlock, lockBlockW, lockBlockH,
+    kendaW, kendaH,
     hasStopper, hasArchitrave, hingePerLeaf, faceFinish
   };
 }
@@ -10613,6 +10738,214 @@ window.cdToggleDoorFrameUI = function() {
   if (cgWrap) cgWrap.style.opacity = (leaves === '2') ? '1' : '0.45';
 };
 
+window.cdSyncSimpleDepthToMain = function(val) {
+  const mainEl = document.getElementById('cdDoorFrameDepth');
+  if (mainEl) mainEl.value = val;
+  window.cdOnDoorInputChange();
+};
+window.cdSyncMainDepthToSimple = function(val) {
+  const simpEl = document.getElementById('cdDoorSimpleDepth');
+  if (simpEl) simpEl.value = val;
+  window.cdOnDoorInputChange();
+};
+window.cdToggleDoorInnerSettings = function(forceOpen) {
+  const wrap = document.getElementById('cdDoorInnerSettingsWrap');
+  const btn = document.getElementById('cdDoorAdvToggleBtn');
+  if (!wrap) return;
+  const isOpen = wrap.style.display !== 'none';
+  const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : !isOpen;
+  wrap.style.display = nextOpen ? 'block' : 'none';
+  const isSimpleTpl = (typeof cdCurrentTpl !== 'undefined' && cdCurrentTpl === 'doorSolidHdhMr');
+  const matWrap = document.getElementById('cdHdhMrHiddenMatWrap');
+  if (matWrap) matWrap.style.display = isSimpleTpl ? 'grid' : 'none';
+  if (isSimpleTpl) {
+    const matSec = document.getElementById('cdMaterialTypeSection');
+    const projSec = document.getElementById('cdProjectQuoteSection');
+    if (matSec) matSec.style.display = nextOpen ? '' : 'none';
+    if (projSec) projSec.style.display = nextOpen ? '' : 'none';
+  }
+  if (btn) btn.textContent = nextOpen ? '⚙️ अंदर के साइज व सेटिंग्स छुपाएँ ▴' : '⚙️ अंदर के साइज व सेटिंग्स दिखाएँ ▾';
+};
+function _cdSplitSheetPieces(sheetW, sheetH, maxLen) {
+  const mLen = (typeof maxLen === 'number' && maxLen > 0) ? maxLen : cdFromCm(244);
+  const eps = cdFromCm(0.05);
+  if (!(sheetH > mLen + eps)) return [{ w: sheetW, h: sheetH, count: 1, isJoint: false }];
+  const out = [];
+  const fullCount = Math.floor((sheetH + eps) / mLen);
+  const rem = sheetH - fullCount * mLen;
+  if (fullCount > 0) out.push({ w: sheetW, h: mLen, count: fullCount, isJoint: false });
+  if (rem > eps) out.push({ w: sheetW, h: rem, count: 1, isJoint: true });
+  return out;
+}
+window.cdPopulateHdhMrMaterialOptions = function() {
+  const u = window.currentUnit || 'cm';
+  const allMats = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : [];
+  const skipKeys = ['चपटी पट्टी', 'अलग प्लिंथ'];
+  const userMats = allMats.filter(m => m && m.name && !skipKeys.some(k => String(m.name).includes(k)));
+  const sheetMats = userMats.filter(m => !String(m.name).includes('दरवाज़ा फ्रेम'));
+
+  const sel = document.getElementById('cdHdhMrSavedMat');
+  if (sel) {
+    const prev = sel.value || '';
+    let html = `<option value="" data-mm="9">डिफ़ॉल्ट 9mm HDHMR (${cdRoundUnit(cdFromCm(122))}×${cdRoundUnit(cdFromCm(244))}${u})</option>`;
+    sheetMats.forEach(m => {
+      const th = parseFloat(m.thickness) || 9;
+      const sW = cdRoundUnit(cdFromCm(parseFloat(m.sheetWidth) || 122));
+      const sL = cdRoundUnit(cdFromCm(parseFloat(m.sheetLength) || 244));
+      html += `<option value="mat:${m.id}" data-mm="${th}">${_cdEscHtml(m.name)} (${th}mm — ${sW}×${sL}${u})</option>`;
+    });
+    sel.innerHTML = html;
+    if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+      sel.value = prev;
+    } else {
+      const isStdSize = (m) => {
+        const w = Math.min(parseFloat(m.sheetWidth) || 0, parseFloat(m.sheetLength) || 0);
+        const l = Math.max(parseFloat(m.sheetWidth) || 0, parseFloat(m.sheetLength) || 0);
+        return Math.abs(w - 122) <= 2 && Math.abs(l - 244) <= 2;
+      };
+      const match9 = sheetMats.find(m => Math.abs((parseFloat(m.thickness) || 0) - 9) <= 0.5 && isStdSize(m))
+        || sheetMats.find(m => Math.abs((parseFloat(m.thickness) || 0) - 9) <= 0.5);
+      sel.value = match9 ? ('mat:' + match9.id) : '';
+    }
+  }
+
+  const coreSel = document.getElementById('cdHdhMrCoreSavedMat');
+  if (coreSel) {
+    const prevC = coreSel.value || '';
+    const bbRe = /block\s*board|black\s*board|ब्लॉकबोर्ड|ब्लाकबोर्ड|ब्लॉक\s*बोर्ड/i;
+    let coreList = userMats.slice();
+    let matchBB = coreList.find(m => bbRe.test(String(m.name || '')) && Math.abs((parseFloat(m.thickness) || 0) - 18) <= 1)
+      || coreList.find(m => bbRe.test(String(m.name || '')));
+    if (!matchBB && typeof window.ensureMaterialByName === 'function') {
+      const savedBbId = window.ensureMaterialByName('18mm ब्लॉकबोर्ड (दरवाज़ा फ्रेम)', {
+        thickness: 18,
+        sheetWidthCm: 122,
+        sheetLengthCm: 244,
+        color: '#d97706',
+        hasGrain: false
+      });
+      const refreshedMats = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : [];
+      coreList = refreshedMats.filter(m => m && m.name && !skipKeys.some(k => String(m.name).includes(k)));
+      matchBB = coreList.find(m => m && m.id === savedBbId) || null;
+    }
+    let cHtml = '';
+    if (!coreList.length) {
+      cHtml = `<option value="">डिफ़ॉल्ट 18mm ब्लॉकबोर्ड (${cdRoundUnit(cdFromCm(122))}×${cdRoundUnit(cdFromCm(244))}${u})</option>`;
+    } else {
+      coreList.forEach(m => {
+        const th = parseFloat(m.thickness) || 18;
+        const sW = cdRoundUnit(cdFromCm(parseFloat(m.sheetWidth) || 122));
+        const sL = cdRoundUnit(cdFromCm(parseFloat(m.sheetLength) || 244));
+        cHtml += `<option value="mat:${m.id}">${_cdEscHtml(m.name)} (${th}mm — ${sW}×${sL}${u})</option>`;
+      });
+    }
+    coreSel.innerHTML = cHtml;
+    if (prevC && Array.from(coreSel.options).some(o => o.value === prevC)) {
+      coreSel.value = prevC;
+    } else if (matchBB) {
+      coreSel.value = 'mat:' + matchBB.id;
+    } else if (coreSel.options.length > 0) {
+      coreSel.selectedIndex = 0;
+    }
+  }
+};
+window.cdHdhMrQueue = window.cdHdhMrQueue || [];
+const _CD_DOOR_LINEAR_KEYS = ['W', 'H', 'D', 'T', 'frameFace', 'frameDepth', 'innerFrameThick', 'innerFrameDepth', 'rebate', 'botGapCm', 'doorThickCm', 'chaptiW', 'sidePattiW', 'midPattiW', 'freeGap', 'kendaWidth', 'maxSheetLen', 'maxSheetWid', 'coreMaxSheetLen', 'coreMaxSheetWid'];
+function _cdDoorCfgToCm(cfg) {
+  const fCm = (typeof cdUnitFactorToCm === 'function') ? cdUnitFactorToCm() : 1;
+  const out = Object.assign({}, cfg);
+  _CD_DOOR_LINEAR_KEYS.forEach(k => { if (typeof out[k] === 'number' && !isNaN(out[k])) out[k] = out[k] * fCm; });
+  return out;
+}
+function _cdDoorCfgFromCm(cmCfg) {
+  const out = Object.assign({}, cmCfg);
+  _CD_DOOR_LINEAR_KEYS.forEach(k => { if (typeof out[k] === 'number' && !isNaN(out[k])) out[k] = cdFromCm(out[k]); });
+  return out;
+}
+function _cdEscHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+window.cdAddHdhMrDoor = function() {
+  const cfg = cdReadDoorCfgFromDom();
+  if (!cfg || !(cfg.W > 0) || !(cfg.H > 0)) return;
+  cfg.simpleSplitMode = true;
+  const nameEl = document.getElementById('cdHdhMrName');
+  const qtyEl = document.getElementById('cdHdhMrQty');
+  const label = ((nameEl && nameEl.value) ? nameEl.value.trim() : '') || ('D' + (window.cdHdhMrQueue.length + 1));
+  const doorQty = Math.max(1, parseInt(qtyEl && qtyEl.value, 10) || 1);
+  window.cdHdhMrQueue.push({ label, doorQty, cmCfg: _cdDoorCfgToCm(cfg) });
+  if (nameEl) nameEl.value = '';
+  if (qtyEl) qtyEl.value = '1';
+  window.cdRenderHdhMrQueue();
+  cdGenerate();
+  if (typeof cdNotify === 'function') cdNotify('✅ दरवाज़ा लिस्ट में जुड़ गया!', 'success');
+};
+window.cdRemoveHdhMrDoor = function(idx) {
+  if (!Array.isArray(window.cdHdhMrQueue)) return;
+  window.cdHdhMrQueue.splice(idx, 1);
+  window.cdRenderHdhMrQueue();
+  cdGenerate();
+};
+window.cdClearHdhMrQueue = function() {
+  window.cdHdhMrQueue = [];
+  window.cdRenderHdhMrQueue();
+  cdGenerate();
+};
+window.cdRenderHdhMrQueue = function() {
+  const wrap = document.getElementById('cdHdhMrQueueWrap');
+  if (!wrap) return;
+  const list = window.cdHdhMrQueue || [];
+  if (!list.length) {
+    wrap.style.display = 'none';
+    wrap.innerHTML = '';
+    return;
+  }
+  const u = window.currentUnit || 'cm';
+  let totalDoors = 0;
+  const rows = list.map((item, i) => {
+    const ic = _cdDoorCfgFromCm(item.cmCfg);
+    const iL = cdBuildDoorLayout(ic);
+    const q = Math.max(1, parseInt(item.doorQty, 10) || 1);
+    totalDoors += q;
+    const modeTag = iL.inputMode === 'door' ? 'पल्ला' : 'बाहरी';
+    return `<tr><td style="padding:4px 6px;border:1px solid #fed7aa;font-weight:700;">${i + 1}</td><td style="padding:4px 6px;border:1px solid #fed7aa;font-weight:700;">${_cdEscHtml(item.label)}</td><td style="padding:4px 6px;border:1px solid #fed7aa;">${cdRoundUnit(iL.frameDepth)} × ${cdRoundUnit(iL.W)} × ${cdRoundUnit(iL.H)} ${u} <span style="color:#64748b;font-size:0.9em;">(${modeTag})</span></td><td style="padding:4px 6px;border:1px solid #fed7aa;color:#0f766e;font-weight:600;">${cdRoundUnit(iL.leafW)} × ${cdRoundUnit(iL.leafH)}</td><td style="padding:4px 6px;border:1px solid #fed7aa;text-align:center;font-weight:700;">${q}</td><td style="padding:4px 6px;border:1px solid #fed7aa;text-align:center;"><button type="button" onclick="cdRemoveHdhMrDoor(${i})" style="background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;padding:1px 6px;font-weight:700;cursor:pointer;" title="हटाएँ">✕</button></td></tr>`;
+  }).join('');
+  wrap.style.display = 'block';
+  wrap.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:0.8em;color:#9a3412;font-weight:700;"><span>जोड़े गए दरवाज़े — कुल: ${totalDoors}</span><button type="button" onclick="cdClearHdhMrQueue()" style="background:#fff;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;padding:2px 8px;font-size:0.92em;font-weight:700;cursor:pointer;">🗑 सब हटाएँ</button></div><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.8em;background:#fff;"><thead><tr style="background:#ffedd5;color:#9a3412;"><th style="padding:4px 6px;border:1px solid #fed7aa;">#</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:left;">नाम</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:left;">नाप (D×W×H)</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:left;">पल्ला</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:center;">संख्या</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:center;">हटाएँ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+};
+window.cdToggleDoorFrameExtraList = function(forceOpen) {
+  const body = document.getElementById('cdDoorFrameExtraBody');
+  const btn = document.getElementById('cdToggleDoorFrameExtraBtn');
+  if (!body) return;
+  const isOpen = body.style.display !== 'none';
+  const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : !isOpen;
+  body.style.display = nextOpen ? 'block' : 'none';
+  if (btn) btn.textContent = nextOpen ? '🪵 फ़्रेम व चपटी की अलग लिस्ट छुपाएँ ▴' : '🪵 फ़्रेम व चपटी की अलग लिस्ट दिखाएँ ▾';
+};
+window.cdRenderDoorFrameExtraList = function(extraParts, u) {
+  const wrap = document.getElementById('cdDoorFrameExtraWrap');
+  const tblWrap = document.getElementById('cdDoorFrameExtraTableWrap');
+  if (!wrap || !tblWrap) return;
+  if (!extraParts || !extraParts.length) {
+    wrap.style.display = 'none';
+    tblWrap.innerHTML = '';
+    return;
+  }
+  wrap.style.display = 'block';
+  window._cdDoorFrameExtraParts = extraParts;
+  const rows = extraParts.map((p, i) => `<tr><td style="padding:4px 6px;border:1px solid #fed7aa;">${i + 1}</td><td style="padding:4px 6px;border:1px solid #fed7aa;font-weight:600;">${p.name}</td><td style="padding:4px 6px;border:1px solid #fed7aa;text-align:right;">${p.sizeText || (p.width + ' × ' + p.length + ' ' + u)}</td><td style="padding:4px 6px;border:1px solid #fed7aa;text-align:center;font-weight:700;">${p.qtyText || p.qty}</td></tr>`).join('');
+  tblWrap.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:0.83em;background:#fff;"><thead><tr style="background:#ffedd5;color:#9a3412;"><th style="padding:4px 6px;border:1px solid #fed7aa;">#</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:left;">नाम</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:right;">साइज</th><th style="padding:4px 6px;border:1px solid #fed7aa;text-align:center;">पीस</th></tr></thead><tbody>${rows}</tbody></table>`;
+};
+window.cdCopyDoorFrameExtraList = function() {
+  const extra = window._cdDoorFrameExtraParts || [];
+  if (!extra.length) return;
+  const u = window.currentUnit || 'cm';
+  const txt = extra.map((p, i) => `${i + 1}. ${p.name}: ${p.sizeText || (p.width + '×' + p.length + ' ' + u)} × ${p.qtyText || p.qty}`).join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => cdNotify('📋 फ़्रेम व चपटी लिस्ट कॉपी हो गई!', 'success'));
+  }
+};
+
 window.cdUpdateDoorLiveSummary = function() {
   const el = document.getElementById('cdDoorLiveSummary');
   const bridge = document.getElementById('cdDoorCalcBridgeBox');
@@ -10625,12 +10958,24 @@ window.cdUpdateDoorLiveSummary = function() {
   if (wLbl) wLbl.textContent = L.inputMode === 'door' ? 'पल्ला चौड़ाई — W' : 'बाहरी चौड़ाई — W';
   if (hLbl) hLbl.textContent = L.inputMode === 'door' ? 'पल्ला ऊँचाई — H' : 'बाहरी ऊँचाई — H';
   if (bridge) {
-    const innerTxt = L.hasInnerFrame ? ` • अंदरूनी फ़्रेम: <b>${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)} ${u}</b>` : '';
-    if (L.inputMode === 'door') {
-      bridge.innerHTML = `🔄 <b>पल्ले से निकला बाहरी चौखट साइज:</b> <b style="color:#0f766e;">${cdRoundUnit(L.W)} × ${cdRoundUnit(L.H)} ${u}</b>${innerTxt} • पल्ला इनपुट: ${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}`;
-    } else {
-      bridge.innerHTML = `🔄 <b>चौखट से निकला तैयार दरवाज़ा पल्ला:</b> <b style="color:#0f766e;">${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}</b>${innerTxt} • बाहरी साइज: ${cdRoundUnit(L.W)} × ${cdRoundUnit(L.H)} ${u}`;
-    }
+    const line1 = L.inputMode === 'door'
+      ? `🔄 <b>पल्ले से निकला बाहरी चौखट:</b> <b style="color:#0f766e;">${cdRoundUnit(L.frameDepth)} × ${cdRoundUnit(L.W)} × ${cdRoundUnit(L.H)} ${u}</b>`
+      : `🔄 <b>चौखट से निकला दरवाज़ा पल्ला:</b> <b style="color:#0f766e;">${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}</b>`;
+    const sheetInfo = ` • ${L.sheetMatType}: <b>${cdRoundUnit(L.sheetW)}×${cdRoundUnit(L.sheetH)}</b> (×${2 * L.leafCount})`;
+    const activeH = (L.coreType === 'solidBoard') ? L.coreH : L.sheetH;
+    const activeW = (L.coreType === 'solidBoard') ? L.coreW : L.sheetW;
+    const splitChunks = L.simpleSplitMode ? _cdSplitSheetPieces(activeW, activeH, L.maxSheetLen) : [];
+    const coreSplitChunks = (L.simpleSplitMode && L.coreType !== 'solidBoard') ? _cdSplitSheetPieces(L.sidePattiW, L.coreH, L.coreMaxSheetLen) : [];
+    const splitNote = (splitChunks.length > 1)
+      ? `<div style="font-size:0.92em;color:#b45309;font-weight:700;margin-top:2px;">✂️ ${cdRoundUnit(L.maxSheetLen)}${u} से बड़ी शीट → ${splitChunks.map(c => `${cdRoundUnit(c.w)}×${cdRoundUnit(c.h)}${c.count > 1 ? ' (×' + c.count + ')' : ''}${c.isJoint ? ' [जॉइंट पीस]' : ''}`).join(' + ')}</div>`
+      : '';
+    const coreSplitNote = (coreSplitChunks.length > 1)
+      ? `<div style="font-size:0.92em;color:#9a3412;font-weight:700;margin-top:2px;">✂️ ${cdRoundUnit(L.coreMaxSheetLen)}${u} से बड़ा अंदरूनी फ़्रेम (ब्लॉकबोर्ड) → ${coreSplitChunks.map(c => `${cdRoundUnit(c.w)}×${cdRoundUnit(c.h)}${c.count > 1 ? ' (×' + c.count + ')' : ''}${c.isJoint ? ' [जॉइंट पीस]' : ''}`).join(' + ')}</div>`
+      : '';
+    const frInfo = L.hasInnerFrame
+      ? `<div style="font-size:0.92em;color:#475569;margin-top:2px;">बाहरी: ऊपर ${cdRoundUnit(L.frameDepth)}×${cdRoundUnit(L.outerFrameTopLen)}, साइड ${cdRoundUnit(L.frameDepth)}×${cdRoundUnit(L.outerFrameSideLen)} (×2) • अंदर 45°: ऊपर ${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)}×${cdRoundUnit(L.innerFrameTopLen)}, साइड ${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)}×${cdRoundUnit(L.innerFrameVertLen)} (×2) • चपटी: ${3 * L.leafCount} पीस</div>`
+      : '';
+    bridge.innerHTML = `${line1}${sheetInfo}${splitNote}${coreSplitNote}${frInfo}`;
   }
   if (!el) return;
   const gapStr = L.horizCount > 0 ? `आड़ी ${L.horizCount} पट्टी (${cdRoundUnit(L.midPattiW)}${u}) • खाली गैप ${cdRoundUnit(L.actualGapY)}${u}` : '';
@@ -10641,7 +10986,7 @@ window.cdUpdateDoorLiveSummary = function() {
     ? `<div>🟩 <b>ठोस बोर्ड / ${L.sheetMatType} कोर:</b> <b style="color:#15803d;">${cdRoundUnit(L.coreW)} × ${cdRoundUnit(L.coreH)} ${u}</b> (${L.leafCount} पीस) • कब्ज़े: ${L.hingePerLeaf * L.leafCount} नग</div>`
     : `<div>🧱 <b>अंदरूनी फ्रेम बत्तन (कोर मोटाई ${cdRoundUnit(L.coreThick)}${u}):</b> बॉर्डर ${cdRoundUnit(L.sidePattiW)}${u} + ${batDesc}${L.lockBlock ? ' + लॉक ब्लॉक' : ''} • कब्ज़े: ${L.hingePerLeaf * L.leafCount} नग</div>`;
   const innerFrameLine = L.hasInnerFrame
-    ? `<div>🧱 <b>अंदरूनी फ़्रेम (${cdRoundUnit(L.innerFrameThick)} मोटा × ${cdRoundUnit(L.innerFrameDepth)} गहरा):</b> खड़ी 2× (${cdRoundUnit(L.innerFrameVertLen)}${u}) • ऊपर 1× (${cdRoundUnit(L.innerFrameTopLen)}${u})</div>`
+    ? `<div>🧱 <b>अंदरूनी फ़्रेम (${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)}):</b> ऊपर 1× (${cdRoundUnit(L.innerFrameTopLen)}${u}) • साइड 2× (${cdRoundUnit(L.innerFrameVertLen)}${u})</div>`
     : '';
   const trimNotes = [
     L.hasStopper ? 'स्टॉपर 3 पट्टी' : '',
@@ -10672,35 +11017,190 @@ function cdBuildDoorParts(cfg) {
   cfg.warnings = [];
   const u = window.currentUnit || 'cm';
   const parts = [];
-  const nLeaves = L.leafCount;
-  const leafTag = nLeaves > 1 ? ' (प्रति पल्ला ×2)' : '';
-  const chaukhatMat = `चौखट लकड़ी (${cdRoundUnit(L.frameFace)}×${cdRoundUnit(L.frameDepth)}${u})`;
-  const chaptiMat = `चपटी बीडिंग (${cdRoundUnit(L.chaptiW)}×${cdRoundUnit(L.doorThick)}${u})`;
-  const sheetMat = `${L.sheetMm}mm ${L.sheetMatType || 'HDHMR'} शीट`;
-  const coreMat = `फ्रेम बत्तन (${cdRoundUnit(L.coreThick)}${u} मोटाई)`;
+  const extraFrameParts = [];
+  const useQueue = L.simpleSplitMode && Array.isArray(window.cdHdhMrQueue) && window.cdHdhMrQueue.length > 0;
 
-  if (L.hasFrame) {
-    parts.push({
-      name: 'चौखट खड़ी',
-      width: cdRoundUnit(L.frameFace),
-      length: cdRoundUnit(L.H),
-      qty: 2,
-      edges: '',
-      material: chaukhatMat,
-      doorRole: 'chaukhat'
-    });
-    parts.push({
-      name: 'चौखट ऊपर',
-      width: cdRoundUnit(L.frameFace),
-      length: cdRoundUnit(L.W),
-      qty: 1,
-      edges: '',
-      material: chaukhatMat,
-      doorRole: 'chaukhat'
-    });
-    if (L.frameSides === 4) {
+  function _pushSimpleExtra(itemL, prefix, mult) {
+    const nL = itemL.leafCount * mult;
+    if (itemL.hasFrame) {
+      extraFrameParts.push({ name: prefix + 'बाहरी फ़्रेम ऊपर (पूरा)', width: cdRoundUnit(itemL.frameDepth), length: cdRoundUnit(itemL.outerFrameTopLen), qty: mult, sizeText: `${cdRoundUnit(itemL.frameDepth)} × ${cdRoundUnit(itemL.outerFrameTopLen)} ${u}` });
+      extraFrameParts.push({ name: prefix + 'बाहरी फ़्रेम साइड', width: cdRoundUnit(itemL.frameDepth), length: cdRoundUnit(itemL.outerFrameSideLen), qty: 2 * mult, sizeText: `${cdRoundUnit(itemL.frameDepth)} × ${cdRoundUnit(itemL.outerFrameSideLen)} ${u}` });
+      if (itemL.frameSides === 4) {
+        extraFrameParts.push({ name: prefix + 'बाहरी फ़्रेम नीचे', width: cdRoundUnit(itemL.frameDepth), length: cdRoundUnit(itemL.outerFrameTopLen), qty: mult, sizeText: `${cdRoundUnit(itemL.frameDepth)} × ${cdRoundUnit(itemL.outerFrameTopLen)} ${u}` });
+      }
+      if (itemL.hasInnerFrame) {
+        const it = cdRoundUnit(itemL.innerFrameThick), id = cdRoundUnit(itemL.innerFrameDepth);
+        extraFrameParts.push({ name: prefix + 'अंदर का ऊपर वाला (45° कलम)', width: id, length: cdRoundUnit(itemL.innerFrameTopLen), qty: mult, sizeText: `${it} × ${id} × ${cdRoundUnit(itemL.innerFrameTopLen)} ${u}` });
+        extraFrameParts.push({ name: prefix + 'अंदर का साइड फ़्रेम (45° कलम)', width: id, length: cdRoundUnit(itemL.innerFrameVertLen), qty: 2 * mult, sizeText: `${it} × ${id} × ${cdRoundUnit(itemL.innerFrameVertLen)} ${u}` });
+        if (itemL.frameSides === 4) {
+          extraFrameParts.push({ name: prefix + 'अंदर का नीचे वाला (45° कलम)', width: id, length: cdRoundUnit(itemL.innerFrameTopLen), qty: mult, sizeText: `${it} × ${id} × ${cdRoundUnit(itemL.innerFrameTopLen)} ${u}` });
+        }
+      }
+    }
+    extraFrameParts.push({ name: prefix + 'डोर चपटी', qty: 3 * nL, sizeText: '1 डोर की 3 चपटी (सीधी गिनती)', qtyText: `${3 * nL} चपटी` });
+  }
+
+  function _pushDoorMain(itemL, prefix, mult) {
+    const nLeaves = itemL.leafCount * mult;
+    const chaptiMat = `चपटी बीडिंग (${cdRoundUnit(itemL.chaptiW)}×${cdRoundUnit(itemL.doorThick)}${u})`;
+    const sheetMat = itemL.sheetMaterialId ? String(itemL.sheetMatType || 'HDHMR') : `${itemL.sheetMm}mm ${itemL.sheetMatType || 'HDHMR'} शीट`;
+    const coreMat = itemL.coreMaterialId ? String(itemL.coreMatName || '18mm ब्लॉकबोर्ड (दरवाज़ा फ्रेम)') : `18mm ब्लॉकबोर्ड (${cdRoundUnit(itemL.coreThick)}${u} फ्रेम)`;
+    const isSolidCore = (itemL.coreType === 'solidBoard');
+    const isMiter = (itemL.chaptiJoint === 'miter');
+
+    if (isSolidCore) {
+      const chunks = itemL.simpleSplitMode ? _cdSplitSheetPieces(itemL.coreW, itemL.coreH, itemL.maxSheetLen) : [{ w: itemL.coreW, h: itemL.coreH, count: 1, isJoint: false }];
+      chunks.forEach(ch => {
+        const nm = chunks.length > 1 ? (ch.isJoint ? 'डोर कोर बोर्ड (जॉइंट पीस)' : 'डोर कोर बोर्ड (मेन)') : 'डोर कोर बोर्ड (HDHMR)';
+        parts.push({
+          name: prefix + nm,
+          width: cdRoundUnit(ch.w),
+          length: cdRoundUnit(ch.h),
+          qty: ch.count * nLeaves,
+          edges: '',
+          material: itemL.sheetMaterialId ? sheetMat : `HDHMR कोर बोर्ड (${cdRoundUnit(itemL.doorThick)}${u})`,
+          sheetMaterialId: itemL.sheetMaterialId || null,
+          sheetMm: itemL.sheetMm,
+          doorRole: 'sheet'
+        });
+      });
+    } else {
+      const chunks = itemL.simpleSplitMode ? _cdSplitSheetPieces(itemL.sheetW, itemL.sheetH, itemL.maxSheetLen) : [{ w: itemL.sheetW, h: itemL.sheetH, count: 1, isJoint: false }];
+      chunks.forEach(ch => {
+        const nm = chunks.length > 1 ? (ch.isJoint ? 'डोर शीट (जॉइंट पीस)' : 'डोर शीट (मेन)') : 'डोर शीट';
+        parts.push({
+          name: prefix + nm,
+          width: cdRoundUnit(ch.w),
+          length: cdRoundUnit(ch.h),
+          qty: ch.count * 2 * nLeaves,
+          edges: '',
+          material: sheetMat,
+          sheetMaterialId: itemL.sheetMaterialId || null,
+          sheetMm: itemL.sheetMm,
+          doorRole: 'sheet'
+        });
+      });
+    }
+
+    if (!itemL.simpleSplitMode && itemL.chaptiW > 0) {
+      const chTag = isMiter ? ' (45° कलम)' : '';
+      const chHorizLen = isMiter ? itemL.leafW : Math.max(0.1, itemL.leafW - 2 * itemL.chaptiW);
       parts.push({
-        name: 'चौखट नीचे',
+        name: prefix + 'चपटी खड़ी' + chTag,
+        width: cdRoundUnit(itemL.chaptiW),
+        length: cdRoundUnit(itemL.leafH),
+        qty: 2 * nLeaves,
+        edges: 'L1',
+        material: chaptiMat,
+        doorRole: 'chapti'
+      });
+      parts.push({
+        name: prefix + 'चपटी आड़ी' + chTag,
+        width: cdRoundUnit(itemL.chaptiW),
+        length: cdRoundUnit(chHorizLen),
+        qty: 2 * nLeaves,
+        edges: 'L1',
+        material: chaptiMat,
+        doorRole: 'chapti'
+      });
+    }
+
+    if (!isSolidCore) {
+      const _pushCorePiece = (baseName, w, len, qtyBase) => {
+        const chunks = itemL.simpleSplitMode ? _cdSplitSheetPieces(w, len, itemL.coreMaxSheetLen) : [{ w, h: len, count: 1, isJoint: false }];
+        chunks.forEach(ch => {
+          const nm = chunks.length > 1 ? (ch.isJoint ? `${baseName} (जॉइंट पीस)` : `${baseName} (मेन)`) : baseName;
+          parts.push({
+            name: prefix + nm,
+            width: cdRoundUnit(ch.w),
+            length: cdRoundUnit(ch.h),
+            qty: ch.count * qtyBase,
+            edges: '',
+            material: coreMat,
+            coreMaterialId: itemL.coreMaterialId || null,
+            doorRole: 'core'
+          });
+        });
+      };
+
+      _pushCorePiece('d.', itemL.sidePattiW, itemL.coreH, 2 * nLeaves);
+
+      if (itemL.horizRailTopLen > 0.1) {
+        _pushCorePiece('d.', itemL.sidePattiW, itemL.horizRailTopLen, 2 * nLeaves);
+      }
+
+      if (itemL.horizCount > 0 && itemL.cavityW > 0.1) {
+        _pushCorePiece('b.', itemL.midPattiW, itemL.cavityW, itemL.horizCount * nLeaves);
+      }
+
+      if (itemL.vertCount > 0) {
+        if (itemL.battenStyle === 'grid' && itemL.horizCount > 0) {
+          _pushCorePiece('b.', itemL.midPattiW, Math.max(0.1, itemL.actualGapY), itemL.vertCount * (itemL.horizCount + 1) * nLeaves);
+        } else if (itemL.cavityH > 0.1) {
+          _pushCorePiece('b.', itemL.midPattiW, itemL.cavityH, itemL.vertCount * nLeaves);
+        }
+      }
+
+      if (itemL.lockBlock && itemL.lockBlockW > 0.5 && itemL.lockBlockH > 1) {
+        _pushCorePiece('LB', itemL.lockBlockW, itemL.lockBlockH, nLeaves);
+      }
+
+      if (itemL.kendaW > 0.5 && itemL.kendaH > 0.5) {
+        _pushCorePiece('केंदा (KB)', itemL.kendaW, itemL.kendaH, nLeaves);
+      }
+    }
+
+    if (itemL.faceFinish === 'separate') {
+      parts.push({ name: prefix + 'दरवाज़ा फ़ेस फ़िनिश (बाहर)', width: cdRoundUnit(itemL.leafW), length: cdRoundUnit(itemL.leafH), qty: nLeaves, edges: '', material: 'बाहरी सनमाइका / विनियर', doorRole: 'finish' });
+      parts.push({ name: prefix + 'दरवाज़ा फ़ेस फ़िनिश (अंदर)', width: cdRoundUnit(itemL.leafW), length: cdRoundUnit(itemL.leafH), qty: nLeaves, edges: '', material: 'अंदरूनी सनमाइका / विनियर', doorRole: 'finish' });
+    } else if (itemL.faceFinish === 'same') {
+      parts.push({ name: prefix + 'दरवाज़ा फ़ेस फ़िनिश (दोनों तरफ़)', width: cdRoundUnit(itemL.leafW), length: cdRoundUnit(itemL.leafH), qty: 2 * nLeaves, edges: '', material: 'सनमाइका / विनियर', doorRole: 'finish' });
+    }
+
+    if (itemL.hasJali) {
+      const jStile = cdFromCm(7.5);
+      const jRailLen = Math.max(cdFromCm(5), itemL.leafW - 2 * jStile);
+      const jThick = cdFromCm(3.2);
+      const jMat = `जाली पल्ला लकड़ी (${cdRoundUnit(jThick)}${u} मोटी)`;
+      parts.push({ name: prefix + 'जाली पल्ला — खड़ी स्टाईल (L/R)', width: cdRoundUnit(jStile), length: cdRoundUnit(itemL.leafH), qty: 2 * nLeaves, edges: '', material: jMat, doorRole: 'jali' });
+      parts.push({ name: prefix + 'जाली पल्ला — ऊपर/नीचे/बीच रेल', width: cdRoundUnit(jStile), length: cdRoundUnit(jRailLen), qty: 3 * nLeaves, edges: '', material: jMat, doorRole: 'jali' });
+      parts.push({ name: prefix + 'SS मच्छर जाली मेष (Wire Mesh)', width: cdRoundUnit(Math.max(cdFromCm(5), itemL.leafW - jStile)), length: cdRoundUnit(Math.max(cdFromCm(10), itemL.leafH - 2 * jStile)), qty: nLeaves, edges: '', material: 'SS जाली रोल', doorRole: 'jali' });
+    }
+  }
+
+  if (useQueue) {
+    window.cdHdhMrQueue.forEach(item => {
+      const itemCfg = _cdDoorCfgFromCm(item.cmCfg);
+      itemCfg.simpleSplitMode = true;
+      const itemL = cdBuildDoorLayout(itemCfg);
+      const q = Math.max(1, parseInt(item.doorQty, 10) || 1);
+      const prefix = item.label ? `[${item.label}] ` : '';
+      _pushSimpleExtra(itemL, prefix, q);
+      _pushDoorMain(itemL, prefix, q);
+    });
+    cfg._doorFrameExtraParts = extraFrameParts;
+    if (typeof window.cdRenderDoorFrameExtraList === 'function') window.cdRenderDoorFrameExtraList(extraFrameParts, u);
+  } else if (L.simpleSplitMode) {
+    _pushSimpleExtra(L, '', 1);
+    _pushDoorMain(L, '', 1);
+    cfg._doorFrameExtraParts = extraFrameParts;
+    if (typeof window.cdRenderDoorFrameExtraList === 'function') window.cdRenderDoorFrameExtraList(extraFrameParts, u);
+  } else {
+    cfg._doorFrameExtraParts = [];
+    if (typeof window.cdRenderDoorFrameExtraList === 'function') window.cdRenderDoorFrameExtraList([], u);
+    const chaukhatMat = `चौखट लकड़ी (${cdRoundUnit(L.frameFace)}×${cdRoundUnit(L.frameDepth)}${u})`;
+    if (L.hasFrame) {
+      parts.push({
+        name: 'चौखट खड़ी',
+        width: cdRoundUnit(L.frameFace),
+        length: cdRoundUnit(L.H),
+        qty: 2,
+        edges: '',
+        material: chaukhatMat,
+        doorRole: 'chaukhat'
+      });
+      parts.push({
+        name: 'चौखट ऊपर',
         width: cdRoundUnit(L.frameFace),
         length: cdRoundUnit(L.W),
         qty: 1,
@@ -10708,163 +11208,39 @@ function cdBuildDoorParts(cfg) {
         material: chaukhatMat,
         doorRole: 'chaukhat'
       });
-    }
-    if (L.hasInnerFrame) {
-      const inMat = `अंदरूनी फ़्रेम (${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)}${u})`;
-      parts.push({ name: 'अंदरूनी फ़्रेम खड़ी', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameVertLen), qty: 2, edges: '', material: inMat, doorRole: 'chaukhat' });
-      parts.push({ name: 'अंदरूनी फ़्रेम ऊपर', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameTopLen), qty: 1, edges: '', material: inMat, doorRole: 'chaukhat' });
       if (L.frameSides === 4) {
-        parts.push({ name: 'अंदरूनी फ़्रेम नीचे', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameTopLen), qty: 1, edges: '', material: inMat, doorRole: 'chaukhat' });
-      }
-    }
-    if (L.hasStopper) {
-      const stopW = cdFromCm(1.8);
-      const stopMat = `स्टॉपर / पटाम पट्टी (${cdRoundUnit(stopW)}×${cdRoundUnit(cdFromCm(1.2))}${u})`;
-      parts.push({ name: 'स्टॉपर / पटाम खड़ी', width: cdRoundUnit(stopW), length: cdRoundUnit(L.pataamH), qty: 2, edges: '', material: stopMat, doorRole: 'chaukhat' });
-      parts.push({ name: 'स्टॉपर / पटाम ऊपर', width: cdRoundUnit(stopW), length: cdRoundUnit(L.pataamW), qty: 1, edges: '', material: stopMat, doorRole: 'chaukhat' });
-    }
-    if (L.hasArchitrave > 0) {
-      const archW = cdFromCm(6.5);
-      const archMat = `आर्किट्रेव ट्रिम (${cdRoundUnit(archW)}${u})`;
-      parts.push({ name: 'आर्किट्रेव खड़ी', width: cdRoundUnit(archW), length: cdRoundUnit(L.H + archW), qty: 2 * L.hasArchitrave, edges: 'L1', material: archMat, doorRole: 'chaukhat' });
-      parts.push({ name: 'आर्किट्रेव ऊपर', width: cdRoundUnit(archW), length: cdRoundUnit(L.W + 2 * archW), qty: 1 * L.hasArchitrave, edges: 'L1', material: archMat, doorRole: 'chaukhat' });
-    }
-  }
-
-  const isSolidCore = (L.coreType === 'solidBoard');
-  const isMiter = (L.chaptiJoint === 'miter');
-  if (isSolidCore) {
-    parts.push({
-      name: 'डोर कोर बोर्ड (HDHMR)',
-      width: cdRoundUnit(L.coreW),
-      length: cdRoundUnit(L.coreH),
-      qty: nLeaves,
-      edges: '',
-      material: `HDHMR कोर बोर्ड (${cdRoundUnit(L.doorThick)}${u})`,
-      doorRole: 'sheet'
-    });
-  } else {
-    parts.push({
-      name: 'डोर शीट',
-      width: cdRoundUnit(L.sheetW),
-      length: cdRoundUnit(L.sheetH),
-      qty: 2 * nLeaves,
-      edges: '',
-      material: sheetMat,
-      doorRole: 'sheet'
-    });
-  }
-
-  if (L.chaptiW > 0) {
-    const chTag = isMiter ? ' (45° कलम)' : '';
-    const chHorizLen = isMiter ? L.leafW : Math.max(0.1, L.leafW - 2 * L.chaptiW);
-    parts.push({
-      name: 'चपटी खड़ी' + chTag,
-      width: cdRoundUnit(L.chaptiW),
-      length: cdRoundUnit(L.leafH),
-      qty: 2 * nLeaves,
-      edges: 'L1',
-      material: chaptiMat,
-      doorRole: 'chapti'
-    });
-    parts.push({
-      name: 'चपटी आड़ी' + chTag,
-      width: cdRoundUnit(L.chaptiW),
-      length: cdRoundUnit(chHorizLen),
-      qty: 2 * nLeaves,
-      edges: 'L1',
-      material: chaptiMat,
-      doorRole: 'chapti'
-    });
-  }
-
-  if (!isSolidCore) {
-    parts.push({
-      name: 'd.',
-      width: cdRoundUnit(L.sidePattiW),
-      length: cdRoundUnit(L.coreH),
-      qty: 2 * nLeaves,
-      edges: '',
-      material: coreMat,
-      doorRole: 'core'
-    });
-
-    if (L.horizRailTopLen > 0.1) {
-      parts.push({
-        name: 'd.',
-        width: cdRoundUnit(L.sidePattiW),
-        length: cdRoundUnit(L.horizRailTopLen),
-        qty: 2 * nLeaves,
-        edges: '',
-        material: coreMat,
-        doorRole: 'core'
-      });
-    }
-
-    if (L.horizCount > 0 && L.cavityW > 0.1) {
-      parts.push({
-        name: 'b.',
-        width: cdRoundUnit(L.midPattiW),
-        length: cdRoundUnit(L.cavityW),
-        qty: L.horizCount * nLeaves,
-        edges: '',
-        material: coreMat,
-        doorRole: 'core'
-      });
-    }
-
-    if (L.vertCount > 0) {
-      if (L.battenStyle === 'grid' && L.horizCount > 0) {
         parts.push({
-          name: 'b.',
-          width: cdRoundUnit(L.midPattiW),
-          length: cdRoundUnit(Math.max(0.1, L.actualGapY)),
-          qty: L.vertCount * (L.horizCount + 1) * nLeaves,
+          name: 'चौखट नीचे',
+          width: cdRoundUnit(L.frameFace),
+          length: cdRoundUnit(L.W),
+          qty: 1,
           edges: '',
-          material: coreMat,
-          doorRole: 'core'
-        });
-      } else if (L.cavityH > 0.1) {
-        parts.push({
-          name: 'b.',
-          width: cdRoundUnit(L.midPattiW),
-          length: cdRoundUnit(L.cavityH),
-          qty: L.vertCount * nLeaves,
-          edges: '',
-          material: coreMat,
-          doorRole: 'core'
+          material: chaukhatMat,
+          doorRole: 'chaukhat'
         });
       }
+      if (L.hasInnerFrame) {
+        const inMat = `अंदरूनी फ़्रेम (${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)}${u})`;
+        parts.push({ name: 'अंदरूनी फ़्रेम खड़ी', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameVertLen), qty: 2, edges: '', material: inMat, doorRole: 'chaukhat' });
+        parts.push({ name: 'अंदरूनी फ़्रेम ऊपर', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameTopLen), qty: 1, edges: '', material: inMat, doorRole: 'chaukhat' });
+        if (L.frameSides === 4) {
+          parts.push({ name: 'अंदरूनी फ़्रेम नीचे', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameTopLen), qty: 1, edges: '', material: inMat, doorRole: 'chaukhat' });
+        }
+      }
+      if (L.hasStopper) {
+        const stopW = cdFromCm(1.8);
+        const stopMat = `स्टॉपर / पटाम पट्टी (${cdRoundUnit(stopW)}×${cdRoundUnit(cdFromCm(1.2))}${u})`;
+        parts.push({ name: 'स्टॉपर / पटाम खड़ी', width: cdRoundUnit(stopW), length: cdRoundUnit(L.pataamH), qty: 2, edges: '', material: stopMat, doorRole: 'chaukhat' });
+        parts.push({ name: 'स्टॉपर / पटाम ऊपर', width: cdRoundUnit(stopW), length: cdRoundUnit(L.pataamW), qty: 1, edges: '', material: stopMat, doorRole: 'chaukhat' });
+      }
+      if (L.hasArchitrave > 0) {
+        const archW = cdFromCm(6.5);
+        const archMat = `आर्किट्रेव ट्रिम (${cdRoundUnit(archW)}${u})`;
+        parts.push({ name: 'आर्किट्रेव खड़ी', width: cdRoundUnit(archW), length: cdRoundUnit(L.H + archW), qty: 2 * L.hasArchitrave, edges: 'L1', material: archMat, doorRole: 'chaukhat' });
+        parts.push({ name: 'आर्किट्रेव ऊपर', width: cdRoundUnit(archW), length: cdRoundUnit(L.W + 2 * archW), qty: 1 * L.hasArchitrave, edges: 'L1', material: archMat, doorRole: 'chaukhat' });
+      }
     }
-
-    if (L.lockBlock && L.lockBlockW > 0.5 && L.lockBlockH > 1) {
-      parts.push({
-        name: 'LB',
-        width: cdRoundUnit(L.lockBlockW),
-        length: cdRoundUnit(L.lockBlockH),
-        qty: nLeaves,
-        edges: '',
-        material: coreMat,
-        doorRole: 'core'
-      });
-    }
-  }
-
-  if (L.faceFinish === 'separate') {
-    parts.push({ name: 'दरवाज़ा फ़ेस फ़िनिश (बाहर)', width: cdRoundUnit(L.leafW), length: cdRoundUnit(L.leafH), qty: nLeaves, edges: '', material: 'बाहरी सनमाइका / विनियर', doorRole: 'finish' });
-    parts.push({ name: 'दरवाज़ा फ़ेस फ़िनिश (अंदर)', width: cdRoundUnit(L.leafW), length: cdRoundUnit(L.leafH), qty: nLeaves, edges: '', material: 'अंदरूनी सनमाइका / विनियर', doorRole: 'finish' });
-  } else if (L.faceFinish === 'same') {
-    parts.push({ name: 'दरवाज़ा फ़ेस फ़िनिश (दोनों तरफ़)', width: cdRoundUnit(L.leafW), length: cdRoundUnit(L.leafH), qty: 2 * nLeaves, edges: '', material: 'सनमाइका / विनियर', doorRole: 'finish' });
-  }
-
-  if (L.hasJali) {
-    const jStile = cdFromCm(7.5);
-    const jRailLen = Math.max(cdFromCm(5), L.leafW - 2 * jStile);
-    const jThick = cdFromCm(3.2);
-    const jMat = `जाली पल्ला लकड़ी (${cdRoundUnit(jThick)}${u} मोटी)`;
-    parts.push({ name: 'जाली पल्ला — खड़ी स्टाईल (L/R)', width: cdRoundUnit(jStile), length: cdRoundUnit(L.leafH), qty: 2 * nLeaves, edges: '', material: jMat, doorRole: 'jali' });
-    parts.push({ name: 'जाली पल्ला — ऊपर/नीचे/बीच रेल', width: cdRoundUnit(jStile), length: cdRoundUnit(jRailLen), qty: 3 * nLeaves, edges: '', material: jMat, doorRole: 'jali' });
-    parts.push({ name: 'SS मच्छर जाली मेष (Wire Mesh)', width: cdRoundUnit(Math.max(cdFromCm(5), L.leafW - jStile)), length: cdRoundUnit(Math.max(cdFromCm(10), L.leafH - 2 * jStile)), qty: nLeaves, edges: '', material: 'SS जाली रोल', doorRole: 'jali' });
+    _pushDoorMain(L, '', 1);
   }
 
   return parts;
@@ -15587,6 +15963,7 @@ window.cdGenerate = function() {
     cfg.backMatName = backMatName;
     cfg.doorMatName = customDoorMat || mainMatName;
   } else if (tplObj.isAdvanceMode) {
+    if (typeof window.cdRenderDoorFrameExtraList === 'function') window.cdRenderDoorFrameExtraList([], window.currentUnit || 'cm');
     const advMethod = document.getElementById('cdAdvMethod').value || 'sideOut';
     const jInfo = cdResolveJoinery(advMethod);
     const advDoorMatSel = document.getElementById('cdAdvDoorMaterial').value;
@@ -21553,6 +21930,11 @@ window.cdSendToLayout = function() {
   const resolvePartMatId = (part) => {
     if (!part) return defaultMatId;
     if (part.doorRole === 'core') {
+      if (part.coreMaterialId) {
+        const latestMats = (typeof window.getMaterialsList === 'function') ? window.getMaterialsList() : allMats;
+        const pickedCore = latestMats.find(m => m && m.id === part.coreMaterialId);
+        if (pickedCore) return pickedCore.id;
+      }
       return ensureFrameBlockboardId();
     }
     if (part.doorRole === 'sheet') {
@@ -28226,6 +28608,7 @@ function loadProjectByName(projectName) {
             clearMaterialForm();
             renderMaterialList();
             populateMaterialDropdowns();
+            if (typeof window.cdPopulateHdhMrMaterialOptions === 'function') window.cdPopulateHdhMrMaterialOptions();
             autoSaveData();
             saveStateToHistory();
         }
@@ -28316,6 +28699,7 @@ function loadProjectByName(projectName) {
                 
                 renderMaterialList();
                 populateMaterialDropdowns();
+                if (typeof window.cdPopulateHdhMrMaterialOptions === 'function') window.cdPopulateHdhMrMaterialOptions();
                 renderPiecesTable();
                 autoSaveData();
                 saveStateToHistory();
@@ -38813,7 +39197,47 @@ function registerPWA(){
     ['चारों ओर वुड पट्टी:', '4-Side Wood Patti:'],
     ['वुड पट्टी', 'Wood Patti'],
     ['📐 पीस का आकार (Shape) दिखाएँ ▾', '📐 Show Piece Shape ▾'],
-    ['📐 पीस का आकार (Shape) छुपाएँ ▴', '📐 Hide Piece Shape ▴']
+    ['📐 पीस का आकार (Shape) छुपाएँ ▴', '📐 Hide Piece Shape ▴'],
+    ['⚙️ अंदर के साइज व सेटिंग्स दिखाएँ ▾', '⚙️ Show Inner Sizes & Settings ▾'],
+    ['⚙️ अंदर के साइज व सेटिंग्स छुपाएँ ▴', '⚙️ Hide Inner Sizes & Settings ▴'],
+    ['🪵 फ़्रेम व चपटी की अलग लिस्ट दिखाएँ ▾', '🪵 Show Separate Frame & Chapti List ▾'],
+    ['🪵 फ़्रेम व चपटी की अलग लिस्ट छुपाएँ ▴', '🪵 Hide Separate Frame & Chapti List ▴'],
+    ['बाहरी फ़्रेम + अंदर का 45° फ़्रेम + डोर चपटी (मुख्य शीट लिस्ट से अलग)', 'Outer Frame + Inner 45° Frame + Door Chapti (Separate from Main Sheet List)'],
+    ['📋 फ़्रेम व चपटी लिस्ट कॉपी करें', '📋 Copy Frame & Chapti List'],
+    ['📋 फ़्रेम व चपटी लिस्ट कॉपी हो गई!', '📋 Frame & Chapti list copied!'],
+    ['बाहरी फ़्रेम ऊपर (पूरा)', 'Outer Frame Top (Full)'],
+    ['बाहरी फ़्रेम साइड', 'Outer Frame Side'],
+    ['बाहरी फ़्रेम नीचे', 'Outer Frame Bottom'],
+    ['अंदर का ऊपर वाला (45° कलम)', 'Inner Frame Top (45° Miter)'],
+    ['अंदर का साइड फ़्रेम (45° कलम)', 'Inner Frame Side (45° Miter)'],
+    ['अंदर का नीचे वाला (45° कलम)', 'Inner Frame Bottom (45° Miter)'],
+    ['1 डोर की 3 चपटी (सीधी गिनती)', '3 Chapti per Door (Flat Count)'],
+    ['डोर चपटी', 'Door Chapti'],
+    ['फ़्रेम गहराई — D', 'Frame Depth — D'],
+    ['पल्ले से निकला बाहरी चौखट:', 'Calculated Outer Frame:'],
+    ['चौखट से निकला दरवाज़ा पल्ला:', 'Calculated Door Leaf:'],
+    ['दरवाज़ा नाम', 'Door Name'],
+    ['संख्या (Qty)', 'Quantity (Qty)'],
+    ['जैसे: D1 / बेडरूम', 'e.g.: D1 / Bedroom'],
+    ['➕ दरवाज़ा जोड़ें', '➕ Add Door'],
+    ['✅ दरवाज़ा लिस्ट में जुड़ गया!', '✅ Door added to list!'],
+    ['जोड़े गए दरवाज़े — कुल:', 'Added Doors — Total:'],
+    ['🗑 सब हटाएँ', '🗑 Clear All'],
+    ['सेव शीट मटेरियल', 'Saved Sheet Material'],
+    ['डिफ़ॉल्ट HDHMR', 'Default HDHMR'],
+    ['जॉइंट पीस', 'Joint Piece'],
+    ['डोर शीट (जॉइंट पीस)', 'Door Sheet (Joint Piece)'],
+    ['डोर शीट (मेन)', 'Door Sheet (Main)'],
+    ['डोर कोर बोर्ड (जॉइंट पीस)', 'Door Core Board (Joint Piece)'],
+    ['डोर कोर बोर्ड (मेन)', 'Door Core Board (Main)'],
+    ['से बड़ी शीट →', 'sheet exceeded →'],
+    ['2-साइड डोर शीट मटेरियल (डिफ़ॉल्ट 9mm)', '2-Side Door Sheet Material (Default 9mm)'],
+    ['अंदर का फ़्रेम मटेरियल (डिफ़ॉल्ट ब्लॉकबोर्ड)', 'Internal Frame Material (Default Blockboard)'],
+    ['डिफ़ॉल्ट 9mm HDHMR', 'Default 9mm HDHMR'],
+    ['डिफ़ॉल्ट 18mm ब्लॉकबोर्ड', 'Default 18mm Blockboard'],
+    ['से बड़ा अंदरूनी फ़्रेम (ब्लॉकबोर्ड) →', 'internal frame (Blockboard) exceeded →'],
+    ['केंदा (KB)', 'Kenda (KB)'],
+    ['केंदा (KB) चौड़ाई', 'Kenda (KB) Width']
   ];
 
   // Comprehensive single-word Devanagari -> English dictionary (covers variants)
@@ -39091,7 +39515,9 @@ function registerPWA(){
     'लौट': 'return', 'टाप': 'Top', 'चैनल': 'Channel',
     'फ़ोटो': 'Photo', 'लिपिंग': 'Lipping', 'बट': 'Butt', 'कलम': 'Miter',
     'आर्किट्रेव': 'Architrave', 'ट्रिम': 'Trim', 'फ़िनिश': 'Finish', 'संरचना': 'Structure',
-    'किसका': 'whose', 'आउटर': 'Outer', 'फ़्रेम': 'Frame', 'आपसी': 'mutual', 'निकला': 'calculated', 'इनर': 'Inner'
+    'किसका': 'whose', 'आउटर': 'Outer', 'फ़्रेम': 'Frame', 'आपसी': 'mutual', 'निकला': 'calculated', 'इनर': 'Inner',
+    'बेडरूम': 'Bedroom', 'जोड़े': 'Added', 'नाप': 'Size', 'संख्या': 'Qty',
+    'जॉइंट': 'Joint', 'मेन': 'Main', 'बड़ी': 'larger', 'सेव': 'Saved'
   };
 
   // Precompile phrase list (sorted longest first) with Devanagari word-boundary protection
