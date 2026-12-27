@@ -1258,6 +1258,10 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             </select>
           </div>
         </div>
+        <div class="cd-grid cd-2" style="margin-top:8px; margin-bottom:0;">
+          <div><label class="cd-label"><span class="cd-sn">1.7d</span>आगे से शेल्फ़ छोटा (<span class="cd-unit-inline">cm</span>)</label><input type="number" id="cdShelfFrontSetback" class="cd-input" value="" placeholder="0" step="0.1" min="0"></div>
+          <div style="display:flex; align-items:flex-end; font-size:.74em; color:#475569; padding-bottom:6px;">💡 शेल्फ़ आगे से कितनी अंदर/छोटी रहे</div>
+        </div>
         <div id="cdSingleRadiusWrap" style="display:none; margin-top:10px; padding:10px; background:#fffbeb; border:1px solid #f59e0b; border-radius:8px;">
           <div style="font-size:.82em; font-weight:700; color:#92400e; margin-bottom:8px;">🔴 कैप्सूल / रेडियस बुफ़े व अंदरूनी दराज़ सेटिंग्स (Curved Ends &amp; Inner Drawer)</div>
           <div class="cd-grid cd-3">
@@ -1483,6 +1487,21 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             </select>
           </div>
         </div>
+        <div class="cd-grid cd-2" style="margin-top:6px;margin-bottom:0;background:#f0fdfa;border:1px solid #5eead4;border-radius:8px;padding:7px 8px;">
+          <div><label class="cd-label" style="color:#0f766e;"><span class="cd-sn">3.16a</span>माथा ग्रेन (ऊपर-नीचे दराज़)</label>
+            <select id="cdDrawerFrontGrain" class="cd-select">
+              <option value="vertical" selected>खड़ा ग्रेन (Vertical - डिफ़ॉल्ट)</option>
+              <option value="horizontal">आड़ा ग्रेन (Horizontal)</option>
+              <option value="free">फ्री (बिना ग्रेन / रोटेट)</option>
+            </select>
+          </div>
+          <div><label class="cd-label" style="color:#0f766e;"><span class="cd-sn">3.16b</span>माथा सेट (1 शीट पीस से)</label>
+            <select id="cdDrawerFrontSet" class="cd-select">
+              <option value="0" selected>अलग-अलग काटें</option>
+              <option value="1">हाँ — एक ही सेट में (ग्रेन मैच)</option>
+            </select>
+          </div>
+        </div>
         <div id="cdSingleDrawOvWrap" class="cd-ov-wrap" style="display:none;">
           <div class="cd-ov-head">
             <span class="cd-ov-title">📐 दराज़ व माथा के ऑटो-माप (बॉक्स अनुसार — चाहें तो बदलें)</span>
@@ -1626,10 +1645,11 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             </select>
           </div>
         </div>
-        <div class="cd-grid" style="margin-top:10px; margin-bottom:0;">
+        <div class="cd-grid cd-2" style="margin-top:10px; margin-bottom:0;">
           <div><label class="cd-label"><span class="cd-sn">1.8</span>आगे की सेटबैक</label><input type="number" id="cdAdvFs" class="cd-input" value="1.8" placeholder="0" step="0.1" min="0"></div>
-          <div style="display:flex; align-items:flex-end; font-size:.76em; color:#475569; padding-bottom:6px;">💡 आगे से शेल्फ व दराज़ कितने अंदर रहें (डिफ़ॉल्ट 1.8cm)</div>
+          <div><label class="cd-label"><span class="cd-sn">1.9</span>आगे से शेल्फ़ छोटा (<span class="cd-unit-inline">cm</span>)</label><input type="number" id="cdAdvShelfFrontSetback" class="cd-input" value="" placeholder="0" step="0.1" min="0"></div>
         </div>
+        <div style="font-size:.75em; color:#475569; margin-top:4px;">💡 1.8 = शेल्फ़ व दराज़ दोनों की सेटबैक • 1.9 = सिर्फ़ शेल्फ़ आगे से कितनी और छोटी रहे</div>
       </div>
 
       <div class="cd-opt-cat" style="background:#f0fdfa; border-color:#0f766e;">
@@ -1822,6 +1842,21 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
               <option value="back" selected>बैक प्लाई (Back Ply)</option>
               <option value="main">मेन बोर्ड (Main Board)</option>
               <option value="separate">अलग तलिया शीट (मोटाई अनुसार)</option>
+            </select>
+          </div>
+        </div>
+        <div class="cd-grid cd-2" style="margin-top:6px;margin-bottom:0;background:#f0fdfa;border:1px solid #5eead4;border-radius:8px;padding:7px 8px;">
+          <div><label class="cd-label" style="color:#0f766e;"><span class="cd-sn">3.16a</span>माथा ग्रेन (ऊपर-नीचे दराज़)</label>
+            <select id="cdAdvDrawerFrontGrain" class="cd-select">
+              <option value="vertical" selected>खड़ा ग्रेन (Vertical - डिफ़ॉल्ट)</option>
+              <option value="horizontal">आड़ा ग्रेन (Horizontal)</option>
+              <option value="free">फ्री (बिना ग्रेन / रोटेट)</option>
+            </select>
+          </div>
+          <div><label class="cd-label" style="color:#0f766e;"><span class="cd-sn">3.16b</span>माथा सेट (1 शीट पीस से)</label>
+            <select id="cdAdvDrawerFrontSet" class="cd-select">
+              <option value="0" selected>अलग-अलग काटें</option>
+              <option value="1">हाँ — एक ही सेट में (ग्रेन मैच)</option>
             </select>
           </div>
         </div>
@@ -2171,11 +2206,18 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
         </div>
         <div class="cd-grid cd-4" style="margin-bottom:8px;">
           <div>
-            <label class="cd-label"><span class="cd-sn">1.1</span>चौड़ाई — W (<span class="cd-unit-inline">cm</span>)</label>
+            <label class="cd-label"><span class="cd-sn">1.0</span>नाप किसका दे रहे हैं?</label>
+            <select id="cdDoorInputMode" class="cd-select" onchange="cdOnDoorInputChange()">
+              <option value="outer">बाहरी चौखट साइज (Door Frame)</option>
+              <option value="door">दरवाज़ा पल्ला साइज (Door Leaf)</option>
+            </select>
+          </div>
+          <div>
+            <label class="cd-label"><span class="cd-sn">1.1</span><span id="cdDoorWLbl">बाहरी चौड़ाई — W</span> (<span class="cd-unit-inline">cm</span>)</label>
             <input type="number" id="cdDoorW" class="cd-input" value="100" step="0.1" min="20" oninput="cdOnDoorInputChange()">
           </div>
           <div>
-            <label class="cd-label"><span class="cd-sn">1.2</span>ऊँचाई — H (<span class="cd-unit-inline">cm</span>)</label>
+            <label class="cd-label"><span class="cd-sn">1.2</span><span id="cdDoorHLbl">बाहरी ऊँचाई — H</span> (<span class="cd-unit-inline">cm</span>)</label>
             <input type="number" id="cdDoorH" class="cd-input" value="210" step="0.1" min="40" oninput="cdOnDoorInputChange()">
           </div>
           <div>
@@ -2200,42 +2242,61 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             </div>
           </div>
         </div>
-        <div id="cdDoorFrameDimsWrap" class="cd-grid cd-4" style="margin-bottom:0;">
+        <div id="cdDoorFrameDimsWrap" class="cd-grid cd-4" style="margin-bottom:8px;">
           <div>
-            <label class="cd-label"><span class="cd-sn">1.5</span>चौखट फ्रंट मोटाई (<span class="cd-unit-inline">cm</span>)</label>
-            <input type="number" id="cdDoorFrameFace" class="cd-input" value="6.5" step="0.1" min="2" oninput="cdOnDoorInputChange()">
+            <label class="cd-label"><span class="cd-sn">1.5</span>मेन आउटर फ़्रेम मोटाई (<span class="cd-unit-inline">cm</span>)</label>
+            <input type="number" id="cdDoorFrameFace" class="cd-input" value="2" step="0.1" min="1" oninput="cdOnDoorInputChange()">
           </div>
           <div>
-            <label class="cd-label"><span class="cd-sn">1.6</span>चौखट गहराई / दीवार (<span class="cd-unit-inline">cm</span>)</label>
+            <label class="cd-label"><span class="cd-sn">1.6</span>मेन फ़्रेम गहराई / दीवार (<span class="cd-unit-inline">cm</span>)</label>
             <input type="number" id="cdDoorFrameDepth" class="cd-input" value="10" step="0.1" min="4" oninput="cdOnDoorInputChange()">
           </div>
           <div>
-            <label class="cd-label"><span class="cd-sn">1.7</span>पताम गहराई — Rebate (<span class="cd-unit-inline">cm</span>)</label>
+            <label class="cd-label"><span class="cd-sn">1.7</span>अंदरूनी फ़्रेम मोटाई (<span class="cd-unit-inline">cm</span>)</label>
+            <input type="number" id="cdDoorInnerFrameThick" class="cd-input" value="2.5" step="0.1" min="0" oninput="cdOnDoorInputChange()">
+          </div>
+          <div>
+            <label class="cd-label"><span class="cd-sn">1.8</span>अंदरूनी फ़्रेम गहराई (<span class="cd-unit-inline">cm</span>)</label>
+            <input type="number" id="cdDoorInnerFrameDepth" class="cd-input" value="4.5" step="0.1" min="0" oninput="cdOnDoorInputChange()">
+          </div>
+          <div>
+            <label class="cd-label"><span class="cd-sn">1.9</span>पताम गहराई — Rebate (<span class="cd-unit-inline">cm</span>)</label>
             <input type="number" id="cdDoorRebate" class="cd-input" value="1.2" step="0.1" min="0" oninput="cdOnDoorInputChange()">
           </div>
           <div>
-            <label class="cd-label"><span class="cd-sn">1.8</span>जाली दरवाज़ा (Dual Rebate)</label>
+            <label class="cd-label"><span class="cd-sn">1.10</span>जाली दरवाज़ा (Dual Rebate)</label>
             <select id="cdDoorHasJali" class="cd-select" onchange="cdOnDoorInputChange()">
               <option value="0">नहीं (सिर्फ मेन डोर)</option>
               <option value="1">हाँ — साथ में जाली पल्ला भी</option>
             </select>
           </div>
+          <div>
+            <label class="cd-label"><span class="cd-sn">1.11</span>पल्ले की शीट मटेरियल</label>
+            <select id="cdDoorSheetMatType" class="cd-select" onchange="cdOnDoorInputChange()">
+              <option value="HDHMR">HDHMR</option>
+              <option value="MDF">MDF</option>
+              <option value="प्लाई">प्लायवुड (Ply)</option>
+            </select>
+          </div>
+        </div>
+        <div id="cdDoorCalcBridgeBox" style="background:#f0fdfa;border:1.5px solid #2dd4bf;border-radius:8px;padding:7px 10px;font-size:0.8em;color:#0f172a;line-height:1.45;">
+          🔄 बाहरी चौखट व दरवाज़ा पल्ला का आपसी नाप यहाँ दिखेगा...
         </div>
       </div>
 
       <div class="cd-opt-cat">
         <div class="cd-opt-cat-head">
           <span>2. चौखट और दरवाज़े के बीच गैप (Clearance Gaps)</span>
-          <span style="font-size:0.8em;color:#0f766e;font-weight:700;">डिफ़ॉल्ट: 3mm ऊपर/साइड • 1cm नीचे</span>
+          <span style="font-size:0.8em;color:#0f766e;font-weight:700;">डिफ़ॉल्ट: 5mm साइड (2.5+2.5) • 1.2cm ऊपर+नीचे</span>
         </div>
         <div class="cd-grid cd-4" style="margin-bottom:0;">
           <div>
             <label class="cd-label"><span class="cd-sn">2.1</span>ऊपर का गैप (mm)</label>
-            <input type="number" id="cdDoorTopGapMm" class="cd-input" value="3" step="0.5" min="0" oninput="cdOnDoorInputChange()">
+            <input type="number" id="cdDoorTopGapMm" class="cd-input" value="2" step="0.5" min="0" oninput="cdOnDoorInputChange()">
           </div>
           <div>
             <label class="cd-label"><span class="cd-sn">2.2</span>बायाँ + दायाँ प्रत्येक साइड (mm)</label>
-            <input type="number" id="cdDoorSideGapMm" class="cd-input" value="3" step="0.5" min="0" oninput="cdOnDoorInputChange()">
+            <input type="number" id="cdDoorSideGapMm" class="cd-input" value="2.5" step="0.5" min="0" oninput="cdOnDoorInputChange()">
           </div>
           <div>
             <label class="cd-label"><span class="cd-sn">2.3</span>नीचे फर्श गैप (<span class="cd-unit-inline">cm</span>)</label>
@@ -2303,6 +2364,51 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
               <select id="cdDoorLockBlock" class="cd-select" style="flex:1;" onchange="cdOnDoorInputChange()">
                 <option value="1">🔒 लॉक ब्लॉक हाँ</option>
                 <option value="0">लॉक ब्लॉक नहीं</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="cd-grid cd-4" style="margin-bottom:8px;">
+          <div>
+            <label class="cd-label"><span class="cd-sn">3.9</span>पल्ला कोर प्रकार</label>
+            <select id="cdDoorCoreType" class="cd-select" onchange="cdOnDoorInputChange()">
+              <option value="battenFrame">फ्रेम बत्तन / फ्लश (12/8cm)</option>
+              <option value="solidBoard">ठोस बोर्ड / HDHMR (फ़ोटो अनुसार)</option>
+            </select>
+          </div>
+          <div>
+            <label class="cd-label"><span class="cd-sn">3.10</span>चपटी / लिपिंग जॉइंट</label>
+            <select id="cdDoorChaptiJoint" class="cd-select" onchange="cdOnDoorInputChange()">
+              <option value="butt">सीधा बट (Butt)</option>
+              <option value="miter">कलम 45° (Miter — फ़ोटो अनुसार)</option>
+            </select>
+          </div>
+          <div>
+            <label class="cd-label"><span class="cd-sn">3.11</span>स्टॉपर व आर्किट्रेव पट्टी</label>
+            <div style="display:flex;gap:5px;">
+              <select id="cdDoorHasStopper" class="cd-select" style="flex:1;" onchange="cdOnDoorInputChange()">
+                <option value="0">स्टॉपर नहीं</option>
+                <option value="1">स्टॉपर 3 पट्टी</option>
+              </select>
+              <select id="cdDoorHasArchitrave" class="cd-select" style="flex:1;" onchange="cdOnDoorInputChange()">
+                <option value="0">ट्रिम नहीं</option>
+                <option value="1">ट्रिम 1 साइड</option>
+                <option value="2">ट्रिम 2 साइड</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="cd-label"><span class="cd-sn">3.12</span>कब्ज़े व फ़ेस फ़िनिश</label>
+            <div style="display:flex;gap:5px;">
+              <select id="cdDoorHingeCount" class="cd-select" style="flex:1;" onchange="cdOnDoorInputChange()">
+                <option value="auto">ऑटो कब्ज़े</option>
+                <option value="4">4 कब्ज़े</option>
+                <option value="3">3 कब्ज़े</option>
+              </select>
+              <select id="cdDoorFaceFinish" class="cd-select" style="flex:1;" onchange="cdOnDoorInputChange()">
+                <option value="none">बिना फ़िनिश</option>
+                <option value="same">समान दोनों</option>
+                <option value="separate">अंदर+बाहर अलग</option>
               </select>
             </div>
           </div>
@@ -2410,6 +2516,10 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
     </div>
 
     <div id="cdFreeBoxSection" style="display:none;">
+      <div id="cdFbReturnPrevBanner" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:8px; padding:8px 10px; margin-bottom:8px;">
+        <span style="font-size:0.8em; font-weight:700; color:#1e40af;">ℹ️ फ्री एडिट टूल चालू है — पुरानी सेटिंग (2. जॉइनरी, 3. दराज़) वापस खोलें:</span>
+        <button type="button" class="cd-btn" style="padding:5px 12px; font-size:0.8em; background:#1d4ed8; color:#fff;" onclick="cdReturnFromFreeBoxToPrev()">← पुरानी सेटिंग (2, 3) पर वापस जाएँ</button>
+      </div>
       <div class="cd-opt-cat" style="background:#f8fafc; border-color:#0f766e;">
         <div class="cd-opt-cat-head" style="background:#ccfbf1; color:#0f766e; border-left-color:#0f766e;">
           <span>1. बाहरी अलमारी का साइज़ (<span class="cd-unit-inline">cm</span>)</span>
@@ -2842,6 +2952,10 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
             <div id="cdFbModEditBar" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; background:#ecfdf5; border:1px solid #5eead4; border-radius:7px; padding:4px 8px; margin-bottom:6px;">
               <span id="cdFbModEditLabel" style="font-size:0.76em; font-weight:800; color:#0f766e;">✏️ मॉड्यूल फ्री एडिट</span>
               <button type="button" class="cd-fb-quick-pill" style="background:#0f766e; border-color:#0f766e; color:#fff; padding:3px 9px; font-size:0.74em; font-weight:700;" onclick="cdExitModuleFreeBoxEdit()">✅ पूरा रूम देखें</button>
+            </div>
+            <div id="cdFbPrevTplBar" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; background:#eff6ff; border:1px solid #93c5fd; border-radius:7px; padding:4px 8px; margin-bottom:6px;">
+              <span style="font-size:0.74em; font-weight:700; color:#1e40af;">⚙️ पुरानी सेटिंग (2, 3) में लौटें</span>
+              <button type="button" class="cd-fb-quick-pill" style="background:#1d4ed8; border-color:#1d4ed8; color:#fff; padding:3px 9px; font-size:0.74em; font-weight:700;" onclick="cdReturnFromFreeBoxToPrev()">← पुरानी सेटिंग (2, 3) पर वापस जाएँ</button>
             </div>
             <div class="cd-fb-sel-info">
               <span style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; flex:1 1 200px;">
@@ -3435,6 +3549,7 @@ body.cd-3d-fs-lock, body.cd-3d-fs-lock .cd-modal { overflow:hidden !important; }
               <th class="cd-col-q">संख्या</th>
               <th style="width:52px; text-align:center;">एज टेप</th>
               <th style="width:68px; text-align:center;" title="T = बाहर / साइड-1, B = अंदर / साइड-2">सनमाइका T/B</th>
+              <th style="width:54px; text-align:center;" title="ग्रेन हटाकर शीट पर फ्री रोटेट करें">रोटेट</th>
               <th style="width:28px;"></th>
             </tr>
           </thead>
@@ -4212,6 +4327,7 @@ const CD_TEMPLATES = {
   doorDoublePair:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_DOUBLE, name:'डबल पल्ला (जोड़ी) + चौखट', defaults:{W:150,H:210,frameMode:'3',frameFace:7.5,frameDepth:10,rebate:1.2,leafCount:2,doorSwing:'left',hasJali:0,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1}},
   doorWithJali:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_JALI, name:'डबल पताम चौखट (मेन + जाली)', defaults:{W:100,H:210,frameMode:'3',frameFace:7.5,frameDepth:14,rebate:1.2,leafCount:1,doorSwing:'left',hasJali:1,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1}},
   doorPallaOnly:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_PALLA, name:'केवल दरवाज़ा पल्ला (चपटी+फ्रेम)', defaults:{W:90,H:205,frameMode:'0',frameFace:6.5,frameDepth:10,rebate:1.2,leafCount:1,doorSwing:'left',hasJali:0,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1}},
+  doorSolidHdhMr:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_FLUSH_FRAME, name:'HDHMR बोर्ड डोर + चौखट (45° कलम)', defaults:{W:100,H:210,inputMode:'outer',frameMode:'3',frameFace:2,frameDepth:10,innerFrameThick:2.5,innerFrameDepth:4.5,rebate:0,leafCount:1,doorSwing:'right',hasJali:0,topGapMm:2,sideGapMm:2.5,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:6,sheetMatType:'HDHMR',sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'horiz',lockBlock:1,coreType:'battenFrame',chaptiJoint:'miter',hasStopper:0,hasArchitrave:1,hingeCount:4,faceFinish:'separate'}},
   doorDesignerPanel:{cat:'doorGroup', isDoorMode:true, icon:SVG_DOOR_GLASS, name:'डिज़ाइनर ग्लास / फ्लूटेड पल्ला', defaults:{W:100,H:215,frameMode:'3',frameFace:6.5,frameDepth:10,rebate:1.2,leafCount:1,doorSwing:'left',hasJali:0,topGapMm:3,sideGapMm:3,centerGapMm:3,botGapCm:1,doorThickCm:4.2,chaptiW:2,sheetMm:9,sheetFit:'insideChapti',sidePattiW:12,midPattiW:8,freeGap:20,battenStyle:'grid',lockBlock:1}},
   chest:{cat:'drawerGroup', icon:SVG_CHEST, name:'दराज़-भरी (4 चेस्ट)',defaults:{W:90,H:120,D:50,T:1.8,doors:0,compartments:1,shelves:0,drawers:4,drawerH:25,back:1,joinery:'sideOut',skirt:10,skirtType:'integrated'}},
   miniDrawerTaper:{cat:'drawerGroup', isMiniDrawerTpl:true, icon:SVG_MINI_TAPER, name:'28A. टेपर (अंदर पट्टी)', defaults:{W:225,H:42,D:55,T:1.8,doors:0,compartments:3,shelves:0,drawers:1,drawerH:28.4,back:1,backMode:'glue',joinery:'miniDrawerTaper',topRailsMainTop:true,skirt:10,skirtType:'integrated',drawerFrontStyle:'overlay',drawerCover:'full',drawerTopCover:'insideTop',drawerHandleType:'taper',drawerHandlePos:'top',drawerPattiSideMode:'inside'}},
@@ -4314,7 +4430,10 @@ function cdReadScopeDrawerCfg(scope, modIdx) {
       drawerBotT: m.drawerBotT || 'auto',
       drawerBotMount: m.drawerBotMount || 'groove',
       drawerBotMat: m.drawerBotMat || 'back',
+      drawerFrontGrain: m.drawerFrontGrain || 'vertical',
+      drawerFrontSet: String(m.drawerFrontSet || '0'),
       frontSetback: parseFloat(m.frontSetback) || 0,
+      shelfFrontSetback: parseFloat(m.shelfFrontSetback) || 0,
       hangerRod: parseInt(m.hangerRod) || 0,
       hangerFloorH: (m.hangerFloorH !== undefined && m.hangerFloorH !== '') ? (parseFloat(m.hangerFloorH) || 0) : cdRoundUnit(cdFromCm(190)),
       hangerTopShelf: (m.hangerTopShelf !== undefined && m.hangerTopShelf !== '') ? (parseInt(m.hangerTopShelf) ? 1 : 0) : 1,
@@ -4357,7 +4476,10 @@ function cdReadScopeDrawerCfg(scope, modIdx) {
       drawerBotT: g('cdAdvDrawerBotT', 'auto'),
       drawerBotMount: g('cdAdvDrawerBotMount', 'groove'),
       drawerBotMat: g('cdAdvDrawerBotMat', 'back'),
+      drawerFrontGrain: g('cdAdvDrawerFrontGrain', 'vertical'),
+      drawerFrontSet: g('cdAdvDrawerFrontSet', '0'),
       frontSetback: parseFloat(g('cdAdvFs', '0')) || 0,
+      shelfFrontSetback: parseFloat(g('cdAdvShelfFrontSetback', '0')) || 0,
       back: String(g('cdAdvBack', '1')) === '1', backT: parseFloat(g('cdAdvBackT', '0.6')) || 0.6, backMode: g('cdAdvBackMode', 'glue'),
       joinery: g('cdAdvMethod', 'sideOut'),
       customCorners: [0,1,2,3].map(i => parseInt(g('cdAdvC' + i, '1'))),
@@ -4393,6 +4515,9 @@ function cdReadScopeDrawerCfg(scope, modIdx) {
     drawerBotT: g('cdDrawerBotT', 'auto'),
     drawerBotMount: g('cdDrawerBotMount', 'groove'),
     drawerBotMat: g('cdDrawerBotMat', 'back'),
+    drawerFrontGrain: g('cdDrawerFrontGrain', 'vertical'),
+    drawerFrontSet: g('cdDrawerFrontSet', '0'),
+    shelfFrontSetback: parseFloat(g('cdShelfFrontSetback', '0')) || 0,
     frontSetback: 0,
     back: String(g('cdBack', '1')) === '1', backT: parseFloat(g('cdBackT', '0.6')) || 0.6, backMode: g('cdBackMode', 'glue'),
     joinery: g('cdJoinery', 'sideOut'),
@@ -4603,9 +4728,12 @@ function cdCalcAutoDrawerMetrics(cfgLike) {
   const pattiSharesTopRail = (drawersN === 1 && atTop && f === '19');
   const pattiIntrude = hasTopPatti ? (pattiSharesTopRail ? Math.max(0, effPattiW - T) : effPattiW) : 0;
   const pattiClearH = hasTopPatti ? Math.max(cdFromCm(4), dH - pattiIntrude - cdFromCm(3.5)) : sideH;
-  const calcSideH = hasTopPatti ? Math.min(sideH, pattiClearH) : sideH;
-  const effSideH = (parseFloat(ov.sideH) > 0) ? parseFloat(ov.sideH) : calcSideH;
-  const dBotT_auto = tb > 0 ? tb : cdFromCm(0.6);
+  const calcSideH = cdRound1Dec(hasTopPatti ? Math.min(sideH, pattiClearH) : sideH);
+  const effSideH = cdRound1Dec((parseFloat(ov.sideH) > 0) ? parseFloat(ov.sideH) : calcSideH);
+  const dBotTCmOv = (!c.drawerBotT || c.drawerBotT === 'auto')
+    ? (tb > 0 ? tb * cdUnitFactorToCm() : 0.6)
+    : Math.max(0.3, parseFloat(c.drawerBotT) || 0.6);
+  const dBotT_auto = cdFromCm(dBotTCmOv);
   const autoBackH = (chType === 'undermount') ? Math.max(cdFromCm(2), effSideH - cdFromCm(1.2) - dBotT_auto) : effSideH;
   const effBackW = (parseFloat(ov.backW) > 0) ? parseFloat(ov.backW) : backW;
   const calcPattiL = (pSideMode === 'outside') ? W : drawerSpaceW;
@@ -4613,7 +4741,7 @@ function cdCalcAutoDrawerMetrics(cfgLike) {
   return {
     frontH: cdRoundUnit(frontH),
     frontW: cdRoundUnit(frontW),
-    sideH: cdRoundUnit(calcSideH),
+    sideH: cdRound1Dec(calcSideH),
     sideD: cdRoundUnit(sideD),
     backH: cdRoundUnit(autoBackH),
     backW: cdRoundUnit(backW),
@@ -4863,6 +4991,9 @@ function cdApplySingleMiniJoinery(joineryKey) {
   if (document.getElementById('cdDrawerBotT')) document.getElementById('cdDrawerBotT').value = d.drawerBotT || 'auto';
   if (document.getElementById('cdDrawerBotMount')) document.getElementById('cdDrawerBotMount').value = d.drawerBotMount || 'groove';
   if (document.getElementById('cdDrawerBotMat')) document.getElementById('cdDrawerBotMat').value = d.drawerBotMat || 'back';
+  if (document.getElementById('cdDrawerFrontGrain')) document.getElementById('cdDrawerFrontGrain').value = d.drawerFrontGrain || 'vertical';
+  if (document.getElementById('cdDrawerFrontSet')) document.getElementById('cdDrawerFrontSet').value = String(d.drawerFrontSet || '0');
+  if (document.getElementById('cdShelfFrontSetback')) document.getElementById('cdShelfFrontSetback').value = d.shelfFrontSetback || '';
   if (document.getElementById('cdSingleRadius')) document.getElementById('cdSingleRadius').value = d.radiusEnd > 0 ? cdRoundUnit(cdFromCm(d.radiusEnd)) : cdRoundUnit(cdFromCm(30));
   if (document.getElementById('cdSingleRadiusSides')) document.getElementById('cdSingleRadiusSides').value = d.radiusSides || 'both';
   if (document.getElementById('cdSingleFluted')) document.getElementById('cdSingleFluted').value = d.fluted !== undefined ? String(d.fluted ? 1 : 0) : '1';
@@ -4919,6 +5050,9 @@ function cdApplyAdvMiniJoinery(joineryKey) {
   if (document.getElementById('cdAdvDrawerBotT')) document.getElementById('cdAdvDrawerBotT').value = d.drawerBotT || 'auto';
   if (document.getElementById('cdAdvDrawerBotMount')) document.getElementById('cdAdvDrawerBotMount').value = d.drawerBotMount || 'groove';
   if (document.getElementById('cdAdvDrawerBotMat')) document.getElementById('cdAdvDrawerBotMat').value = d.drawerBotMat || 'back';
+  if (document.getElementById('cdAdvDrawerFrontGrain')) document.getElementById('cdAdvDrawerFrontGrain').value = d.drawerFrontGrain || 'vertical';
+  if (document.getElementById('cdAdvDrawerFrontSet')) document.getElementById('cdAdvDrawerFrontSet').value = String(d.drawerFrontSet || '0');
+  if (document.getElementById('cdAdvShelfFrontSetback')) document.getElementById('cdAdvShelfFrontSetback').value = d.shelfFrontSetback || '';
   cdAdvDrawerOverrides = cdDefaultDrawerOverrides();
   const isRails = jDef && jDef.special === '19';
   if (document.getElementById('cdAdvTopRails')) document.getElementById('cdAdvTopRails').checked = !!isRails;
@@ -4966,6 +5100,9 @@ window.cdApplyModuleMiniTpl = function(idx, joineryKey, silent) {
   m.drawerBotT = d.drawerBotT || 'auto';
   m.drawerBotMount = d.drawerBotMount || 'groove';
   m.drawerBotMat = d.drawerBotMat || 'back';
+  m.drawerFrontGrain = d.drawerFrontGrain || 'vertical';
+  m.drawerFrontSet = String(d.drawerFrontSet || '0');
+  m.shelfFrontSetback = d.shelfFrontSetback || '';
   m.drawerOverrides = cdDefaultDrawerOverrides();
   m.back = String(d.back !== undefined ? d.back : 1);
   m.backMode = d.backMode || 'glue';
@@ -5729,6 +5866,10 @@ function cdRoundUnit(val) {
   const f = Math.pow(10, dec);
   return Math.round(val * f) / f;
 }
+function cdRound1Dec(val) {
+  const n = Number(val) || 0;
+  return Math.floor(n * 10 + 1e-6) / 10;
+}
 
 function cdNotify(msg, type) {
   const txt = (typeof window.cdTr === 'function') ? window.cdTr(msg) : msg;
@@ -6349,8 +6490,11 @@ window.cdSwitchAdvanceToModules = function() {
     drawerBotT: document.getElementById('cdAdvDrawerBotT')?.value || 'auto',
     drawerBotMount: document.getElementById('cdAdvDrawerBotMount')?.value || 'groove',
     drawerBotMat: document.getElementById('cdAdvDrawerBotMat')?.value || 'back',
+    drawerFrontGrain: document.getElementById('cdAdvDrawerFrontGrain')?.value || 'vertical',
+    drawerFrontSet: document.getElementById('cdAdvDrawerFrontSet')?.value || '0',
     drawerOverrides: cdNormOverrides(cdAdvDrawerOverrides),
     frontSetback: parseFloat(document.getElementById('cdAdvFs')?.value) || '',
+    shelfFrontSetback: parseFloat(document.getElementById('cdAdvShelfFrontSetback')?.value) || '',
     hangerRod: parseInt(document.getElementById('cdAdvHangerRod')?.value) || 0,
     back: String(document.getElementById('cdAdvBack')?.value || '1'),
     backT: String(document.getElementById('cdAdvBackT')?.value || '0.6'),
@@ -6508,9 +6652,12 @@ function cdMakeDefaultModule(idx) {
     drawerBotT: 'auto',
     drawerBotMount: 'groove',
     drawerBotMat: 'back',
+    drawerFrontGrain: 'vertical',
+    drawerFrontSet: '0',
     drawerOverrides: cdDefaultDrawerOverrides(),
     miniTpl: '',
     frontSetback: '',
+    shelfFrontSetback: '',
     hangerRod: 0,
     hangerFloorH: cdRoundUnit(cdFromCm(190)),
     hangerTopShelf: 1,
@@ -6743,7 +6890,7 @@ const CD_MOD_LAYOUT_COPY_KEYS = [
   'compartments', 'shelves', 'drawers', 'drawerH', 'drawerChannelType', 'drawerChannel',
   'drawerHingeMode', 'drawerPos', 'drawerLayout', 'drawerMidBotGap', 'drawerFrontStyle', 'drawerFrontClear',
   'drawerCover', 'drawerBottomGap', 'drawerTopCover', 'drawerTopGap', 'drawerHandleType',
-  'drawerHandlePos', 'drawerPattiSideMode', 'drawerBotT', 'drawerBotMount', 'drawerBotMat', 'drawerOverrides',
+  'drawerHandlePos', 'drawerPattiSideMode', 'drawerBotT', 'drawerBotMount', 'drawerBotMat', 'drawerFrontGrain', 'drawerFrontSet', 'shelfFrontSetback', 'drawerOverrides',
   'hangerRod', 'hangerFloorH', 'hangerTopShelf', 'hangerTopGap',
   'freeBoxTree', 'freeBoxIdSeq'
 ];
@@ -8209,10 +8356,11 @@ function cdRenderModulesUI() {
           </div>
           <div data-mod-hanger-hint="${idx}" style="font-size:0.74em; color:#1e40af; font-weight:600;"></div>
         </div>
-        <div class="cd-grid" style="margin-bottom:0;">
+        <div class="cd-grid cd-2" style="margin-bottom:0;">
           <div><label class="cd-label"><span class="cd-sn">1.8</span>आगे सेटबैक (${u})</label><input type="number" step="0.1" min="0" class="cd-input" data-mod="${idx}" data-field="frontSetback" value="${m.frontSetback > 0 ? m.frontSetback : ''}" placeholder="0"></div>
-          <div style="display:flex; align-items:flex-end; font-size:.75em; color:#475569; padding-bottom:6px;">💡 आगे से शेल्फ व दराज़ कितने अंदर रहें</div>
+          <div><label class="cd-label"><span class="cd-sn">1.9</span>आगे से शेल्फ़ छोटा (${u})</label><input type="number" step="0.1" min="0" class="cd-input" data-mod="${idx}" data-field="shelfFrontSetback" value="${m.shelfFrontSetback > 0 ? m.shelfFrontSetback : ''}" placeholder="0"></div>
         </div>
+        <div style="font-size:.73em; color:#475569; margin-top:3px;">💡 1.8 = शेल्फ़ व दराज़ सेटबैक • 1.9 = सिर्फ़ शेल्फ़ आगे से छोटी</div>
       </div>
 
       <div class="cd-opt-cat" style="background:#f0fdfa; border-color:#0f766e;">
@@ -8397,6 +8545,21 @@ function cdRenderModulesUI() {
               <option value="back" ${(m.drawerBotMat || 'back') === 'back' ? 'selected' : ''}>बैक प्लाई (Back Ply)</option>
               <option value="main" ${m.drawerBotMat === 'main' ? 'selected' : ''}>मेन बोर्ड (Main Board)</option>
               <option value="separate" ${m.drawerBotMat === 'separate' ? 'selected' : ''}>अलग तलिया शीट (मोटाई अनुसार)</option>
+            </select>
+          </div>
+        </div>
+        <div class="cd-grid cd-2" style="margin-top:6px;margin-bottom:0;background:#f0fdfa;border:1px solid #5eead4;border-radius:8px;padding:7px 8px;">
+          <div><label class="cd-label" style="color:#0f766e;"><span class="cd-sn">3.16a</span>माथा ग्रेन (ऊपर-नीचे दराज़)</label>
+            <select class="cd-select" data-mod="${idx}" data-field="drawerFrontGrain">
+              <option value="vertical" ${(m.drawerFrontGrain || 'vertical') === 'vertical' ? 'selected' : ''}>खड़ा ग्रेन (Vertical - डिफ़ॉल्ट)</option>
+              <option value="horizontal" ${m.drawerFrontGrain === 'horizontal' ? 'selected' : ''}>आड़ा ग्रेन (Horizontal)</option>
+              <option value="free" ${m.drawerFrontGrain === 'free' ? 'selected' : ''}>फ्री (बिना ग्रेन / रोटेट)</option>
+            </select>
+          </div>
+          <div><label class="cd-label" style="color:#0f766e;"><span class="cd-sn">3.16b</span>माथा सेट (1 शीट पीस से)</label>
+            <select class="cd-select" data-mod="${idx}" data-field="drawerFrontSet">
+              <option value="0" ${String(m.drawerFrontSet || '0') !== '1' ? 'selected' : ''}>अलग-अलग काटें</option>
+              <option value="1" ${String(m.drawerFrontSet || '0') === '1' ? 'selected' : ''}>हाँ — एक ही सेट में (ग्रेन मैच)</option>
             </select>
           </div>
         </div>
@@ -8647,7 +8810,7 @@ function cdRenderModulesUI() {
               : 'पूरी बैक पीछे चिपकेगी (सभी पीस पूरी गहराई D)';
           }
         }
-        if (['W','H','D','T','compartments','drawers','drawerH','drawerChannelType','drawerChannel','drawerHingeMode','drawerPos','drawerLayout','drawerMidBotGap','drawerFrontStyle','drawerFrontClear','drawerCover','drawerBottomGap','drawerTopCover','drawerTopGap','drawerHandleType','drawerHandlePos','drawerPattiSideMode','drawerBotT','drawerBotMount','drawerBotMat','frontSetback','back','backT','backMode','backOpenSides','backPatamLipMm','skirtH','skirtType','doorGap','doorPlacement','doorBottomGap','doorAlignMode','hangerRod','hangerFloorH','hangerTopShelf','hangerTopGap'].includes(f)) {
+        if (['W','H','D','T','compartments','drawers','drawerH','drawerChannelType','drawerChannel','drawerHingeMode','drawerPos','drawerLayout','drawerMidBotGap','drawerFrontStyle','drawerFrontClear','drawerCover','drawerBottomGap','drawerTopCover','drawerTopGap','drawerHandleType','drawerHandlePos','drawerPattiSideMode','drawerBotT','drawerBotMount','drawerBotMat','drawerFrontGrain','drawerFrontSet','frontSetback','shelfFrontSetback','back','backT','backMode','backOpenSides','backPatamLipMm','skirtH','skirtType','doorGap','doorPlacement','doorBottomGap','doorAlignMode','hangerRod','hangerFloorH','hangerTopShelf','hangerTopGap'].includes(f)) {
           cdSyncDrawerAutoUI('mod', idx);
         }
       };
@@ -8983,6 +9146,9 @@ function cdCaptureFullDesign(customName) {
       drawerBotT: val('cdDrawerBotT', 'auto'),
       drawerBotMount: val('cdDrawerBotMount', 'groove'),
       drawerBotMat: val('cdDrawerBotMat', 'back'),
+      drawerFrontGrain: val('cdDrawerFrontGrain', 'vertical'),
+      drawerFrontSet: val('cdDrawerFrontSet', '0'),
+      shelfFrontSetback: val('cdShelfFrontSetback', ''),
       drawerOverrides: cdNormOverrides(cdSingleDrawerOverrides),
       joinery: val('cdJoinery', 'sideOut'),
       c0: val('cdSingleC0', '1'), c1: val('cdSingleC1', '1'), c2: val('cdSingleC2', '1'), c3: val('cdSingleC3', '1'),
@@ -9004,7 +9170,7 @@ function cdCaptureFullDesign(customName) {
       topRails: chk('cdAdvTopRails'), mainTop: chk('cdAdvMainTop'), mainTopW: val('cdAdvMainTopW', ''),
       loftH: val('cdAdvLoftH', '40'), loftShared: val('cdAdvLoftShared', '1'), wing2W: val('cdAdvWing2W', '100'),
       W: val('cdAdvW', '120'), H: val('cdAdvH', '200'), D: val('cdAdvD', '60'), Tmm: val('cdAdvTmm', '18'),
-      fs: val('cdAdvFs', '1.8'), part: val('cdAdvPart', '0'), shelves: val('cdAdvShelves', '5'),
+      fs: val('cdAdvFs', '1.8'), shelfFrontSetback: val('cdAdvShelfFrontSetback', ''), part: val('cdAdvPart', '0'), shelves: val('cdAdvShelves', '5'),
       drawers: val('cdAdvDrawers', ''), drawerH: val('cdAdvDrawerH', '25'),
       drawerChannelType: val('cdAdvDrawerChannelType', 'side27'),
       drawerChannel: val('cdAdvDrawerChannel', 'auto'),
@@ -9024,6 +9190,8 @@ function cdCaptureFullDesign(customName) {
       drawerBotT: val('cdAdvDrawerBotT', 'auto'),
       drawerBotMount: val('cdAdvDrawerBotMount', 'groove'),
       drawerBotMat: val('cdAdvDrawerBotMat', 'back'),
+      drawerFrontGrain: val('cdAdvDrawerFrontGrain', 'vertical'),
+      drawerFrontSet: val('cdAdvDrawerFrontSet', '0'),
       drawerOverrides: cdNormOverrides(cdAdvDrawerOverrides),
       hangerRod: val('cdAdvHangerRod', '0'),
       back: val('cdAdvBack', '1'), backT: val('cdAdvBackT', '0.6'), backMode: val('cdAdvBackMode', 'glue'),
@@ -9079,17 +9247,25 @@ function cdCaptureFullDesign(customName) {
       }
     },
     doorMode: {
+      inputMode: val('cdDoorInputMode', 'outer'),
       W: val('cdDoorW', '100'), H: val('cdDoorH', '210'),
       frameMode: val('cdDoorFrameMode', '3'), leafCount: val('cdDoorLeafCount', '1'),
-      doorSwing: val('cdDoorSwing', 'left'), frameFace: val('cdDoorFrameFace', '6.5'),
-      frameDepth: val('cdDoorFrameDepth', '10'), rebate: val('cdDoorRebate', '1.2'),
-      hasJali: val('cdDoorHasJali', '0'), topGapMm: val('cdDoorTopGapMm', '3'),
-      sideGapMm: val('cdDoorSideGapMm', '3'), botGapCm: val('cdDoorBotGapCm', '1'),
+      doorSwing: val('cdDoorSwing', 'left'), frameFace: val('cdDoorFrameFace', '2'),
+      frameDepth: val('cdDoorFrameDepth', '10'),
+      innerFrameThick: val('cdDoorInnerFrameThick', '2.5'),
+      innerFrameDepth: val('cdDoorInnerFrameDepth', '4.5'),
+      rebate: val('cdDoorRebate', '1.2'),
+      hasJali: val('cdDoorHasJali', '0'), topGapMm: val('cdDoorTopGapMm', '2'),
+      sideGapMm: val('cdDoorSideGapMm', '2.5'), botGapCm: val('cdDoorBotGapCm', '1'),
       centerGapMm: val('cdDoorCenterGapMm', '3'), doorThickCm: val('cdDoorThickCm', '4.2'),
       chaptiW: val('cdDoorChaptiW', '2'), sheetMm: val('cdDoorSheetMm', '6'),
+      sheetMatType: val('cdDoorSheetMatType', 'HDHMR'),
       sheetFit: val('cdDoorSheetFit', 'insideChapti'), sidePattiW: val('cdDoorSidePattiW', '12'),
       midPattiW: val('cdDoorMidPattiW', '8'), freeGap: val('cdDoorFreeGap', '20'),
-      battenStyle: val('cdDoorBattenStyle', 'horiz'), lockBlock: val('cdDoorLockBlock', '1')
+      battenStyle: val('cdDoorBattenStyle', 'horiz'), lockBlock: val('cdDoorLockBlock', '1'),
+      coreType: val('cdDoorCoreType', 'battenFrame'), chaptiJoint: val('cdDoorChaptiJoint', 'butt'),
+      hasStopper: val('cdDoorHasStopper', '0'), hasArchitrave: val('cdDoorHasArchitrave', '0'),
+      hingeCount: val('cdDoorHingeCount', 'auto'), faceFinish: val('cdDoorFaceFinish', 'none')
     },
     doorOnlyMode: {
       doors: JSON.parse(JSON.stringify(typeof cdDoorOnlyItems !== 'undefined' ? cdDoorOnlyItems : [])),
@@ -9283,7 +9459,7 @@ function cdRestoreFullDesign(snap) {
     setVal('cdAdvMainTopW', a.mainTopW);
     setVal('cdAdvLoftH', a.loftH); setVal('cdAdvLoftShared', a.loftShared); setVal('cdAdvWing2W', a.wing2W);
     setVal('cdAdvW', a.W); setVal('cdAdvH', a.H); setVal('cdAdvD', a.D); setVal('cdAdvTmm', a.Tmm);
-    setVal('cdAdvFs', a.fs); setVal('cdAdvPart', a.part); setVal('cdAdvShelves', a.shelves);
+    setVal('cdAdvFs', a.fs); setVal('cdAdvShelfFrontSetback', a.shelfFrontSetback ?? ''); setVal('cdAdvPart', a.part); setVal('cdAdvShelves', a.shelves);
     setVal('cdAdvDrawers', a.drawers); setVal('cdAdvDrawerH', a.drawerH);
     setVal('cdAdvDrawerChannelType', a.drawerChannelType);
     setVal('cdAdvDrawerChannel', a.drawerChannel);
@@ -9304,6 +9480,8 @@ function cdRestoreFullDesign(snap) {
     setVal('cdAdvDrawerBotT', a.drawerBotT || 'auto');
     setVal('cdAdvDrawerBotMount', a.drawerBotMount || 'groove');
     setVal('cdAdvDrawerBotMat', a.drawerBotMat || 'back');
+    setVal('cdAdvDrawerFrontGrain', a.drawerFrontGrain || 'vertical');
+    setVal('cdAdvDrawerFrontSet', String(a.drawerFrontSet || '0'));
     cdAdvDrawerOverrides = cdNormOverrides(a.drawerOverrides);
     setVal('cdAdvHangerRod', a.hangerRod);
     setVal('cdAdvBack', a.back); setVal('cdAdvBackT', a.backT); setVal('cdAdvBackMode', a.backMode || 'glue');
@@ -9332,17 +9510,25 @@ function cdRestoreFullDesign(snap) {
 
   if (CD_TEMPLATES[tplKey].isDoorMode && snap.doorMode) {
     const dm = snap.doorMode;
+    setVal('cdDoorInputMode', dm.inputMode ?? 'outer');
     setVal('cdDoorW', dm.W); setVal('cdDoorH', dm.H);
     setVal('cdDoorFrameMode', dm.frameMode); setVal('cdDoorLeafCount', dm.leafCount);
     setVal('cdDoorSwing', dm.doorSwing); setVal('cdDoorFrameFace', dm.frameFace);
-    setVal('cdDoorFrameDepth', dm.frameDepth); setVal('cdDoorRebate', dm.rebate);
+    setVal('cdDoorFrameDepth', dm.frameDepth);
+    setVal('cdDoorInnerFrameThick', dm.innerFrameThick ?? '2.5');
+    setVal('cdDoorInnerFrameDepth', dm.innerFrameDepth ?? '4.5');
+    setVal('cdDoorRebate', dm.rebate);
     setVal('cdDoorHasJali', dm.hasJali); setVal('cdDoorTopGapMm', dm.topGapMm);
     setVal('cdDoorSideGapMm', dm.sideGapMm); setVal('cdDoorBotGapCm', dm.botGapCm);
     setVal('cdDoorCenterGapMm', dm.centerGapMm); setVal('cdDoorThickCm', dm.doorThickCm);
     setVal('cdDoorChaptiW', dm.chaptiW); setVal('cdDoorSheetMm', dm.sheetMm);
+    setVal('cdDoorSheetMatType', dm.sheetMatType ?? 'HDHMR');
     setVal('cdDoorSheetFit', dm.sheetFit); setVal('cdDoorSidePattiW', dm.sidePattiW);
     setVal('cdDoorMidPattiW', dm.midPattiW); setVal('cdDoorFreeGap', dm.freeGap);
     setVal('cdDoorBattenStyle', dm.battenStyle); setVal('cdDoorLockBlock', dm.lockBlock);
+    setVal('cdDoorCoreType', dm.coreType ?? 'battenFrame'); setVal('cdDoorChaptiJoint', dm.chaptiJoint ?? 'butt');
+    setVal('cdDoorHasStopper', dm.hasStopper ?? '0'); setVal('cdDoorHasArchitrave', dm.hasArchitrave ?? '0');
+    setVal('cdDoorHingeCount', dm.hingeCount ?? 'auto'); setVal('cdDoorFaceFinish', dm.faceFinish ?? 'none');
     if (typeof window.cdToggleDoorFrameUI === 'function') window.cdToggleDoorFrameUI();
     if (typeof window.cdUpdateDoorLiveSummary === 'function') window.cdUpdateDoorLiveSummary();
     cdGenerate();
@@ -9419,6 +9605,9 @@ function cdRestoreFullDesign(snap) {
     setVal('cdDrawerBotT', s.drawerBotT || 'auto');
     setVal('cdDrawerBotMount', s.drawerBotMount || 'groove');
     setVal('cdDrawerBotMat', s.drawerBotMat || 'back');
+    setVal('cdDrawerFrontGrain', s.drawerFrontGrain || 'vertical');
+    setVal('cdDrawerFrontSet', String(s.drawerFrontSet || '0'));
+    setVal('cdShelfFrontSetback', s.shelfFrontSetback ?? '');
     cdSingleDrawerOverrides = cdNormOverrides(s.drawerOverrides);
     setVal('cdJoinery', s.joinery);
     setVal('cdSingleC0', s.c0); setVal('cdSingleC1', s.c1); setVal('cdSingleC2', s.c2); setVal('cdSingleC3', s.c3);
@@ -9759,28 +9948,38 @@ function cdApplyTemplate(key) {
     if (doorOnlySec) doorOnlySec.style.display = 'none';
     if (doorSec) doorSec.style.display = 'block';
     const sv = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = String(v); };
+    sv('cdDoorInputMode', d.inputMode ?? 'outer');
     sv('cdDoorW', cdRoundUnit(cdFromCm(d.W ?? 100)));
     sv('cdDoorH', cdRoundUnit(cdFromCm(d.H ?? 210)));
     sv('cdDoorFrameMode', d.frameMode ?? '3');
     sv('cdDoorLeafCount', d.leafCount ?? 1);
     sv('cdDoorSwing', d.doorSwing ?? 'left');
-    sv('cdDoorFrameFace', cdRoundUnit(cdFromCm(d.frameFace ?? 6.5)));
+    sv('cdDoorFrameFace', cdRoundUnit(cdFromCm(d.frameFace ?? 2)));
     sv('cdDoorFrameDepth', cdRoundUnit(cdFromCm(d.frameDepth ?? 10)));
+    sv('cdDoorInnerFrameThick', cdRoundUnit(cdFromCm(d.innerFrameThick ?? 0)));
+    sv('cdDoorInnerFrameDepth', cdRoundUnit(cdFromCm(d.innerFrameDepth ?? 4.5)));
     sv('cdDoorRebate', cdRoundUnit(cdFromCm(d.rebate ?? 1.2)));
     sv('cdDoorHasJali', d.hasJali ?? 0);
-    sv('cdDoorTopGapMm', d.topGapMm ?? 3);
-    sv('cdDoorSideGapMm', d.sideGapMm ?? 3);
+    sv('cdDoorTopGapMm', d.topGapMm ?? 2);
+    sv('cdDoorSideGapMm', d.sideGapMm ?? 2.5);
     sv('cdDoorBotGapCm', cdRoundUnit(cdFromCm(d.botGapCm ?? 1)));
     sv('cdDoorCenterGapMm', d.centerGapMm ?? 3);
     sv('cdDoorThickCm', cdRoundUnit(cdFromCm(d.doorThickCm ?? 4.2)));
     sv('cdDoorChaptiW', cdRoundUnit(cdFromCm(d.chaptiW ?? 2)));
     sv('cdDoorSheetMm', d.sheetMm ?? 6);
+    sv('cdDoorSheetMatType', d.sheetMatType ?? 'HDHMR');
     sv('cdDoorSheetFit', d.sheetFit ?? 'insideChapti');
     sv('cdDoorSidePattiW', cdRoundUnit(cdFromCm(d.sidePattiW ?? 12)));
     sv('cdDoorMidPattiW', cdRoundUnit(cdFromCm(d.midPattiW ?? 8)));
     sv('cdDoorFreeGap', cdRoundUnit(cdFromCm(d.freeGap ?? 20)));
     sv('cdDoorBattenStyle', d.battenStyle ?? 'horiz');
     sv('cdDoorLockBlock', d.lockBlock ?? 1);
+    sv('cdDoorCoreType', d.coreType ?? 'battenFrame');
+    sv('cdDoorChaptiJoint', d.chaptiJoint ?? 'butt');
+    sv('cdDoorHasStopper', d.hasStopper ?? 0);
+    sv('cdDoorHasArchitrave', d.hasArchitrave ?? 0);
+    sv('cdDoorHingeCount', d.hingeCount ?? 'auto');
+    sv('cdDoorFaceFinish', d.faceFinish ?? 'none');
     if (key === 'doorDesignerPanel') {
       const df = document.getElementById('cdDoorFinish');
       const af = document.getElementById('cdAluFrame');
@@ -9903,6 +10102,9 @@ function cdApplyTemplate(key) {
   if (document.getElementById('cdDrawerBotT')) document.getElementById('cdDrawerBotT').value = d.drawerBotT || 'auto';
   if (document.getElementById('cdDrawerBotMount')) document.getElementById('cdDrawerBotMount').value = d.drawerBotMount || 'groove';
   if (document.getElementById('cdDrawerBotMat')) document.getElementById('cdDrawerBotMat').value = d.drawerBotMat || 'back';
+  if (document.getElementById('cdDrawerFrontGrain')) document.getElementById('cdDrawerFrontGrain').value = d.drawerFrontGrain || 'vertical';
+  if (document.getElementById('cdDrawerFrontSet')) document.getElementById('cdDrawerFrontSet').value = String(d.drawerFrontSet || '0');
+  if (document.getElementById('cdShelfFrontSetback')) document.getElementById('cdShelfFrontSetback').value = d.shelfFrontSetback || '';
   if (document.getElementById('cdSingleRadius')) document.getElementById('cdSingleRadius').value = d.radiusEnd > 0 ? cdRoundUnit(cdFromCm(d.radiusEnd)) : cdRoundUnit(cdFromCm(30));
   if (document.getElementById('cdSingleRadiusSides')) document.getElementById('cdSingleRadiusSides').value = d.radiusSides || 'both';
   if (document.getElementById('cdSingleFluted')) document.getElementById('cdSingleFluted').value = d.fluted !== undefined ? String(d.fluted ? 1 : 0) : '1';
@@ -10233,12 +10435,16 @@ function cdReadDoorCfgFromDom() {
     const v = el ? parseFloat(el.value) : NaN;
     return (!isNaN(v) && v >= 0) ? v : def;
   };
+  const inputMode = document.getElementById('cdDoorInputMode')?.value === 'door' ? 'door' : 'outer';
   const frameMode = document.getElementById('cdDoorFrameMode')?.value || '3';
   const hasFrame = frameMode !== '0';
   const frameDepth = num('cdDoorFrameDepth', cdFromCm(10));
+  const innerFrameThick = hasFrame ? num('cdDoorInnerFrameThick', cdFromCm(2.5)) : 0;
+  const innerFrameDepth = hasFrame ? num('cdDoorInnerFrameDepth', cdFromCm(4.5)) : 0;
   const doorThickCm = Math.max(cdFromCm(1.8), num('cdDoorThickCm', cdFromCm(4.2)));
   return {
     isDoorMode: true,
+    inputMode,
     W: Math.max(cdFromCm(20), num('cdDoorW', cdFromCm(100))),
     H: Math.max(cdFromCm(40), num('cdDoorH', cdFromCm(210))),
     D: hasFrame ? Math.max(doorThickCm, frameDepth) : doorThickCm,
@@ -10246,25 +10452,34 @@ function cdReadDoorCfgFromDom() {
     frameMode,
     hasFrame,
     frameSides: hasFrame ? (frameMode === '4' ? 4 : 3) : 0,
-    frameFace: hasFrame ? Math.max(cdFromCm(2), num('cdDoorFrameFace', cdFromCm(6.5))) : 0,
+    frameFace: hasFrame ? Math.max(cdFromCm(1), num('cdDoorFrameFace', cdFromCm(2))) : 0,
     frameDepth: hasFrame ? frameDepth : doorThickCm,
+    innerFrameThick,
+    innerFrameDepth,
     rebate: hasFrame ? num('cdDoorRebate', cdFromCm(1.2)) : 0,
     hasJali: hasFrame && (document.getElementById('cdDoorHasJali')?.value === '1'),
     leafCount: parseInt(document.getElementById('cdDoorLeafCount')?.value) === 2 ? 2 : 1,
     doorSwing: document.getElementById('cdDoorSwing')?.value === 'right' ? 'right' : 'left',
-    topGapMm: num('cdDoorTopGapMm', 3),
-    sideGapMm: num('cdDoorSideGapMm', 3),
+    topGapMm: num('cdDoorTopGapMm', 2),
+    sideGapMm: num('cdDoorSideGapMm', 2.5),
     botGapCm: num('cdDoorBotGapCm', cdFromCm(1)),
     centerGapMm: num('cdDoorCenterGapMm', 3),
     doorThickCm,
     chaptiW: num('cdDoorChaptiW', cdFromCm(2)),
     sheetMm: parseFloat(document.getElementById('cdDoorSheetMm')?.value) || 6,
+    sheetMatType: document.getElementById('cdDoorSheetMatType')?.value || 'HDHMR',
     sheetFit: document.getElementById('cdDoorSheetFit')?.value || 'insideChapti',
     sidePattiW: Math.max(cdFromCm(3), num('cdDoorSidePattiW', cdFromCm(12))),
     midPattiW: Math.max(cdFromCm(2), num('cdDoorMidPattiW', cdFromCm(8))),
     freeGap: Math.max(cdFromCm(4), num('cdDoorFreeGap', cdFromCm(20))),
     battenStyle: document.getElementById('cdDoorBattenStyle')?.value || 'horiz',
     lockBlock: (document.getElementById('cdDoorLockBlock')?.value || '1') === '1',
+    coreType: document.getElementById('cdDoorCoreType')?.value || 'battenFrame',
+    chaptiJoint: document.getElementById('cdDoorChaptiJoint')?.value || 'butt',
+    hasStopper: (document.getElementById('cdDoorHasStopper')?.value || '0') === '1',
+    hasArchitrave: parseInt(document.getElementById('cdDoorHasArchitrave')?.value || '0', 10) || 0,
+    hingeCount: document.getElementById('cdDoorHingeCount')?.value || 'auto',
+    faceFinish: document.getElementById('cdDoorFaceFinish')?.value || 'none',
     mainMatName: document.getElementById('cdMainMaterial')?.value || 'प्लायवुड',
     doorMatName: document.getElementById('cdDoorMatName')?.value || 'दरवाज़ा शीट'
   };
@@ -10272,28 +10487,56 @@ function cdReadDoorCfgFromDom() {
 
 function cdBuildDoorLayout(cfg) {
   const fCm = cdUnitFactorToCm();
-  const W = cfg.W;
-  const H = cfg.H;
+  const inputMode = cfg.inputMode === 'door' ? 'door' : 'outer';
   const hasFrame = cfg.frameMode !== '0';
   const frameSides = hasFrame ? (cfg.frameMode === '4' ? 4 : 3) : 0;
-  const frameFace = hasFrame ? (cfg.frameFace || cdFromCm(6.5)) : 0;
+  const sideMult = (frameSides === 4 ? 2 : 1);
+  const frameFace = hasFrame ? (cfg.frameFace !== undefined ? cfg.frameFace : cdFromCm(2)) : 0;
   const frameDepth = hasFrame ? (cfg.frameDepth || cdFromCm(10)) : (cfg.doorThickCm || cdFromCm(4.2));
-  const rebate = hasFrame ? Math.min(frameFace * 0.45, cfg.rebate || cdFromCm(1.2)) : 0;
+  const innerFrameThick = hasFrame ? Math.max(0, parseFloat(cfg.innerFrameThick || 0)) : 0;
+  const innerFrameDepth = hasFrame && innerFrameThick > 0 ? Math.max(cdFromCm(1), parseFloat(cfg.innerFrameDepth || cdFromCm(4.5))) : 0;
+  const hasInnerFrame = hasFrame && innerFrameThick > 0;
+  const rebate = hasFrame && !hasInnerFrame ? Math.min(frameFace * 0.45, cfg.rebate !== undefined ? cfg.rebate : cdFromCm(1.2)) : 0;
   const leafCount = cfg.leafCount === 2 ? 2 : 1;
 
-  const innerClearW = hasFrame ? Math.max(cdFromCm(10), W - 2 * frameFace) : W;
-  const innerClearH = hasFrame ? Math.max(cdFromCm(20), H - (frameSides === 4 ? 2 * frameFace : frameFace)) : H;
-  const pataamW = hasFrame ? (innerClearW + 2 * rebate) : W;
-  const pataamH = hasFrame ? (innerClearH + (frameSides === 4 ? 2 * rebate : rebate)) : H;
+  const topGap = cdFromCm((cfg.topGapMm !== undefined ? cfg.topGapMm : 2) / 10);
+  const sideGap = cdFromCm((cfg.sideGapMm !== undefined ? cfg.sideGapMm : 2.5) / 10);
+  const botGap = Math.max(0, cfg.botGapCm !== undefined ? cfg.botGapCm : cdFromCm(1));
+  const centerGap = leafCount === 2 ? cdFromCm((cfg.centerGapMm !== undefined ? cfg.centerGapMm : 3) / 10) : 0;
 
-  const topGap = cdFromCm((cfg.topGapMm || 0) / 10);
-  const sideGap = cdFromCm((cfg.sideGapMm || 0) / 10);
-  const botGap = Math.max(0, cfg.botGapCm || 0);
-  const centerGap = leafCount === 2 ? cdFromCm((cfg.centerGapMm || 0) / 10) : 0;
+  let W, H, innerClearW, innerClearH, pataamW, pataamH, totalDoorSpanW, leafW, leafH;
+  if (inputMode === 'door') {
+    leafW = Math.max(cdFromCm(8), cfg.W);
+    leafH = Math.max(cdFromCm(20), cfg.H);
+    totalDoorSpanW = leafCount === 2 ? (2 * leafW + centerGap) : leafW;
+    pataamW = totalDoorSpanW + 2 * sideGap;
+    pataamH = leafH + topGap + botGap;
+    if (hasInnerFrame) {
+      innerClearW = pataamW;
+      innerClearH = pataamH;
+      W = innerClearW + 2 * (frameFace + innerFrameThick);
+      H = innerClearH + sideMult * (frameFace + innerFrameThick);
+    } else {
+      innerClearW = hasFrame ? (pataamW - 2 * rebate) : pataamW;
+      innerClearH = hasFrame ? (pataamH - sideMult * rebate) : pataamH;
+      W = hasFrame ? (innerClearW + 2 * frameFace) : pataamW;
+      H = hasFrame ? (innerClearH + sideMult * frameFace) : pataamH;
+    }
+  } else {
+    W = cfg.W;
+    H = cfg.H;
+    innerClearW = hasFrame ? Math.max(cdFromCm(10), W - 2 * frameFace - 2 * innerFrameThick) : W;
+    innerClearH = hasFrame ? Math.max(cdFromCm(20), H - sideMult * (frameFace + innerFrameThick)) : H;
+    pataamW = hasInnerFrame ? innerClearW : (hasFrame ? (innerClearW + 2 * rebate) : W);
+    pataamH = hasInnerFrame ? innerClearH : (hasFrame ? (innerClearH + sideMult * rebate) : H);
+    totalDoorSpanW = Math.max(cdFromCm(10), pataamW - 2 * sideGap);
+    leafW = leafCount === 2 ? Math.max(cdFromCm(8), (totalDoorSpanW - centerGap) / 2) : totalDoorSpanW;
+    leafH = Math.max(cdFromCm(20), pataamH - topGap - botGap);
+  }
 
-  const totalDoorSpanW = Math.max(cdFromCm(10), pataamW - 2 * sideGap);
-  const leafW = leafCount === 2 ? Math.max(cdFromCm(8), (totalDoorSpanW - centerGap) / 2) : totalDoorSpanW;
-  const leafH = Math.max(cdFromCm(20), pataamH - topGap - botGap);
+  const innerFrameVertLen = hasInnerFrame ? Math.max(cdFromCm(10), H - sideMult * frameFace) : 0;
+  const innerFrameTopLen = hasInnerFrame ? Math.max(cdFromCm(10), innerClearW) : 0;
+  const sheetMatType = cfg.sheetMatType || 'HDHMR';
 
   const doorThick = Math.max(cdFromCm(1.8), cfg.doorThickCm || cdFromCm(4.2));
   const chaptiW = Math.max(0, Math.min(leafW * 0.18, cfg.chaptiW !== undefined ? cfg.chaptiW : cdFromCm(2)));
@@ -10334,19 +10577,29 @@ function cdBuildDoorLayout(cfg) {
   const lockBlockH = Math.min(cavityH * 0.5, cdFromCm(25));
   const lockBlockW = Math.min(cavityW * 0.48, sidePattiW);
 
+  const coreType = cfg.coreType || 'battenFrame';
+  const chaptiJoint = cfg.chaptiJoint || 'butt';
+  const hasStopper = !!(hasFrame && cfg.hasStopper);
+  const hasArchitrave = hasFrame ? (parseInt(cfg.hasArchitrave || 0, 10) || 0) : 0;
+  const rawHinge = cfg.hingeCount || 'auto';
+  const hingePerLeaf = (rawHinge === '4' || rawHinge === 4) ? 4 : ((rawHinge === '3' || rawHinge === 3) ? 3 : ((leafH * fCm > 185) ? 4 : 3));
+  const faceFinish = cfg.faceFinish || 'none';
+
   return {
-    fCm, W, H, hasFrame, frameSides, frameFace, frameDepth, rebate,
+    fCm, inputMode, W, H, hasFrame, frameSides, frameFace, frameDepth,
+    hasInnerFrame, innerFrameThick, innerFrameDepth, innerFrameVertLen, innerFrameTopLen, rebate,
     hasJali: !!(hasFrame && cfg.hasJali),
     leafCount, doorSwing: cfg.doorSwing || 'left',
     innerClearW, innerClearH, pataamW, pataamH,
     topGap, sideGap, botGap, centerGap,
     totalDoorSpanW, leafW, leafH, doorThick,
-    chaptiW, sheetMm, sheetT, coreThick,
-    coreW, coreH, sheetW, sheetH,
+    chaptiW, chaptiJoint, sheetMm, sheetMatType, sheetT, coreThick,
+    coreType, coreW, coreH, sheetW, sheetH,
     sidePattiW, midPattiW, targetFreeGap, battenStyle,
     cavityW, cavityH, horizRailTopLen,
     horizCount, actualGapY, vertCount, actualGapX,
-    lockBlock: !!cfg.lockBlock, lockBlockW, lockBlockH
+    lockBlock: !!cfg.lockBlock, lockBlockW, lockBlockH,
+    hasStopper, hasArchitrave, hingePerLeaf, faceFinish
   };
 }
 window.cdBuildDoorLayout = cdBuildDoorLayout;
@@ -10362,18 +10615,48 @@ window.cdToggleDoorFrameUI = function() {
 
 window.cdUpdateDoorLiveSummary = function() {
   const el = document.getElementById('cdDoorLiveSummary');
-  if (!el) return;
+  const bridge = document.getElementById('cdDoorCalcBridgeBox');
+  const wLbl = document.getElementById('cdDoorWLbl');
+  const hLbl = document.getElementById('cdDoorHLbl');
+  if (!el && !bridge) return;
   const cfg = cdReadDoorCfgFromDom();
   const L = cdBuildDoorLayout(cfg);
   const u = window.currentUnit || 'cm';
+  if (wLbl) wLbl.textContent = L.inputMode === 'door' ? 'पल्ला चौड़ाई — W' : 'बाहरी चौड़ाई — W';
+  if (hLbl) hLbl.textContent = L.inputMode === 'door' ? 'पल्ला ऊँचाई — H' : 'बाहरी ऊँचाई — H';
+  if (bridge) {
+    const innerTxt = L.hasInnerFrame ? ` • अंदरूनी फ़्रेम: <b>${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)} ${u}</b>` : '';
+    if (L.inputMode === 'door') {
+      bridge.innerHTML = `🔄 <b>पल्ले से निकला बाहरी चौखट साइज:</b> <b style="color:#0f766e;">${cdRoundUnit(L.W)} × ${cdRoundUnit(L.H)} ${u}</b>${innerTxt} • पल्ला इनपुट: ${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}`;
+    } else {
+      bridge.innerHTML = `🔄 <b>चौखट से निकला तैयार दरवाज़ा पल्ला:</b> <b style="color:#0f766e;">${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}</b>${innerTxt} • बाहरी साइज: ${cdRoundUnit(L.W)} × ${cdRoundUnit(L.H)} ${u}`;
+    }
+  }
+  if (!el) return;
   const gapStr = L.horizCount > 0 ? `आड़ी ${L.horizCount} पट्टी (${cdRoundUnit(L.midPattiW)}${u}) • खाली गैप ${cdRoundUnit(L.actualGapY)}${u}` : '';
   const gapStrV = L.vertCount > 0 ? `खड़ी ${L.vertCount} पट्टी (${cdRoundUnit(L.midPattiW)}${u}) • खाली गैप ${cdRoundUnit(L.actualGapX)}${u}` : '';
   const batDesc = [gapStr, gapStrV].filter(Boolean).join(' + ') || 'बॉर्डर फ्रेम';
+  const isSolidCore = (L.coreType === 'solidBoard');
+  const coreDesc = isSolidCore
+    ? `<div>🟩 <b>ठोस बोर्ड / ${L.sheetMatType} कोर:</b> <b style="color:#15803d;">${cdRoundUnit(L.coreW)} × ${cdRoundUnit(L.coreH)} ${u}</b> (${L.leafCount} पीस) • कब्ज़े: ${L.hingePerLeaf * L.leafCount} नग</div>`
+    : `<div>🧱 <b>अंदरूनी फ्रेम बत्तन (कोर मोटाई ${cdRoundUnit(L.coreThick)}${u}):</b> बॉर्डर ${cdRoundUnit(L.sidePattiW)}${u} + ${batDesc}${L.lockBlock ? ' + लॉक ब्लॉक' : ''} • कब्ज़े: ${L.hingePerLeaf * L.leafCount} नग</div>`;
+  const innerFrameLine = L.hasInnerFrame
+    ? `<div>🧱 <b>अंदरूनी फ़्रेम (${cdRoundUnit(L.innerFrameThick)} मोटा × ${cdRoundUnit(L.innerFrameDepth)} गहरा):</b> खड़ी 2× (${cdRoundUnit(L.innerFrameVertLen)}${u}) • ऊपर 1× (${cdRoundUnit(L.innerFrameTopLen)}${u})</div>`
+    : '';
+  const trimNotes = [
+    L.hasStopper ? 'स्टॉपर 3 पट्टी' : '',
+    L.hasArchitrave > 0 ? `आर्किट्रेव ${L.hasArchitrave} साइड (${L.hasArchitrave * 3} पट्टी)` : '',
+    L.faceFinish === 'separate' ? 'फ़ेस फ़िनिश (अंदर+बाहर अलग)' : (L.faceFinish === 'same' ? 'फ़ेस फ़िनिश (समान)' : '')
+  ].filter(Boolean);
   el.innerHTML =
-    `<div>🪵 <b>चौखट पताम ओपनिंग:</b> ${cdRoundUnit(L.pataamW)} × ${cdRoundUnit(L.pataamH)} ${u} ${L.hasFrame ? '(साफ़ अंदर: ' + cdRoundUnit(L.innerClearW) + '×' + cdRoundUnit(L.innerClearH) + ' ' + u + ')' : '(सीधे पताम)'}</div>` +
+    `<div>🪵 <b>बाहरी चौखट साइज:</b> <b>${cdRoundUnit(L.W)} × ${cdRoundUnit(L.H)} ${u}</b> ${L.hasFrame ? '(साफ़ अंदर: ' + cdRoundUnit(L.innerClearW) + '×' + cdRoundUnit(L.innerClearH) + ' ' + u + ')' : '(सीधे पताम)'}</div>` +
+    innerFrameLine +
     `<div>🚪 <b>दरवाज़ा पल्ला साइज (${L.leafCount > 1 ? L.leafCount + '× ' : ''}गैप घटाकर):</b> <b style="color:#0f766e;">${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}</b> (मोटाई ${cdRoundUnit(L.doorThick)}${u})</div>` +
-    `<div>📄 <b>दरवाज़ा शीट (${L.sheetMm}mm आगे+पीछे):</b> <b style="color:#b45309;">${cdRoundUnit(L.sheetW)} × ${cdRoundUnit(L.sheetH)} ${u}</b> (${L.leafCount * 2} शीट) • चारों ओर चपटी: ${cdRoundUnit(L.chaptiW)} × ${cdRoundUnit(L.doorThick)} ${u}</div>` +
-    `<div>🧱 <b>अंदरूनी फ्रेम बत्तन (कोर मोटाई ${cdRoundUnit(L.coreThick)}${u}):</b> बॉर्डर ${cdRoundUnit(L.sidePattiW)}${u} + ${batDesc}${L.lockBlock ? ' + लॉक ब्लॉक' : ''}</div>`;
+    (isSolidCore
+      ? `<div>🪵 <b>चारों ओर लिपिंग / चपटी (${L.chaptiJoint === 'miter' ? '45° कलम जॉइंट' : 'सीधा बट जॉइंट'}):</b> ${cdRoundUnit(L.chaptiW)} × ${cdRoundUnit(L.doorThick)} ${u}</div>`
+      : `<div>📄 <b>अंदर ${L.sheetMatType} शीट (${L.sheetMm}mm आगे+पीछे):</b> <b style="color:#b45309;">${cdRoundUnit(L.sheetW)} × ${cdRoundUnit(L.sheetH)} ${u}</b> (${L.leafCount * 2} शीट) • चारों ओर वुड पट्टी: ${cdRoundUnit(L.chaptiW)} × ${cdRoundUnit(L.doorThick)} ${u} (${L.chaptiJoint === 'miter' ? '45° कलम' : 'बट'})</div>`) +
+    coreDesc +
+    (trimNotes.length ? `<div style="color:#475569;">➕ <b>अतिरिक्त:</b> ${trimNotes.join(' • ')}</div>` : '');
 };
 
 window.cdOnDoorInputChange = function() {
@@ -10393,7 +10676,7 @@ function cdBuildDoorParts(cfg) {
   const leafTag = nLeaves > 1 ? ' (प्रति पल्ला ×2)' : '';
   const chaukhatMat = `चौखट लकड़ी (${cdRoundUnit(L.frameFace)}×${cdRoundUnit(L.frameDepth)}${u})`;
   const chaptiMat = `चपटी बीडिंग (${cdRoundUnit(L.chaptiW)}×${cdRoundUnit(L.doorThick)}${u})`;
-  const sheetMat = `${L.sheetMm}mm पल्ला शीट`;
+  const sheetMat = `${L.sheetMm}mm ${L.sheetMatType || 'HDHMR'} शीट`;
   const coreMat = `फ्रेम बत्तन (${cdRoundUnit(L.coreThick)}${u} मोटाई)`;
 
   if (L.hasFrame) {
@@ -10426,21 +10709,57 @@ function cdBuildDoorParts(cfg) {
         doorRole: 'chaukhat'
       });
     }
+    if (L.hasInnerFrame) {
+      const inMat = `अंदरूनी फ़्रेम (${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)}${u})`;
+      parts.push({ name: 'अंदरूनी फ़्रेम खड़ी', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameVertLen), qty: 2, edges: '', material: inMat, doorRole: 'chaukhat' });
+      parts.push({ name: 'अंदरूनी फ़्रेम ऊपर', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameTopLen), qty: 1, edges: '', material: inMat, doorRole: 'chaukhat' });
+      if (L.frameSides === 4) {
+        parts.push({ name: 'अंदरूनी फ़्रेम नीचे', width: cdRoundUnit(L.innerFrameDepth), length: cdRoundUnit(L.innerFrameTopLen), qty: 1, edges: '', material: inMat, doorRole: 'chaukhat' });
+      }
+    }
+    if (L.hasStopper) {
+      const stopW = cdFromCm(1.8);
+      const stopMat = `स्टॉपर / पटाम पट्टी (${cdRoundUnit(stopW)}×${cdRoundUnit(cdFromCm(1.2))}${u})`;
+      parts.push({ name: 'स्टॉपर / पटाम खड़ी', width: cdRoundUnit(stopW), length: cdRoundUnit(L.pataamH), qty: 2, edges: '', material: stopMat, doorRole: 'chaukhat' });
+      parts.push({ name: 'स्टॉपर / पटाम ऊपर', width: cdRoundUnit(stopW), length: cdRoundUnit(L.pataamW), qty: 1, edges: '', material: stopMat, doorRole: 'chaukhat' });
+    }
+    if (L.hasArchitrave > 0) {
+      const archW = cdFromCm(6.5);
+      const archMat = `आर्किट्रेव ट्रिम (${cdRoundUnit(archW)}${u})`;
+      parts.push({ name: 'आर्किट्रेव खड़ी', width: cdRoundUnit(archW), length: cdRoundUnit(L.H + archW), qty: 2 * L.hasArchitrave, edges: 'L1', material: archMat, doorRole: 'chaukhat' });
+      parts.push({ name: 'आर्किट्रेव ऊपर', width: cdRoundUnit(archW), length: cdRoundUnit(L.W + 2 * archW), qty: 1 * L.hasArchitrave, edges: 'L1', material: archMat, doorRole: 'chaukhat' });
+    }
   }
 
-  parts.push({
-    name: 'डोर शीट',
-    width: cdRoundUnit(L.sheetW),
-    length: cdRoundUnit(L.sheetH),
-    qty: 2 * nLeaves,
-    edges: '',
-    material: sheetMat,
-    doorRole: 'sheet'
-  });
+  const isSolidCore = (L.coreType === 'solidBoard');
+  const isMiter = (L.chaptiJoint === 'miter');
+  if (isSolidCore) {
+    parts.push({
+      name: 'डोर कोर बोर्ड (HDHMR)',
+      width: cdRoundUnit(L.coreW),
+      length: cdRoundUnit(L.coreH),
+      qty: nLeaves,
+      edges: '',
+      material: `HDHMR कोर बोर्ड (${cdRoundUnit(L.doorThick)}${u})`,
+      doorRole: 'sheet'
+    });
+  } else {
+    parts.push({
+      name: 'डोर शीट',
+      width: cdRoundUnit(L.sheetW),
+      length: cdRoundUnit(L.sheetH),
+      qty: 2 * nLeaves,
+      edges: '',
+      material: sheetMat,
+      doorRole: 'sheet'
+    });
+  }
 
   if (L.chaptiW > 0) {
+    const chTag = isMiter ? ' (45° कलम)' : '';
+    const chHorizLen = isMiter ? L.leafW : Math.max(0.1, L.leafW - 2 * L.chaptiW);
     parts.push({
-      name: 'चपटी खड़ी',
+      name: 'चपटी खड़ी' + chTag,
       width: cdRoundUnit(L.chaptiW),
       length: cdRoundUnit(L.leafH),
       qty: 2 * nLeaves,
@@ -10449,9 +10768,9 @@ function cdBuildDoorParts(cfg) {
       doorRole: 'chapti'
     });
     parts.push({
-      name: 'चपटी आड़ी',
+      name: 'चपटी आड़ी' + chTag,
       width: cdRoundUnit(L.chaptiW),
-      length: cdRoundUnit(Math.max(0.1, L.leafW - 2 * L.chaptiW)),
+      length: cdRoundUnit(chHorizLen),
       qty: 2 * nLeaves,
       edges: 'L1',
       material: chaptiMat,
@@ -10459,57 +10778,71 @@ function cdBuildDoorParts(cfg) {
     });
   }
 
-  parts.push({
-    name: 'd.',
-    width: cdRoundUnit(L.sidePattiW),
-    length: cdRoundUnit(L.coreH),
-    qty: 2 * nLeaves,
-    edges: '',
-    material: coreMat,
-    doorRole: 'core'
-  });
-
-  if (L.horizRailTopLen > 0.1) {
+  if (!isSolidCore) {
     parts.push({
       name: 'd.',
       width: cdRoundUnit(L.sidePattiW),
-      length: cdRoundUnit(L.horizRailTopLen),
+      length: cdRoundUnit(L.coreH),
       qty: 2 * nLeaves,
       edges: '',
       material: coreMat,
       doorRole: 'core'
     });
-  }
 
-  if (L.horizCount > 0 && L.cavityW > 0.1) {
-    parts.push({
-      name: 'b.',
-      width: cdRoundUnit(L.midPattiW),
-      length: cdRoundUnit(L.cavityW),
-      qty: L.horizCount * nLeaves,
-      edges: '',
-      material: coreMat,
-      doorRole: 'core'
-    });
-  }
-
-  if (L.vertCount > 0) {
-    if (L.battenStyle === 'grid' && L.horizCount > 0) {
+    if (L.horizRailTopLen > 0.1) {
       parts.push({
-        name: 'b.',
-        width: cdRoundUnit(L.midPattiW),
-        length: cdRoundUnit(Math.max(0.1, L.actualGapY)),
-        qty: L.vertCount * (L.horizCount + 1) * nLeaves,
+        name: 'd.',
+        width: cdRoundUnit(L.sidePattiW),
+        length: cdRoundUnit(L.horizRailTopLen),
+        qty: 2 * nLeaves,
         edges: '',
         material: coreMat,
         doorRole: 'core'
       });
-    } else if (L.cavityH > 0.1) {
+    }
+
+    if (L.horizCount > 0 && L.cavityW > 0.1) {
       parts.push({
         name: 'b.',
         width: cdRoundUnit(L.midPattiW),
-        length: cdRoundUnit(L.cavityH),
-        qty: L.vertCount * nLeaves,
+        length: cdRoundUnit(L.cavityW),
+        qty: L.horizCount * nLeaves,
+        edges: '',
+        material: coreMat,
+        doorRole: 'core'
+      });
+    }
+
+    if (L.vertCount > 0) {
+      if (L.battenStyle === 'grid' && L.horizCount > 0) {
+        parts.push({
+          name: 'b.',
+          width: cdRoundUnit(L.midPattiW),
+          length: cdRoundUnit(Math.max(0.1, L.actualGapY)),
+          qty: L.vertCount * (L.horizCount + 1) * nLeaves,
+          edges: '',
+          material: coreMat,
+          doorRole: 'core'
+        });
+      } else if (L.cavityH > 0.1) {
+        parts.push({
+          name: 'b.',
+          width: cdRoundUnit(L.midPattiW),
+          length: cdRoundUnit(L.cavityH),
+          qty: L.vertCount * nLeaves,
+          edges: '',
+          material: coreMat,
+          doorRole: 'core'
+        });
+      }
+    }
+
+    if (L.lockBlock && L.lockBlockW > 0.5 && L.lockBlockH > 1) {
+      parts.push({
+        name: 'LB',
+        width: cdRoundUnit(L.lockBlockW),
+        length: cdRoundUnit(L.lockBlockH),
+        qty: nLeaves,
         edges: '',
         material: coreMat,
         doorRole: 'core'
@@ -10517,16 +10850,11 @@ function cdBuildDoorParts(cfg) {
     }
   }
 
-  if (L.lockBlock && L.lockBlockW > 0.5 && L.lockBlockH > 1) {
-    parts.push({
-      name: 'LB',
-      width: cdRoundUnit(L.lockBlockW),
-      length: cdRoundUnit(L.lockBlockH),
-      qty: nLeaves,
-      edges: '',
-      material: coreMat,
-      doorRole: 'core'
-    });
+  if (L.faceFinish === 'separate') {
+    parts.push({ name: 'दरवाज़ा फ़ेस फ़िनिश (बाहर)', width: cdRoundUnit(L.leafW), length: cdRoundUnit(L.leafH), qty: nLeaves, edges: '', material: 'बाहरी सनमाइका / विनियर', doorRole: 'finish' });
+    parts.push({ name: 'दरवाज़ा फ़ेस फ़िनिश (अंदर)', width: cdRoundUnit(L.leafW), length: cdRoundUnit(L.leafH), qty: nLeaves, edges: '', material: 'अंदरूनी सनमाइका / विनियर', doorRole: 'finish' });
+  } else if (L.faceFinish === 'same') {
+    parts.push({ name: 'दरवाज़ा फ़ेस फ़िनिश (दोनों तरफ़)', width: cdRoundUnit(L.leafW), length: cdRoundUnit(L.leafH), qty: 2 * nLeaves, edges: '', material: 'सनमाइका / विनियर', doorRole: 'finish' });
   }
 
   if (L.hasJali) {
@@ -11566,6 +11894,10 @@ function cdComputeFreeBoxLayout(cfg) {
         nodeBoxD = Math.max(cdFromCm(8), cdFromCm(reqCm) - (chType === 'undermount' ? cdFromCm(0.5) : 0));
         nodeBotD = Math.max(cdFromCm(6), nodeBoxD - botOff);
       }
+      const dBotT_fb = cfg.backT || cdFromCm(0.6);
+      const calcFbBackH = (bh) => (chType === 'undermount')
+        ? Math.max(cdFromCm(2), bh - cdFromCm(1.2) - dBotT_fb)
+        : bh;
       if (dir === 'side') {
         const bayW = Math.max(cdFromCm(6), (availW - (cnt - 1) * T) / cnt);
         let cx = drwX0;
@@ -11573,12 +11905,12 @@ function cdComputeFreeBoxLayout(cfg) {
           const fW = fStyle === 'overlay' ? (bayW + (di === 0 && hL <= 0 ? T : T / 2) + (di === cnt - 1 && hR <= 0 ? T : T / 2) - drwGap) : Math.max(cdFromCm(5), bayW - drwGap);
           const fH = fStyle === 'overlay' ? (h + T * 1.4 - drwGap) : Math.max(cdFromCm(5), h - drwGap);
           const boxW = Math.max(cdFromCm(5), bayW - slideAll);
-          const boxH = Math.max(cdFromCm(4), Math.min(h - cdFromCm(3), fH - cdFromCm(3.5)));
+          const boxH = cdRound1Dec(Math.max(cdFromCm(4), Math.min(h - cdFromCm(3), fH - cdFromCm(3.5))));
           const info = {
             x: cx, y, bayW, bayH: h,
             frontW: fW, frontH: fH, frontStyle: fStyle,
             boxW, boxH, boxD: nodeBoxD, botW: Math.max(cdFromCm(4), boxW - 2 * T), botD: nodeBotD,
-            backW: Math.max(cdFromCm(4), boxW - 2 * T), backH: Math.max(cdFromCm(3), boxH - cdFromCm(1)),
+            backW: Math.max(cdFromCm(4), boxW - 2 * T), backH: calcFbBackH(boxH),
             dir: 'side', chCm: nodeChCm, hingeSide, hingeGap: Math.max(hL, hR)
           };
           leaf.drawers.push(info);
@@ -11596,12 +11928,12 @@ function cdComputeFreeBoxLayout(cfg) {
           const fW = fStyle === 'overlay' ? (availW + (hL <= 0 ? T : 0) + (hR <= 0 ? T : 0) - drwGap) : Math.max(cdFromCm(5), availW - drwGap);
           const fH = Math.max(cdFromCm(5), slotH - (fStyle === 'inside' ? drwGap * 0.5 : 0));
           const boxW = Math.max(cdFromCm(5), availW - slideAll);
-          const boxH = Math.max(cdFromCm(4), Math.min(slotH - cdFromCm(2.5), fH - cdFromCm(3.5)));
+          const boxH = cdRound1Dec(Math.max(cdFromCm(4), Math.min(slotH - cdFromCm(2.5), fH - cdFromCm(3.5))));
           const info = {
             x: drwX0, y: dy, bayW: availW, bayH: slotH,
             frontW: fW, frontH: fH, frontStyle: fStyle,
             boxW, boxH, boxD: nodeBoxD, botW: Math.max(cdFromCm(4), boxW - 2 * T), botD: nodeBotD,
-            backW: Math.max(cdFromCm(4), boxW - 2 * T), backH: Math.max(cdFromCm(3), boxH - cdFromCm(1)),
+            backW: Math.max(cdFromCm(4), boxW - 2 * T), backH: calcFbBackH(boxH),
             dir: 'stack', chCm: nodeChCm, hingeSide, hingeGap: Math.max(hL, hR)
           };
           leaf.drawers.push(info);
@@ -11740,11 +12072,17 @@ function cdBuildFreeBoxParts(cfg) {
   });
 
   // Drawers
+  const fbUmTag = (L.chType === 'undermount') ? ' (-12mm हक -तलिया)' : '';
   L.drawersAll.forEach(dr => {
-    pushAgg('दराज़ माथा', dr.frontH, dr.frontW, 1, 'L1L2W1W2', doorMat);
-    pushAgg('दराज़ साइड', dr.boxH, dr.boxD, 2, 'L1', mainMat);
-    pushAgg('दराज़ बैक', dr.backH, dr.backW, 1, 'L1', mainMat);
-    pushAgg('दराज़ बॉटम', dr.botW, dr.botD, 1, '', backMat);
+    pushAgg('दराज़ माथा', dr.frontW, dr.frontH, 1, 'L1L2W1W2', doorMat);
+    const exS = parts.find(p => p.name === 'दराज़ साइड' && p.width === cdRound1Dec(Math.max(0.1, dr.boxH)) && p.length === cdRoundUnit(Math.max(0.1, dr.boxD)) && p.material === mainMat && p.edges === 'L1');
+    if (exS) exS.qty += 2;
+    else parts.push({ name: 'दराज़ साइड', width: cdRound1Dec(Math.max(0.1, dr.boxH)), length: cdRoundUnit(Math.max(0.1, dr.boxD)), qty: 2, edges: 'L1', material: mainMat });
+    if (L.chType === 'undermount') {
+      pushAgg('दराज़ अंदर का फ्रंट (फ्रेम वाला)' + fbUmTag, dr.backH, dr.backW, 1, 'L1', mainMat);
+    }
+    pushAgg('दराज़ बैक' + fbUmTag, dr.backH, dr.backW, 1, 'L1', mainMat);
+    pushAgg('दराज़ बॉटम (तलिया)', dr.botW, dr.botD, 1, '', backMat);
   });
 
   // Optional front doors
@@ -12133,9 +12471,42 @@ window.cdConvertCurrentTemplateToFreeBox = function() {
   setVal('cdFbDoors', doors); setVal('cdFbDoorStyle', doorStyle);
   setVal('cdFbChannelType', chType); setVal('cdFbGapMm', gapMm);
 
+  if (cdCurrentTpl && (!CD_TEMPLATES[cdCurrentTpl] || !CD_TEMPLATES[cdCurrentTpl].isFreeBoxMode)) {
+    window._cdFbPrevTpl = cdCurrentTpl;
+  }
   cdApplyTemplate('freeBoxDesigner');
   window.cdToggleFreeBoxFsPanel(true);
-  cdNotify('फ्री डिज़ाइन चालू ✅ — अब 🛠️ टूल बटन से शेल्फ़/पार्टीशन/दराज़ बदलें या छुपाएँ', 'success');
+  cdNotify('फ्री डिज़ाइन चालू ✅ — अब 🛠️ टूल बटन से बदलें या "← पुरानी सेटिंग (2, 3)" से वापस जाएँ', 'success');
+};
+
+window.cdReturnFromFreeBoxToPrev = function() {
+  const prev = (window._cdFbPrevTpl && CD_TEMPLATES[window._cdFbPrevTpl] && !CD_TEMPLATES[window._cdFbPrevTpl].isFreeBoxMode)
+    ? window._cdFbPrevTpl
+    : 'wardrobe2';
+  const tpl = CD_TEMPLATES[prev];
+  if (!tpl) return;
+  cdCurrentTpl = prev;
+  window._cdFbEditingModIdx = -1;
+  cdCurrentMainGroup = cdResolveGroupForTpl(prev);
+  cdLastTplByGroup[cdCurrentMainGroup] = prev;
+  const singleSec = document.getElementById('cdSingleModeSection');
+  const advSec = document.getElementById('cdAdvanceJoinerySection');
+  const modSec = document.getElementById('cdModuleModeSection');
+  const doorSec = document.getElementById('cdDoorModeSection');
+  const doorOnlySec = document.getElementById('cdDoorOnlySection');
+  const freeBoxSec = document.getElementById('cdFreeBoxSection');
+  const matTypeSec = document.getElementById('cdMaterialTypeSection');
+  if (matTypeSec) matTypeSec.style.display = tpl.isDoorOnlyMode ? 'none' : '';
+  if (freeBoxSec) freeBoxSec.style.display = 'none';
+  if (singleSec) singleSec.style.display = (!tpl.isAdvanceMode && !tpl.isModuleMode && !tpl.isDoorMode && !tpl.isDoorOnlyMode) ? 'block' : 'none';
+  if (advSec) advSec.style.display = tpl.isAdvanceMode ? 'block' : 'none';
+  if (modSec) modSec.style.display = tpl.isModuleMode ? 'block' : 'none';
+  if (doorSec) doorSec.style.display = tpl.isDoorMode ? 'block' : 'none';
+  if (doorOnlySec) doorOnlySec.style.display = tpl.isDoorOnlyMode ? 'block' : 'none';
+  if (typeof window.cdSyncFreeBoxToolbarVisibility === 'function') window.cdSyncFreeBoxToolbarVisibility(false);
+  if (typeof window.cdToggleFreeBoxFsPanel === 'function') window.cdToggleFreeBoxFsPanel(false);
+  cdGenerate();
+  cdNotify('↩️ पुरानी सेटिंग (2, 3) वापस खुल गई — आपके सभी मान सुरक्षित हैं', 'success');
 };
 
 window.cdSyncFreeBoxToolbarVisibility = function(forceMode) {
@@ -12167,6 +12538,11 @@ window.cdSyncFreeBoxToolbarVisibility = function(forceMode) {
   if (convBanner) convBanner.style.display = (!isFb && canConvertTpl) ? 'block' : 'none';
   const modEditBar = document.getElementById('cdFbModEditBar');
   const modEditLbl = document.getElementById('cdFbModEditLabel');
+  const prevBanner = document.getElementById('cdFbReturnPrevBanner');
+  const prevBar = document.getElementById('cdFbPrevTplBar');
+  const canReturnPrev = !!(isFb && !isModFbEdit && window._cdFbPrevTpl && CD_TEMPLATES[window._cdFbPrevTpl] && !CD_TEMPLATES[window._cdFbPrevTpl].isFreeBoxMode);
+  if (prevBanner) prevBanner.style.display = canReturnPrev ? 'flex' : 'none';
+  if (prevBar) prevBar.style.display = canReturnPrev ? 'flex' : 'none';
   if (modEditBar) {
     modEditBar.style.display = isModFbEdit ? 'flex' : 'none';
     if (isModFbEdit && modEditLbl && cdModules[editModIdx]) {
@@ -13825,14 +14201,14 @@ function cdBuildParts(cfg) {
   if (cfg && cfg.isDoorOnlyMode) return cdBuildDoorOnlyParts(cfg);
   if (cfg && cfg.isDoorMode) return cdBuildDoorParts(cfg);
   const { W, H, D, T, compartments, shelves, drawers, drawerH, back, backT,
-          backMode, backOpenSides, backPatamLipMm, frontSetback, joinery, customCorners, customTopRails, skirtH, skirtType, skirtWhere,
+          backMode, backOpenSides, backPatamLipMm, frontSetback, shelfFrontSetback, joinery, customCorners, customTopRails, skirtH, skirtType, skirtWhere,
           mainMatName, backMatName, doorMatName, doors, doorGap,
           doorPlacement, doorCover, doorBottomGap, doorAlignMode, doorSides,
           drawerChannelType, drawerChannel, drawerHingeMode,
           drawerPos, drawerLayout, drawerMidBotGap, drawerFrontStyle, drawerFrontClear, drawerCover,
           drawerBottomGap, drawerTopCover, drawerTopGap,
           drawerHandleType, drawerHandlePos, drawerPattiSideMode,
-          drawerBotT, drawerBotMount, drawerBotMat, drawerOverrides,
+          drawerBotT, drawerBotMount, drawerBotMat, drawerFrontGrain, drawerFrontSet, drawerOverrides,
           hangerFloorH, hangerTopShelf, hangerTopGap,
           topRailsMainTop, topRailsMainTopW,
           isLoftMode, loftH, loftShared, isLCornerMode, wing2W,
@@ -13851,6 +14227,7 @@ function cdBuildParts(cfg) {
   const bmode = backMode || 'glue';
   const bp = cdCalcBackPatam(T, tb, !!back, bmode, f, backOpenSides || 'none', backPatamLipMm);
   const fs = Math.max(0, frontSetback || 0);
+  const shFs = Math.max(0, shelfFrontSetback || 0);
   const chType = drawerChannelType || 'side27';
   const chSpec = drawerChannel || 'auto';
   const hMode = drawerHingeMode || 'auto';
@@ -13868,6 +14245,8 @@ function cdBuildParts(cfg) {
   const dBotTSetting = drawerBotT || 'auto';
   const dBotMountSetting = drawerBotMount || 'groove';
   const dBotMatSetting = drawerBotMat || 'back';
+  const dFrontGrain = (drawerFrontGrain === 'horizontal' || drawerFrontGrain === 'free') ? drawerFrontGrain : 'vertical';
+  const dFrontSetOn = (String(drawerFrontSet || '0') === '1');
   const effHangerFloorH = (hangerFloorH !== undefined && hangerFloorH !== '' && !isNaN(parseFloat(hangerFloorH))) ? Math.max(0, parseFloat(hangerFloorH)) : cdFromCm(190);
   const effHangerTopShelfOn = (hangerTopShelf !== undefined && hangerTopShelf !== '') ? (parseInt(hangerTopShelf) !== 0) : true;
   const effHangerTopGap = (hangerTopGap !== undefined && hangerTopGap !== '' && !isNaN(parseFloat(hangerTopGap))) ? Math.max(cdFromCm(2), parseFloat(hangerTopGap)) : cdFromCm(7);
@@ -14051,9 +14430,11 @@ function cdBuildParts(cfg) {
     }
 
     const shQty = (opts.shelves !== undefined) ? opts.shelves : shelves;
+    const shelfDepth = Math.max(cdFromCm(8), Ds - shFs);
+    const shelfFsTag = shFs > 0 ? ` (आगे से -${cdRoundUnit(shFs)}${window.currentUnit || 'cm'})` : '';
     if (shQty > 0 && Hu > minClearanceH) {
       groupedBays.forEach(g => {
-        parts.push({ name: tag + 'शेल्फ' + baySuffix(g), width: cdRoundUnit(Ds), length: g.rw, qty: shQty * g.count, edges: 'L1', material: mainMatName });
+        parts.push({ name: tag + 'शेल्फ' + shelfFsTag + baySuffix(g), width: cdRoundUnit(shelfDepth), length: g.rw, qty: shQty * g.count, edges: 'L1', material: mainMatName });
       });
     }
 
@@ -14071,6 +14452,8 @@ function cdBuildParts(cfg) {
     let outPattiLipW = cdFromCm(2);
     let outEffDrawBotGap = 0;
     let outDrawerFrontClear = 0;
+    let outCoverShelfSetback = 0;
+    let outCoverShelfD = Ds;
     let outDrawerBotSpec = null;
     if (!opts.noDrawers && drawers > 0) {
       const effFrontClear = cdResolveDrawerFrontClear(dFrontStyle, unitDoors, doorPlacement, drawerFrontClear);
@@ -14201,8 +14584,8 @@ function cdBuildParts(cfg) {
       const pattiSharesTopRail = (dRows === 1 && atTop && (f === '19' || !!opts.noTop));
       const pattiIntrude = hasTopPatti ? (pattiSharesTopRail ? Math.max(0, effPattiW - T) : effPattiW) : 0;
       const pattiClearH = hasTopPatti ? Math.max(cdFromCm(4), effDrawerH - pattiIntrude - cdFromCm(3.5)) : normalSideBoxH;
-      const sideBoxH = hasTopPatti ? Math.min(normalSideBoxH, pattiClearH) : normalSideBoxH;
-      const effSideH = ovNum('sideH') || sideBoxH;
+      const sideBoxH = cdRound1Dec(hasTopPatti ? Math.min(normalSideBoxH, pattiClearH) : normalSideBoxH);
+      const effSideH = cdRound1Dec(ovNum('sideH') || sideBoxH);
       outDrawerSideH = effSideH;
       const effSideD = ovNum('sideD') || drawerBoxD;
       const dBotTCmEff = (!dBotTSetting || dBotTSetting === 'auto')
@@ -14215,19 +14598,26 @@ function cdBuildParts(cfg) {
       const effBackH = ovNum('backH') || autoBackH;
       const effBotD = ovNum('botD') || bottomD;
 
+      // दराज़ कवर शेल्फ: जब दराज़ दरवाज़े के अंदर 7cm पीछे हो तो कवर शेल्फ माथे से 2.5cm आगे (= कुल 4.5cm छोटी)
+      const coverShelfSetback = outDrawerFrontClear > 0 ? Math.max(0, outDrawerFrontClear - cdFromCm(2.5)) : 0;
+      const coverShelfD = Math.max(cdFromCm(10), Ds - coverShelfSetback);
+      outCoverShelfSetback = coverShelfSetback;
+      outCoverShelfD = coverShelfD;
+      const coverShelfTag = coverShelfSetback > 0 ? ` (आगे से -${cdRoundUnit(coverShelfSetback)}${window.currentUnit || 'cm'})` : '';
+
       // दराज़ के ऊपर/नीचे खाली जगह या शेल्फ/हैंगर होने पर सेपरेटर शेल्फ लगाएँ
       const hasBelowSpace = (bankOffsetBot > T * 0.5);
       const hasAboveSpace = (Hi - (bankOffsetBot + drawBankH) > T * 0.5);
       const hasOpenSpace = hasBelowSpace || hasAboveSpace || shQty > 0 || !!cfg.hangerRod;
       if (dPos === 'middle' && hasBelowSpace && hasAboveSpace) {
         groupedBays.forEach(g => {
-          parts.push({ name: tag + 'दराज़ निचली शेल्फ' + baySuffix(g), width: cdRoundUnit(Ds), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
-          parts.push({ name: tag + 'दराज़ ऊपरी शेल्फ' + baySuffix(g), width: cdRoundUnit(Ds), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
+          parts.push({ name: tag + 'दराज़ निचली शेल्फ' + coverShelfTag + baySuffix(g), width: cdRoundUnit(coverShelfD), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
+          parts.push({ name: tag + 'दराज़ ऊपरी शेल्फ' + coverShelfTag + baySuffix(g), width: cdRoundUnit(coverShelfD), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
         });
       } else if (hasOpenSpace) {
         const sepShelfLabel = (dPos === 'top' || (dPos === 'middle' && hasBelowSpace && !hasAboveSpace)) ? 'दराज़ निचली शेल्फ' : 'दराज़ शेल्फ टॉप';
         groupedBays.forEach(g => {
-          parts.push({ name: tag + sepShelfLabel + baySuffix(g), width: cdRoundUnit(Ds), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
+          parts.push({ name: tag + sepShelfLabel + coverShelfTag + baySuffix(g), width: cdRoundUnit(coverShelfD), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
         });
       }
 
@@ -14323,14 +14713,15 @@ function cdBuildParts(cfg) {
       const ovBackW = ovNum('backW');
       const ovBotW = ovNum('botW');
 
-      drawerGroups.forEach(dg => {
+      drawerGroups.forEach((dg, dgIdx) => {
         const sfx = dgSuffix(dg);
+        const hingeSheetTag = outDrawerFrontClear > 0 ? ` • आगे से -${cdRoundUnit(outDrawerFrontClear)}${window.currentUnit || 'cm'}` : '';
         if (dg.hingeCount > 0) {
           parts.push({ name: tag + 'दराज़ हिंज L-पट्टी (4cm • आगे+अंदर)' + sfx, width: cdRoundUnit(hingePattiStripW), length: cdRoundUnit(drawBankH), qty: dg.hingeCount * 2 * dg.count, edges: 'L1', material: mainMatName });
-          parts.push({ name: tag + 'दराज़ हिंज साइड शीट (' + cdRoundUnit(hingePackW) + ' पैकिंग)' + sfx, width: cdRoundUnit(Ds), length: cdRoundUnit(drawBankH), qty: dg.hingeCount * dg.count, edges: 'L1', material: mainMatName });
+          parts.push({ name: tag + 'दराज़ हिंज साइड शीट (' + cdRoundUnit(hingePackW) + ' पैकिंग' + hingeSheetTag + ')' + sfx, width: cdRoundUnit(DsDraw), length: cdRoundUnit(drawBankH), qty: dg.hingeCount * dg.count, edges: 'L1', material: mainMatName });
         }
         if (isSideDraw && dCols > 1) {
-          parts.push({ name: tag + 'दराज़ डिवाइडर' + sfx, width: cdRoundUnit(Ds), length: cdRoundUnit(drawBankH), qty: (dCols - 1) * dg.count, edges: 'L1', material: mainMatName });
+          parts.push({ name: tag + 'दराज़ डिवाइडर' + sfx, width: cdRoundUnit(DsDraw), length: cdRoundUnit(drawBankH), qty: (dCols - 1) * dg.count, edges: 'L1', material: mainMatName });
         }
         const subSpaceW = isSideDraw ? Math.max(0.1, (dg.drawerSpaceW - (dCols - 1) * T) / dCols) : dg.drawerSpaceW;
         const autoFrontW = (dFrontStyle === 'overlay')
@@ -14341,18 +14732,31 @@ function cdBuildParts(cfg) {
         const innerBoxW = ovBackW > 0 ? ovBackW : Math.max(0.1, subSpaceW - drawerSlideAllowance - 2 * T);
         const botSpec = cdCalcDrawerBottomSpec(dBotTSetting, dBotMountSetting, dBotMatSetting, innerBoxW, effBotD, effSideD, T, tb, mainMatName, backMatName, ovBotW);
         outDrawerBotSpec = botSpec;
+        const rFrontW = cdRoundUnit(drawFrontW);
+        const grainNote = (dRows > 1 || dFrontGrain !== 'vertical')
+          ? (dFrontGrain === 'horizontal' ? ' • आड़ा ग्रेन' : (dFrontGrain === 'free' ? ' • फ्री रोटेट' : ' • खड़ा ग्रेन'))
+          : '';
+        const useSetGroup = (dFrontSetOn && dRows > 1);
+        const frontSetIdKey = useSetGroup ? `drwfset_${tag || 'm'}_${dgIdx}_${Date.now()}` : null;
+        const umTag = (chType === 'undermount') ? ` (-12mm हक -${botSpec.botTMm}mm तलिया)` : '';
         frontSlots.forEach(slot => {
-          parts.push({
-            name: tag + 'दराज़ फ्रंट (माथा)' + frontStyleNote + slot.tagStr + sfx,
-            width: slot.rfh,
-            length: cdRoundUnit(drawFrontW),
+          // खड़ा ग्रेन (डिफ़ॉल्ट): length = height (rfh) ताकि शीट की लंबाई वाले ग्रेन में खड़ी रहे
+          const pW = (dFrontGrain === 'horizontal') ? slot.rfh : rFrontW;
+          const pL = (dFrontGrain === 'horizontal') ? rFrontW : slot.rfh;
+          const pRow = {
+            name: tag + 'दराज़ फ्रंट (माथा)' + frontStyleNote + grainNote + (useSetGroup ? ' • सेट' : '') + slot.tagStr + sfx,
+            width: pW,
+            length: pL,
             qty: slot.count * dCols * dg.count,
             edges: 'L1L2W1W2',
-            material: mainMatName
-          });
+            material: mainMatName,
+            ignoreGrain: (dFrontGrain === 'free')
+          };
+          if (useSetGroup) pRow.setGroup = frontSetIdKey;
+          parts.push(pRow);
         });
-        parts.push({ name: tag + 'दराज़ अंदर का फ्रंट (फ्रेम वाला)' + sfx, width: cdRoundUnit(effBackH), length: cdRoundUnit(innerBoxW), qty: drawers * dg.count, edges: '', material: mainMatName });
-        parts.push({ name: tag + 'दराज़ बैक' + sfx, width: cdRoundUnit(effBackH), length: cdRoundUnit(innerBoxW), qty: drawers * dg.count, edges: '', material: mainMatName });
+        parts.push({ name: tag + 'दराज़ अंदर का फ्रंट (फ्रेम वाला)' + umTag + sfx, width: cdRoundUnit(effBackH), length: cdRoundUnit(innerBoxW), qty: drawers * dg.count, edges: '', material: mainMatName });
+        parts.push({ name: tag + 'दराज़ बैक' + umTag + sfx, width: cdRoundUnit(effBackH), length: cdRoundUnit(innerBoxW), qty: drawers * dg.count, edges: '', material: mainMatName });
         parts.push({ name: tag + `दराज़ बॉटम (तलिया • ${botSpec.mountLabel} • ${botSpec.botTMm}mm)` + sfx, width: cdRoundUnit(botSpec.w), length: cdRoundUnit(botSpec.d), qty: drawers * dg.count, edges: '', material: botSpec.mat });
 
         if (dPattiSideMode !== 'outside') {
@@ -14416,7 +14820,7 @@ function cdBuildParts(cfg) {
           });
         }
       }
-      parts.push({ name: tag + 'दराज़ साइड', width: cdRoundUnit(effSideH), length: cdRoundUnit(effSideD), qty: drawers * effComp * 2, edges: '', material: mainMatName });
+      parts.push({ name: tag + 'दराज़ साइड', width: cdRound1Dec(effSideH), length: cdRoundUnit(effSideD), qty: drawers * effComp * 2, edges: '', material: mainMatName });
     }
 
     if (f === '24') {
@@ -14459,7 +14863,7 @@ function cdBuildParts(cfg) {
         hasHangerTopShelf = true;
         hangerTopShelfFloorY = candidateShelfFloorY;
         groupedBays.forEach(g => {
-          parts.push({ name: tag + 'हैंगर टॉप शेल्फ' + baySuffix(g), width: cdRoundUnit(Ds), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
+          parts.push({ name: tag + 'हैंगर टॉप शेल्फ' + shelfFsTag + baySuffix(g), width: cdRoundUnit(shelfDepth), length: g.rw, qty: g.count, edges: 'L1', material: mainMatName });
         });
       }
     }
@@ -14473,12 +14877,15 @@ function cdBuildParts(cfg) {
       drawBankH: outDrawBankH, drawerBankOffsetBot: outBankOffsetBot, drawerAtTop: outDrawerAtTop, drawerAtBot: outDrawerAtBot,
       effDrawBotGap: outEffDrawBotGap,
       drawerFrontStyle: dFrontStyle, drawerFrontClear: outDrawerFrontClear, drawerCover: dCover,
+      coverShelfSetback: outCoverShelfSetback, coverShelfD: outCoverShelfD,
+      shelfFrontSetback: shFs, shelfDepth,
       drawerBottomGap: dBotGap, drawerTopCover: dTopCover, drawerTopGap: dTopGap,
       drawerHandleType: dHandleType, drawerHandlePos: dHandlePos,
       drawerBotT: outDrawerBotSpec ? outDrawerBotSpec.botT : cdFromCm((!dBotTSetting || dBotTSetting === 'auto') ? (tb > 0 ? tb * cdUnitFactorToCm() : 0.6) : (parseFloat(dBotTSetting) || 0.6)),
       drawerBotTMm: outDrawerBotSpec ? outDrawerBotSpec.botTMm : Math.round(((!dBotTSetting || dBotTSetting === 'auto') ? (tb > 0 ? tb * cdUnitFactorToCm() : 0.6) : (parseFloat(dBotTSetting) || 0.6)) * 10 * 10) / 10,
       drawerBotMount: dBotMountSetting,
       drawerBotMat: dBotMatSetting,
+      drawerFrontGrain: dFrontGrain, drawerFrontSet: dFrontSetOn ? '1' : '0',
       drawerFrontOverrideW: ovNum('frontW'), drawerFrontOverrideH: ovNum('frontH'),
       Ds, Dc, tb, bmode, backPatam: bp, fs, hasMainTop, mainTopD, mainTopW,
       hangerRod: !!cfg.hangerRod, hangerFloorH: effHangerFloorH, hangerTopShelf: effHangerTopShelfOn ? 1 : 0, hangerTopGap: effHangerTopGap,
@@ -14967,8 +15374,11 @@ window.cdGenerate = function() {
         drawerBotT: m.drawerBotT || 'auto',
         drawerBotMount: m.drawerBotMount || 'groove',
         drawerBotMat: m.drawerBotMat || 'back',
+        drawerFrontGrain: m.drawerFrontGrain || 'vertical',
+        drawerFrontSet: String(m.drawerFrontSet || '0'),
         drawerOverrides: cdNormOverrides(m.drawerOverrides),
         frontSetback: parseFloat(m.frontSetback) || 0,
+        shelfFrontSetback: parseFloat(m.shelfFrontSetback) || 0,
         hangerRod: parseInt(m.hangerRod) || 0,
         hangerFloorH: (m.hangerFloorH !== undefined && m.hangerFloorH !== '') ? (parseFloat(m.hangerFloorH) || 0) : cdFromCm(190),
         hangerTopShelf: (m.hangerTopShelf !== undefined && m.hangerTopShelf !== '') ? (parseInt(m.hangerTopShelf) ? 1 : 0) : 1,
@@ -15210,8 +15620,11 @@ window.cdGenerate = function() {
       drawerBotT: document.getElementById('cdAdvDrawerBotT')?.value || 'auto',
       drawerBotMount: document.getElementById('cdAdvDrawerBotMount')?.value || 'groove',
       drawerBotMat: document.getElementById('cdAdvDrawerBotMat')?.value || 'back',
+      drawerFrontGrain: document.getElementById('cdAdvDrawerFrontGrain')?.value || 'vertical',
+      drawerFrontSet: document.getElementById('cdAdvDrawerFrontSet')?.value || '0',
       drawerOverrides: cdNormOverrides(cdAdvDrawerOverrides),
       frontSetback: parseFloat(document.getElementById('cdAdvFs').value) || 0,
+      shelfFrontSetback: parseFloat(document.getElementById('cdAdvShelfFrontSetback')?.value) || 0,
       hangerRod: parseInt(document.getElementById('cdAdvHangerRod').value) || 0,
       back: String(document.getElementById('cdAdvBack').value) === '1',
       backT: parseFloat(document.getElementById('cdAdvBackT').value) || 0.6,
@@ -15278,8 +15691,11 @@ window.cdGenerate = function() {
       drawerBotT: document.getElementById('cdDrawerBotT')?.value || 'auto',
       drawerBotMount: document.getElementById('cdDrawerBotMount')?.value || 'groove',
       drawerBotMat: document.getElementById('cdDrawerBotMat')?.value || 'back',
+      drawerFrontGrain: document.getElementById('cdDrawerFrontGrain')?.value || 'vertical',
+      drawerFrontSet: document.getElementById('cdDrawerFrontSet')?.value || '0',
       drawerOverrides: cdNormOverrides(cdSingleDrawerOverrides),
       frontSetback: 0,
+      shelfFrontSetback: parseFloat(document.getElementById('cdShelfFrontSetback')?.value) || 0,
       hangerRod: parseInt(document.getElementById('cdHangerRod')?.value) || 0,
       back: String(document.getElementById('cdBack').value) === '1',
       backT: parseFloat(document.getElementById('cdBackT').value) || 0.6,
@@ -15365,7 +15781,7 @@ function cdComputeEstimateMetrics(cfg, parts) {
       doorCoreCm2 += aCm2;
     } else if (matStr.includes('अलग प्लिंथ') || matStr.includes('ब्लॉकबोर्ड') || nmStr.includes('अलग प्लिंथ')) {
       plinthCm2 += aCm2;
-    } else if (p.doorRole === 'chaukhat' || p.doorRole === 'chapti' || p.doorRole === 'jali') {
+    } else if (p.doorRole === 'chaukhat' || p.doorRole === 'chapti' || p.doorRole === 'jali' || p.doorRole === 'finish') {
       otherCm2 += aCm2;
     } else if (p.doorRole === 'sheet') {
       doorCm2 += aCm2;
@@ -15583,8 +15999,10 @@ function cdRenderHardware() {
     const L = cfg._doorLayout;
     const fCm = cdUnitFactorToCm();
     const nL = L.leafCount;
-    const hPerLeaf = (L.leafH * fCm > 185) ? 4 : 3;
-    const chaptiRunM = ((2 * L.leafH + 2 * Math.max(0, L.leafW - 2 * L.chaptiW)) * fCm * nL) / 100;
+    const hPerLeaf = L.hingePerLeaf || ((L.leafH * fCm > 185) ? 4 : 3);
+    const chHoriz = (L.chaptiJoint === 'miter') ? L.leafW : Math.max(0, L.leafW - 2 * L.chaptiW);
+    const chaptiRunM = ((2 * L.leafH + 2 * chHoriz) * fCm * nL) / 100;
+    const isSolidCore = (L.coreType === 'solidBoard');
     const pattiRunM = ((2 * L.coreH + 2 * L.horizRailTopLen + L.horizCount * L.cavityW + L.vertCount * L.cavityH) * fCm * nL) / 100;
     hwList = [];
     if (L.hasFrame) hwList.push({ name: 'चौखट होल्डफास्ट (Holdfast)', qty: (L.frameSides === 4 ? 8 : 6) + ' pcs' });
@@ -15593,14 +16011,21 @@ function cdRenderHardware() {
     hwList.push({ name: 'टावर बोल्ट (चिटकनी ऊपर/नीचे)', qty: (2 * nL) + ' pcs' });
     hwList.push({ name: 'एल्ड्रॉप / कुंडी सेट', qty: '1 सेट' });
     hwList.push({ name: 'डोर स्टॉपर / मैग्नेट', qty: nL + ' pcs' });
-    if (L.chaptiW > 0) hwList.push({ name: `चपटी लकड़ी (${cdRoundUnit(L.chaptiW)}×${cdRoundUnit(L.doorThick)}cm)`, qty: `${(chaptiRunM * 1.05).toFixed(1)} m (${Math.round(chaptiRunM * 3.44)} ft)` });
-    hwList.push({ name: `अंदर फ्रेम बत्तन (${cdRoundUnit(L.sidePattiW)}/${cdRoundUnit(L.midPattiW)}cm)`, qty: `${(pattiRunM * 1.05).toFixed(1)} m (${Math.round(pattiRunM * 3.44)} ft)` });
+    if (L.chaptiW > 0) hwList.push({ name: `चपटी लकड़ी (${cdRoundUnit(L.chaptiW)}×${cdRoundUnit(L.doorThick)}cm${L.chaptiJoint === 'miter' ? ' • 45° कलम' : ''})`, qty: `${(chaptiRunM * 1.05).toFixed(1)} m (${Math.round(chaptiRunM * 3.44)} ft)` });
+    if (isSolidCore) {
+      hwList.push({ name: `HDHMR कोर बोर्ड (${cdRoundUnit(L.doorThick)}cm)`, qty: `${nL} पीस (${cdRoundUnit(L.coreW)}×${cdRoundUnit(L.coreH)}${window.currentUnit || 'cm'})` });
+    } else {
+      hwList.push({ name: `अंदर फ्रेम बत्तन (${cdRoundUnit(L.sidePattiW)}/${cdRoundUnit(L.midPattiW)}cm)`, qty: `${(pattiRunM * 1.05).toFixed(1)} m (${Math.round(pattiRunM * 3.44)} ft)` });
+    }
+    if (L.hasInnerFrame) hwList.push({ name: `अंदरूनी फ़्रेम (${cdRoundUnit(L.innerFrameThick)}×${cdRoundUnit(L.innerFrameDepth)}cm)`, qty: (L.frameSides === 4 ? 4 : 3) + ' पट्टी' });
+    if (L.hasStopper) hwList.push({ name: 'स्टॉपर / पटाम पट्टी', qty: '3 पट्टी' });
+    if (L.hasArchitrave > 0) hwList.push({ name: `आर्किट्रेव ट्रिम (${L.hasArchitrave} साइड)`, qty: (L.hasArchitrave * 3) + ' पट्टी' });
     if (L.hasJali) {
       hwList.push({ name: 'जाली पल्ला SS हिंज + स्प्रिंग', qty: `${(3 * nL)} हिंज + ${nL} क्लोज़र` });
     }
     const est = cdComputeEstimateMetrics(cfg, cdLastParts);
     cfg._lastEstimate = est;
-    hwList.push({ name: `दरवाज़ा शीट (${L.sheetMm}mm × ${2 * nL} पैनल)`, qty: `${est.doorSqFt.toFixed(1)} Sq.Ft (~${Math.max(1, Math.ceil(est.doorSqFt / 28))} शीट)` });
+    hwList.push({ name: isSolidCore ? `दरवाज़ा कोर (${cdRoundUnit(L.doorThick)}cm × ${nL} पैनल)` : `दरवाज़ा शीट (${L.sheetMm}mm × ${2 * nL} पैनल)`, qty: `${est.doorSqFt.toFixed(1)} Sq.Ft (~${Math.max(1, Math.ceil(est.doorSqFt / 28))} शीट)` });
     hwList.push({ name: 'फेविकोल / वुड ग्लू व कील', qty: `${Math.max(1, Math.ceil(nL * 1.5))} kg` });
 
     wrap.innerHTML = hwList.map(h => `<div class="cd-hw-item"><span>${h.name}</span> <span class="cd-hw-qty">${h.qty}</span></div>`).join('');
@@ -15932,7 +16357,7 @@ function cdRenderPartsTable() {
   let total = 0;
 
   if (cdLastParts.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#999;padding:20px;">कोई पुर्ज़ा नहीं</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#999;padding:20px;">कोई पुर्ज़ा नहीं</td></tr>';
     tfoot.innerHTML = '';
     document.getElementById('cdPartCount').textContent = '(0 पुर्ज़े)';
     if (typeof window.cdUpdateMicaSummary === 'function') window.cdUpdateMicaSummary();
@@ -16052,6 +16477,23 @@ function cdRenderPartsTable() {
     mStack.appendChild(mRowT); mStack.appendChild(mRowB);
     tdM.appendChild(mStack); tr.appendChild(tdM);
 
+    const tdRot = document.createElement('td'); tdRot.style.textAlign = 'center';
+    const rotBtn = document.createElement('button');
+    rotBtn.type = 'button';
+    const isFreeRot = !!p.ignoreGrain;
+    rotBtn.className = 'cd-edge-btn' + (isFreeRot ? ' cd-on' : '');
+    rotBtn.style.cssText = isFreeRot
+      ? 'width:auto;padding:3px 6px;font-size:0.72em;background:#0f766e;border-color:#0f766e;color:#fff;font-weight:700;white-space:nowrap;'
+      : 'width:auto;padding:3px 6px;font-size:0.72em;background:#f8fafc;border-color:#cbd5e1;color:#475569;font-weight:600;white-space:nowrap;';
+    rotBtn.textContent = isFreeRot ? '↻ फ्री' : '↻ लॉक';
+    rotBtn.title = isFreeRot ? 'ग्रेन हटाया हुआ — शीट पर फ्री रोटेट होगा (टैप करके बंद करें)' : 'ग्रेन का ध्यान रहेगा (टैप करके ग्रेन हटाएँ / फ्री रोटेट)';
+    rotBtn.onclick = function() {
+      cdLastParts[i].ignoreGrain = !cdLastParts[i].ignoreGrain;
+      cdRenderPartsTable();
+      cdUpdateCopyTextArea();
+    };
+    tdRot.appendChild(rotBtn); tr.appendChild(tdRot);
+
     const tdDel = document.createElement('td');
     const delBtn = document.createElement('button');
     delBtn.type = 'button'; delBtn.className = 'cd-del-btn'; delBtn.innerHTML = '✕';
@@ -16065,7 +16507,7 @@ function cdRenderPartsTable() {
     tbody.appendChild(tr);
   });
 
-  tfoot.innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="3"></td></tr>';
+  tfoot.innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="4"></td></tr>';
   document.getElementById('cdPartCount').textContent = '(' + cdLastParts.length + ' प्रकार, कुल ' + total + ' पीस)';
   if (typeof window.cdUpdateMicaSummary === 'function') window.cdUpdateMicaSummary();
 }
@@ -16092,7 +16534,11 @@ function cdUpdateCopyTextArea() {
     header = `${projLine}दरवाज़े (${DL.totalDoorQty} नं.): ${summaryDoors} | चपटी ${cdRoundUnit(DL.chaptiW)}${u} (${cdRoundUnit(DL.pattiStockLen)}${u} वाली ${DL.pattiPack.stickCount} पट्टियाँ) | ${DL.sheetMm}mm शीट (-${cdRoundUnit(2*DL.chaptiW)}${u}) | 18mm ब्लॉकबोर्ड फ्रेम (${cdRoundUnit(DL.sidePattiW)}/${cdRoundUnit(DL.midPattiW)}${u})\n`;
   } else if (cfg.isDoorMode && cfg._doorLayout) {
     const DL = cfg._doorLayout;
-    header = `${projLine}दरवाज़ा व चौखट ${cdRoundUnit(DL.W)}×${cdRoundUnit(DL.H)} ${u} | पल्ला: ${cdRoundUnit(DL.leafW)}×${cdRoundUnit(DL.leafH)}×${cdRoundUnit(DL.doorThick)} ${u} | ${DL.sheetMm}mm शीट: ${cdRoundUnit(DL.sheetW)}×${cdRoundUnit(DL.sheetH)} ${u} | चपटी ${cdRoundUnit(DL.chaptiW)}${u} + फ्रेम ${cdRoundUnit(DL.sidePattiW)}/${cdRoundUnit(DL.midPattiW)}${u}\n`;
+    const coreTxt = DL.coreType === 'solidBoard'
+      ? `${DL.sheetMatType || 'HDHMR'} कोर: ${cdRoundUnit(DL.coreW)}×${cdRoundUnit(DL.coreH)} ${u}`
+      : `${DL.sheetMm}mm ${DL.sheetMatType || 'HDHMR'} शीट: ${cdRoundUnit(DL.sheetW)}×${cdRoundUnit(DL.sheetH)} ${u} | फ्रेम ${cdRoundUnit(DL.sidePattiW)}/${cdRoundUnit(DL.midPattiW)}${u}`;
+    const inFrTxt = DL.hasInnerFrame ? ` | अंदरूनी फ़्रेम: ${cdRoundUnit(DL.innerFrameThick)}×${cdRoundUnit(DL.innerFrameDepth)}${u}` : '';
+    header = `${projLine}दरवाज़ा व चौखट ${cdRoundUnit(DL.W)}×${cdRoundUnit(DL.H)} ${u}${inFrTxt} | पल्ला: ${cdRoundUnit(DL.leafW)}×${cdRoundUnit(DL.leafH)}×${cdRoundUnit(DL.doorThick)} ${u} | ${coreTxt} | वुड पट्टी ${cdRoundUnit(DL.chaptiW)}${u}${DL.chaptiJoint === 'miter' ? ' (45° कलम)' : ''} | कब्ज़े: ${(DL.hingePerLeaf || 4) * DL.leafCount}\n`;
   }
   const fmtMicaTag = (p) => {
     const isSame = document.getElementById('cdAutoMicaSameMode')?.value === 'same';
@@ -16112,7 +16558,7 @@ function cdUpdateCopyTextArea() {
     if (!t && !b) return '';
     return ` [माइका: ${[t ? 'T:' + t : '', b ? 'B:' + b : ''].filter(Boolean).join(',')}]`;
   };
-  const lines = cdLastParts.map((p, i) => `${i + 1}. ${p.name}: ${p.width} × ${p.length} ${u} × ${p.qty}${p.edges ? ' (टेप ' + p.edges + ')' : ''}${fmtMicaTag(p)}${p.material && String(p.material).includes('दरवाज़ा फ्रेम') ? ' [18mm ब्लॉकबोर्ड]' : (p.material && String(p.material).includes('अलग प्लिंथ') ? ' [अलग शीट: ब्लॉकबोर्ड]' : '')}`);
+  const lines = cdLastParts.map((p, i) => `${i + 1}. ${p.name}: ${p.width} × ${p.length} ${u} × ${p.qty}${p.edges ? ' (टेप ' + p.edges + ')' : ''}${p.ignoreGrain ? ' [फ्री रोटेट]' : ''}${fmtMicaTag(p)}${p.material && String(p.material).includes('दरवाज़ा फ्रेम') ? ' [18mm ब्लॉकबोर्ड]' : (p.material && String(p.material).includes('अलग प्लिंथ') ? ' [अलग शीट: ब्लॉकबोर्ड]' : '')}`);
   const hwText = document.getElementById('cdHardwareList')?.innerText?.replace(/\n+/g, ', ') || '';
   const est = cfg._lastEstimate || cdComputeEstimateMetrics(cfg, cdLastParts);
   const estLine = est ? `\nमाप (W×H): ${Number(est.frontWft.toFixed(2))}×${Number(est.frontHft.toFixed(2))} ft = ${est.billableFrontSqFt.toFixed(2)} Sq.Ft | शीट/बोर्ड: ${est.mainSqFt.toFixed(1)} Sq.Ft (~${est.mainSheets} शीट)` + (est.doorCoreSqFt > 0 ? `, 18mm ब्लॉकबोर्ड फ्रेम ${est.doorCoreSqFt.toFixed(1)} Sq.Ft (~${est.doorCoreSheets} शीट)` : '') + (est.plinthSqFt > 0 ? `, अलग प्लिंथ ${est.plinthSqFt.toFixed(1)} Sq.Ft (~${est.plinthSheets} शीट)` : '') + (est.backSqFt > 0 ? `, बैक ${est.backSqFt.toFixed(1)} Sq.Ft` : '') + (est.grandTotal > 0 ? ` | कुल अनुमान: ₹${est.grandTotal.toLocaleString('en-IN')}` : '') : '';
@@ -16123,7 +16569,7 @@ function cdUpdateTotal() {
   let total = 0;
   cdLastParts.forEach(p => total += p.qty);
   document.getElementById('cdPartCount').textContent = '(' + cdLastParts.length + ' प्रकार, कुल ' + total + ' पीस)';
-  document.getElementById('cdPartsFoot').innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="3"></td></tr>';
+  document.getElementById('cdPartsFoot').innerHTML = '<tr class="cd-total-row"><td colspan="4" style="text-align:right;padding-right:6px;">कुल पीस →</td><td style="text-align:right;padding-right:6px;">' + total + '</td><td colspan="4"></td></tr>';
   cdRenderHardware();
   cdUpdateCopyTextArea();
 }
@@ -17433,9 +17879,11 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
     const hasOpenSpace = hasBelowSpace || hasAboveSpace || (targetCfg.shelves || 0) > 0 || !!(targetCfg.hangerRod && !boxOpts.noHanger);
     sideDrawBankTopY = bankTopY;
     sideDrawBankH = drawBankH;
+    const covSbPx = (layout && layout.coverShelfSetback > 0) ? (layout.coverShelfSetback * fCm) : 0;
+    const covShelfWSide = Math.max(2, shelfW - covSbPx);
     if (dPos === 'middle' && hasBelowSpace && hasAboveSpace) {
-      out += `<rect x="${shelfX}" y="${bankTopY - T}" width="${shelfW}" height="${Math.max(1, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1' : '0.7'}" />`;
-      out += `<rect x="${shelfX}" y="${bankBotY}" width="${shelfW}" height="${Math.max(1, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1' : '0.7'}" />`;
+      out += `<rect x="${shelfX}" y="${bankTopY - T}" width="${covShelfWSide}" height="${Math.max(1, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1' : '0.7'}" />`;
+      out += `<rect x="${shelfX}" y="${bankBotY}" width="${covShelfWSide}" height="${Math.max(1, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1' : '0.7'}" />`;
       openStartY = usableTopY;
       openEndY = bankTopY - T;
       sideLowerStartY = bankBotY + T;
@@ -17450,7 +17898,7 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
         openStartY = usableTopY;
         openEndY = sepShelfY;
       }
-      out += `<rect x="${shelfX}" y="${sepShelfY}" width="${shelfW}" height="${Math.max(1, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1' : '0.7'}" />`;
+      out += `<rect x="${shelfX}" y="${sepShelfY}" width="${covShelfWSide}" height="${Math.max(1, T)}" fill="${pal.boardFill}" stroke="${pal.boardStroke}" stroke-width="${pal.isCad ? '1' : '0.7'}" />`;
     } else {
       openStartY = usableTopY;
       openEndY = usableTopY;
@@ -17682,15 +18130,17 @@ function cdDrawSideViewSvg(cfg, originX, originY, fCm, u, fTxt, modIdxOverride, 
     const stA = Math.max(4, shZoneEndSide - shZoneStartSide);
     const sp = stA / (shelvesN + 1);
     const sideShRectH = Math.max(1, T * 0.85);
+    const shFsPxSide = Math.max(0, (layout && layout.shelfFrontSetback) || targetCfg.shelfFrontSetback || 0) * fCm;
+    const regShelfWSide = Math.max(2, shelfW - shFsPxSide);
     const sideShInfo = (showDet || pal.isCad) ? cdFindPartInfo(resolvedModIdx, p => p.name.includes('शेल्फ') && !p.name.includes('दराज़') && !p.name.includes('हैंगर')) : null;
     for (let i = 1; i <= shelvesN; i++) {
       const sy = shZoneStartSide + i * sp;
       const shTopY = sy - T * 0.4;
       sideShelfYs.push({ top: shTopY, bot: shTopY + sideShRectH });
-      out += `<rect x="${shelfX}" y="${shTopY}" width="${shelfW}" height="${sideShRectH}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
-      if ((showDet || pal.isCad) && shelfW >= 24) {
-        const sLbl = sideShInfo ? `शेल्फ ${sideShInfo.part.width}×${sideShInfo.part.length}` : `शेल्फ ग:${cdRoundUnit(shelfW / fCm)} (मो.${cdRoundUnit(targetCfg.T)})`;
-        out += `<text x="${shelfX + shelfW / 2}" y="${shTopY - 1.5}" font-size="${Math.max(2.5, fTxt * 0.58)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.5" text-anchor="middle">${sLbl}</text>`;
+      out += `<rect x="${shelfX}" y="${shTopY}" width="${regShelfWSide}" height="${sideShRectH}" fill="${pal.shelfFill}" stroke="${pal.shelfStroke}" stroke-width="${pal.isCad ? '0.95' : '0.7'}" />`;
+      if ((showDet || pal.isCad) && regShelfWSide >= 24) {
+        const sLbl = sideShInfo ? `शेल्फ ${sideShInfo.part.width}×${sideShInfo.part.length}` : `शेल्फ ग:${cdRoundUnit(regShelfWSide / fCm)} (मो.${cdRoundUnit(targetCfg.T)})`;
+        out += `<text x="${shelfX + regShelfWSide / 2}" y="${shTopY - 1.5}" font-size="${Math.max(2.5, fTxt * 0.58)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#ffffff" stroke-width="1.5" text-anchor="middle">${sLbl}</text>`;
       }
     }
 
@@ -19384,6 +19834,8 @@ function cdDrawSvgPreview() {
       const frameFill = pal.isCad ? 'url(#cdHatchWood)' : '#7c2d12';
       const frameStroke = pal.isCad ? '#0f172a' : '#451a03';
 
+      const inFrT = (L.hasFrame && L.hasInnerFrame) ? (L.innerFrameThick * fCm) : 0;
+      const totFrT = L.hasFrame ? (frF + inFrT) : 0;
       // 1) FRONT ELEVATION
       if (L.hasFrame) {
         s += `<rect x="${ox}" y="${oy}" width="${frF}" height="${Hd}" fill="${frameFill}" fill-opacity="${pal.isCad ? '0.9' : '0.86'}" stroke="${frameStroke}" stroke-width="1" />`;
@@ -19394,35 +19846,55 @@ function cdDrawSvgPreview() {
         } else {
           s += `<line x1="${ox - 4}" y1="${oy + Hd}" x2="${ox + Wd + 4}" y2="${oy + Hd}" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />`;
         }
-        // Dashed rebate line
-        const rx = ox + frF - reb;
-        const ry = oy + frF - reb;
-        if (L.frameSides === 4) {
-          s += `<rect x="${rx}" y="${ry}" width="${patW}" height="${patH}" fill="none" stroke="#ea580c" stroke-width="0.7" stroke-dasharray="2.5,1.5" />`;
+        if (L.hasInnerFrame && inFrT > 0.3) {
+          const inFill = pal.isCad ? 'url(#cdHatchPly)' : '#b45309';
+          const inH = Hd - (L.frameSides === 4 ? 2 * frF : frF);
+          s += `<rect x="${ox + frF}" y="${oy + frF}" width="${inFrT}" height="${inH}" fill="${inFill}" stroke="${frameStroke}" stroke-width="0.75" />`;
+          s += `<rect x="${ox + Wd - frF - inFrT}" y="${oy + frF}" width="${inFrT}" height="${inH}" fill="${inFill}" stroke="${frameStroke}" stroke-width="0.75" />`;
+          s += `<rect x="${ox + frF + inFrT}" y="${oy + frF}" width="${Math.max(2, Wd - 2 * totFrT)}" height="${inFrT}" fill="${inFill}" stroke="${frameStroke}" stroke-width="0.75" />`;
+          if (L.frameSides === 4) {
+            s += `<rect x="${ox + frF + inFrT}" y="${oy + Hd - totFrT}" width="${Math.max(2, Wd - 2 * totFrT)}" height="${inFrT}" fill="${inFill}" stroke="${frameStroke}" stroke-width="0.75" />`;
+          }
         } else {
-          s += `<polyline points="${rx},${oy + Hd} ${rx},${ry} ${rx + patW},${ry} ${rx + patW},${oy + Hd}" fill="none" stroke="#ea580c" stroke-width="0.7" stroke-dasharray="2.5,1.5" />`;
+          // Dashed rebate line (single frame mode)
+          const rx = ox + frF - reb;
+          const ry = oy + frF - reb;
+          if (L.frameSides === 4) {
+            s += `<rect x="${rx}" y="${ry}" width="${patW}" height="${patH}" fill="none" stroke="#ea580c" stroke-width="0.7" stroke-dasharray="2.5,1.5" />`;
+          } else {
+            s += `<polyline points="${rx},${oy + Hd} ${rx},${ry} ${rx + patW},${ry} ${rx + patW},${oy + Hd}" fill="none" stroke="#ea580c" stroke-width="0.7" stroke-dasharray="2.5,1.5" />`;
+          }
         }
       } else {
         s += `<rect x="${ox}" y="${oy}" width="${Wd}" height="${Hd}" fill="none" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="4,2" />`;
       }
 
-      const openX0 = ox + (L.hasFrame ? (frF - reb) : 0);
-      const openY0 = oy + (L.hasFrame ? (frF - reb) : 0);
+      const openX0 = ox + (L.hasFrame ? (L.hasInnerFrame ? totFrT : (frF - reb)) : 0);
+      const openY0 = oy + (L.hasFrame ? (L.hasInnerFrame ? totFrT : (frF - reb)) : 0);
       for (let li = 0; li < L.leafCount; li++) {
         const lx = openX0 + sGap + li * (spanLeafW + cGap);
         const ly = openY0 + tGap;
         const st2d = cdGet2dPanelStyle(pMeta, pal, 'door', li, L.leafCount, false);
         // 4-side Chapti outer border
         s += `<rect x="${lx}" y="${ly}" width="${spanLeafW}" height="${spanLeafH}" fill="${pal.isCad ? 'url(#cdHatchPly)' : '#b45309'}" stroke="${frameStroke}" stroke-width="0.9" />`;
-        // Sheet panel inside (or over) Chapti
+        // Sheet / Solid HDHMR Core panel inside (or over) Chapti
         const shX = lx + chW, shY = ly + chW;
         const shW = Math.max(4, spanLeafW - 2 * chW);
         const shH = Math.max(8, spanLeafH - 2 * chW);
-        s += `<rect x="${shX}" y="${shY}" width="${shW}" height="${shH}" fill="${st2d.fill}" fill-opacity="${st2d.op}" stroke="${pal.doorStroke}" stroke-width="0.75" />`;
+        const isSolidCore2d = (L.coreType === 'solidBoard');
+        const panelFill = isSolidCore2d ? '#4d7c66' : st2d.fill;
+        const panelOp = isSolidCore2d ? '0.92' : st2d.op;
+        s += `<rect x="${shX}" y="${shY}" width="${shW}" height="${shH}" fill="${panelFill}" fill-opacity="${panelOp}" stroke="${pal.doorStroke}" stroke-width="0.75" />`;
+        if (L.chaptiJoint === 'miter' && chW > 1) {
+          s += `<line x1="${lx}" y1="${ly}" x2="${shX}" y2="${shY}" stroke="${frameStroke}" stroke-width="0.75" />`;
+          s += `<line x1="${lx + spanLeafW}" y1="${ly}" x2="${shX + shW}" y2="${shY}" stroke="${frameStroke}" stroke-width="0.75" />`;
+          s += `<line x1="${lx}" y1="${ly + spanLeafH}" x2="${shX}" y2="${shY + shH}" stroke="${frameStroke}" stroke-width="0.75" />`;
+          s += `<line x1="${lx + spanLeafW}" y1="${ly + spanLeafH}" x2="${shX + shW}" y2="${shY + shH}" stroke="${frameStroke}" stroke-width="0.75" />`;
+        }
         s += cdGet2dAluFrameSvg(pMeta, shX, shY, shW, shH);
 
         // X-Ray overlay of internal battens
-        if (cdXrayMode) {
+        if (cdXrayMode && !isSolidCore2d) {
           const sp = L.sidePattiW * fCm;
           const mp = L.midPattiW * fCm;
           s += `<rect x="${shX}" y="${shY}" width="${shW}" height="${shH}" fill="none" stroke="#0369a1" stroke-width="0.7" stroke-dasharray="3,2" />`;
@@ -19437,18 +19909,27 @@ function cdDrawSvgPreview() {
           }
         }
 
-        // Hinge swing lines & handle
+        // Hinge swing lines, exact hinge barrels & handle
         const hSide = L.leafCount === 2 ? (li === 0 ? 'left' : 'right') : L.doorSwing;
         const hndX = hSide === 'left' ? (lx + spanLeafW - 7) : (lx + 7);
         const hxPin = hSide === 'left' ? lx : (lx + spanLeafW);
+        const hBarCount = L.hingePerLeaf || 3;
+        for (let hi = 0; hi < hBarCount; hi++) {
+          const hyFrac = hBarCount === 4 ? (0.09 + hi * 0.273) : (0.12 + hi * 0.38);
+          const hy = ly + spanLeafH * hyFrac - 3;
+          s += `<rect x="${hxPin - 1.2}" y="${hy}" width="2.4" height="6" rx="0.8" fill="#1e293b" stroke="#e2e8f0" stroke-width="0.4" />`;
+        }
         s += `<line x1="${hxPin}" y1="${ly}" x2="${hndX}" y2="${ly + spanLeafH / 2}" stroke="${pal.doorDetail}" stroke-width="0.7" stroke-dasharray="3,2" />`;
         s += `<line x1="${hxPin}" y1="${ly + spanLeafH}" x2="${hndX}" y2="${ly + spanLeafH / 2}" stroke="${pal.doorDetail}" stroke-width="0.7" stroke-dasharray="3,2" />`;
         const gripDir = hSide === 'left' ? -7 : 7;
         s += `<rect x="${hndX - 1.4}" y="${ly + spanLeafH * 0.49}" width="2.8" height="9" rx="1" fill="#0f172a" />`;
         s += `<line x1="${hndX}" y1="${ly + spanLeafH * 0.5}" x2="${hndX + gripDir}" y2="${ly + spanLeafH * 0.5}" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />`;
         if (cdDetailMode) {
-          s += `<text x="${lx + spanLeafW / 2}" y="${ly + spanLeafH * 0.45}" font-size="${fTxt}" font-family="Inter" font-weight="800" fill="${st2d.isDark ? '#fff' : '#0f172a'}" paint-order="stroke" stroke="${st2d.isDark ? '#0f172a' : '#fff'}" stroke-width="2.2" text-anchor="middle">${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}</text>`;
-          s += `<text x="${lx + spanLeafW / 2}" y="${ly + spanLeafH * 0.54}" font-size="${Math.max(3.8, fTxt * 0.85)}" font-family="Inter" font-weight="700" fill="#0369a1" paint-order="stroke" stroke="#fff" stroke-width="2" text-anchor="middle">शीट ${L.sheetMm}mm: ${cdRoundUnit(L.sheetW)}×${cdRoundUnit(L.sheetH)}</text>`;
+          s += `<text x="${lx + spanLeafW / 2}" y="${ly + spanLeafH * 0.45}" font-size="${fTxt}" font-family="Inter" font-weight="800" fill="${(isSolidCore2d || st2d.isDark) ? '#fff' : '#0f172a'}" paint-order="stroke" stroke="${(isSolidCore2d || st2d.isDark) ? '#0f172a' : '#fff'}" stroke-width="2.2" text-anchor="middle">${cdRoundUnit(L.leafW)} × ${cdRoundUnit(L.leafH)} ${u}</text>`;
+          const subLbl = isSolidCore2d
+            ? `HDHMR कोर: ${cdRoundUnit(L.coreW)}×${cdRoundUnit(L.coreH)}${L.chaptiJoint === 'miter' ? ' • 45°' : ''}`
+            : `शीट ${L.sheetMm}mm: ${cdRoundUnit(L.sheetW)}×${cdRoundUnit(L.sheetH)}`;
+          s += `<text x="${lx + spanLeafW / 2}" y="${ly + spanLeafH * 0.54}" font-size="${Math.max(3.8, fTxt * 0.85)}" font-family="Inter" font-weight="700" fill="${isSolidCore2d ? '#dcfce7' : '#0369a1'}" paint-order="stroke" stroke="${isSolidCore2d ? '#0f172a' : '#fff'}" stroke-width="2" text-anchor="middle">${subLbl}</text>`;
         }
       }
       if (L.hasJali && cdDetailMode) {
@@ -19479,6 +19960,22 @@ function cdDrawSvgPreview() {
 
       // Chapti frame outer border
       s += `<rect x="${cx}" y="${cy}" width="${spanLeafW}" height="${spanLeafH}" fill="${pal.isCad ? 'url(#cdHatchDark)' : '#9a3412'}" stroke="${frameStroke}" stroke-width="1" />`;
+      if (L.coreType === 'solidBoard') {
+        s += `<rect x="${coreDrawX}" y="${coreDrawY}" width="${coreDrawW}" height="${coreDrawH}" fill="#4d7c66" stroke="#1e293b" stroke-width="0.85" />`;
+        if (L.chaptiJoint === 'miter' && chW > 1) {
+          s += `<line x1="${cx}" y1="${cy}" x2="${coreDrawX}" y2="${coreDrawY}" stroke="${frameStroke}" stroke-width="0.8" />`;
+          s += `<line x1="${cx + spanLeafW}" y1="${cy}" x2="${coreDrawX + coreDrawW}" y2="${coreDrawY}" stroke="${frameStroke}" stroke-width="0.8" />`;
+          s += `<line x1="${cx}" y1="${cy + spanLeafH}" x2="${coreDrawX}" y2="${coreDrawY + coreDrawH}" stroke="${frameStroke}" stroke-width="0.8" />`;
+          s += `<line x1="${cx + spanLeafW}" y1="${cy + spanLeafH}" x2="${coreDrawX + coreDrawW}" y2="${coreDrawY + coreDrawH}" stroke="${frameStroke}" stroke-width="0.8" />`;
+        }
+        s += `<text x="${coreDrawX + coreDrawW * 0.5}" y="${coreDrawY + coreDrawH * 0.44}" font-size="${Math.max(4, fTxt * 0.92)}" font-family="Inter" font-weight="800" fill="#fff" text-anchor="middle">ठोस HDHMR कोर</text>`;
+        s += `<text x="${coreDrawX + coreDrawW * 0.5}" y="${coreDrawY + coreDrawH * 0.52}" font-size="${Math.max(3.6, fTxt * 0.8)}" font-family="Inter" font-weight="700" fill="#dcfce7" text-anchor="middle">${cdRoundUnit(L.coreW)} × ${cdRoundUnit(L.coreH)} ${u}</text>`;
+        s += `<text x="${coreDrawX + coreDrawW * 0.5}" y="${coreDrawY + coreDrawH * 0.59}" font-size="${Math.max(3.4, fTxt * 0.74)}" font-family="Inter" font-weight="700" fill="#fef08a" text-anchor="middle">लिपिंग ${cdRoundUnit(L.chaptiW)}×${cdRoundUnit(L.doorThick)}${u}${L.chaptiJoint === 'miter' ? ' • 45° कलम' : ''}</text>`;
+        s += cdCadDimH(cx, cx + spanLeafW, cy - 12, `पल्ला: ${cdRoundUnit(L.leafW)} ${u}`, fDim, { refY: cy });
+        s += cdCadDimV(cx + spanLeafW + 14, cy, cy + spanLeafH, `${cdRoundUnit(L.leafH)} ${u}`, fDim, { refX: cx + spanLeafW });
+        s += `<text x="${cx + spanLeafW / 2}" y="${oy + Hd + 18}" font-size="${Math.max(4.2, fTxt)}" font-family="Inter" font-weight="bold" fill="${pal.titleColor}" text-anchor="middle">2. पल्ला संरचना (ठोस बोर्ड + लिपिंग ${cdRoundUnit(L.doorThick)}${u})</text>`;
+        return s;
+      }
       // Hollow cavity background
       s += `<rect x="${coreDrawX}" y="${coreDrawY}" width="${coreDrawW}" height="${coreDrawH}" fill="#f8fafc" stroke="#334155" stroke-width="0.7" />`;
       // Left & Right 12cm stiles
@@ -21242,7 +21739,9 @@ window.cdSendToLayout = function() {
         materialLabel: p.material || '',
         sunmicaTop: resolveMicaId(p.sunmicaT, partMatId),
         sunmicaBottom: resolveMicaId(p.sunmicaB, partMatId),
-        shape: autoShape
+        shape: autoShape,
+        allowRotationOnGrainedSheet: !!p.ignoreGrain,
+        setGroup: p.setGroup || null
       };
     }));
     if (typeof window.cdPopulateAutoMicaDropdowns === 'function') window.cdPopulateAutoMicaDropdowns();
@@ -24389,12 +24888,43 @@ const workerCode = `
             if (!Array.isArray(partsList) || partsList.length === 0) return 0;
             isLoadedFromHistory = false;
             let added = 0;
+            const setIdMap = {};
             partsList.forEach(item => {
                 const w_cm = convertToCm(parseFloat(item.width), currentUnit);
                 const l_cm = convertToCm(parseFloat(item.length), currentUnit);
                 const q = Math.max(1, parseInt(item.qty) || 1);
                 if (isNaN(w_cm) || isNaN(l_cm) || w_cm <= 0 || l_cm <= 0) return;
                 const edgeStr = (item.edges || '').toUpperCase();
+                const hasSetGroup = !!(item.setGroup && q > 0);
+                if (hasSetGroup) {
+                    if (!setIdMap[item.setGroup]) setIdMap[item.setGroup] = 'set-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+                    const assignedSetId = setIdMap[item.setGroup];
+                    for (let si = 0; si < q; si++) {
+                        pieces.push({
+                            id: pieceIdCounter++,
+                            name: item.name,
+                            length: l_cm,
+                            width: w_cm,
+                            quantity: 1,
+                            area: item.shape ? calcPieceShapeAreaCm2(w_cm, l_cm, item.shape) : (l_cm * w_cm),
+                            allowRotationOnGrainedSheet: !!item.allowRotationOnGrainedSheet,
+                            edgeBanding: {
+                                L1: edgeStr.includes('L1'),
+                                L2: edgeStr.includes('L2'),
+                                W1: edgeStr.includes('W1'),
+                                W2: edgeStr.includes('W2')
+                            },
+                            materialId: item.materialId,
+                            isSetPiece: true,
+                            setId: assignedSetId,
+                            sunmicaTop: (item.sunmicaTop !== undefined && item.sunmicaTop !== null && item.sunmicaTop !== '') ? item.sunmicaTop : null,
+                            sunmicaBottom: (item.sunmicaBottom !== undefined && item.sunmicaBottom !== null && item.sunmicaBottom !== '') ? item.sunmicaBottom : null,
+                            shape: item.shape || null
+                        });
+                        added++;
+                    }
+                    return;
+                }
                 pieces.push({
                     id: pieceIdCounter++,
                     name: item.name,
@@ -24402,7 +24932,7 @@ const workerCode = `
                     width: w_cm,
                     quantity: q,
                     area: item.shape ? calcPieceShapeAreaCm2(w_cm, l_cm, item.shape) : (l_cm * w_cm),
-                    allowRotationOnGrainedSheet: false,
+                    allowRotationOnGrainedSheet: !!item.allowRotationOnGrainedSheet,
                     edgeBanding: {
                         L1: edgeStr.includes('L1'),
                         L2: edgeStr.includes('L2'),
@@ -35278,9 +35808,12 @@ function registerPWA(){
         const hasBelow3d = (bankBotY - usableBotY > T * 0.5);
         const hasAbove3d = (usableTopY - bankTopY > T * 0.5);
         const hasOpen = hasBelow3d || hasAbove3d || shelvesPerComp > 0 || !!(cfg.hangerRod && !boxOpts.noHanger);
+        const covSb3d = (layout && layout.coverShelfSetback > 0) ? (layout.coverShelfSetback * mScale) : 0;
+        const covShelfD3d = Math.max(0.06, shelfD - covSb3d);
+        const covShelfZ3d = shelfZ - covSb3d / 2;
         if (dPos === 'middle' && hasBelow3d && hasAbove3d) {
-          addPanel(modGrp, b.w, T, shelfD, b.x + b.w / 2, bankBotY - T / 2, shelfZ, mats.carcassMat, { label: 'दराज़ निचली शेल्फ' }, { x: 0, y: 0, z: 0.18 }, null, { asm: { order: mo + 67 + c, vec: { x: 0, y: 0, z: 0.34 } } });
-          addPanel(modGrp, b.w, T, shelfD, b.x + b.w / 2, bankTopY + T / 2, shelfZ, mats.carcassMat, { label: 'दराज़ ऊपरी शेल्फ' }, { x: 0, y: 0, z: 0.18 }, null, { asm: { order: mo + 68 + c, vec: { x: 0, y: 0, z: 0.34 } } });
+          addPanel(modGrp, b.w, T, covShelfD3d, b.x + b.w / 2, bankBotY - T / 2, covShelfZ3d, mats.carcassMat, { label: 'दराज़ निचली शेल्फ' }, { x: 0, y: 0, z: 0.18 }, null, { asm: { order: mo + 67 + c, vec: { x: 0, y: 0, z: 0.34 } } });
+          addPanel(modGrp, b.w, T, covShelfD3d, b.x + b.w / 2, bankTopY + T / 2, covShelfZ3d, mats.carcassMat, { label: 'दराज़ ऊपरी शेल्फ' }, { x: 0, y: 0, z: 0.18 }, null, { asm: { order: mo + 68 + c, vec: { x: 0, y: 0, z: 0.34 } } });
           openTopY = usableTopY;
           openBotY = bankTopY + T;
         } else if (hasOpen) {
@@ -35288,7 +35821,7 @@ function registerPWA(){
           const sepY = isTopSep3d ? (bankBotY - T) : bankTopY;
           if (isTopSep3d) { openTopY = sepY; openBotY = usableBotY; }
           else { openTopY = usableTopY; openBotY = sepY + T; }
-          addPanel(modGrp, b.w, T, shelfD, b.x + b.w / 2, sepY + T / 2, shelfZ, mats.carcassMat, { label: 'दराज़ सेपरेटर शेल्फ' }, { x: 0, y: 0, z: 0.18 }, null, { asm: { order: mo + 68 + c, vec: { x: 0, y: 0, z: 0.34 } } });
+          addPanel(modGrp, b.w, T, covShelfD3d, b.x + b.w / 2, sepY + T / 2, covShelfZ3d, mats.carcassMat, { label: 'दराज़ सेपरेटर शेल्फ' }, { x: 0, y: 0, z: 0.18 }, null, { asm: { order: mo + 68 + c, vec: { x: 0, y: 0, z: 0.34 } } });
         } else {
           openTopY = usableBotY;
           openBotY = usableBotY;
@@ -35457,10 +35990,13 @@ function registerPWA(){
       const shBotY3d = (hasTopShelf3d && (openTopY - (topShelfY3d + T)) >= 0.24) ? (topShelfY3d + T) : openBotY;
       const openH = Math.max(0, shTopY3d - shBotY3d);
       const sp = openH / (shelvesPerComp + 1);
+      const shFs3d = Math.max(0, (layout && layout.shelfFrontSetback) || cfg.shelfFrontSetback || 0) * mScale;
+      const regShelfD3d = Math.max(0.06, (shelfD - 0.01) - shFs3d);
+      const regShelfZ3d = (shelfZ - 0.005) - shFs3d / 2;
       if (shelvesPerComp > 0 && openH > 0.05) {
         for (let si = 1; si <= shelvesPerComp; si++) {
           const sy = shTopY3d - si * sp;
-          addPanel(modGrp, b.w - 0.002, T, shelfD - 0.01, b.x + b.w / 2, sy, shelfZ - 0.005, mats.carcassMat, { label: `शेल्फ #${si}` }, { x: 0, y: 0, z: 0.22 }, null, { asm: { order: mo + 72 + c * 8 + si, vec: { x: 0, y: 0, z: 0.34 } } });
+          addPanel(modGrp, b.w - 0.002, T, regShelfD3d, b.x + b.w / 2, sy, regShelfZ3d, mats.carcassMat, { label: `शेल्फ #${si}` }, { x: 0, y: 0, z: 0.22 }, null, { asm: { order: mo + 72 + c * 8 + si, vec: { x: 0, y: 0, z: 0.34 } } });
         }
       }
 
@@ -35713,14 +36249,32 @@ function registerPWA(){
           addPanel(g, spanHdrFront, frontTrimW, rebDepth, 0, frontTrimW / 2, frontZ, frameWoodMat, { label: 'चौखट दहलीज़ पताम', dims: `${cdRU(L.frameFace)}×${cdRU(L.W)} ${u}` });
         });
       }
+      // Optional Inner Frame (e.g. 2.5cm thick x 4.5cm deep)
+      if (L.hasInnerFrame && L.innerFrameThick > 0) {
+        const inT = L.innerFrameThick * mScale;
+        const inD = Math.max(0.015, L.innerFrameDepth * mScale);
+        const inVertH = Math.max(0.05, H - (L.frameSides === 4 ? 2 * frF : frF));
+        const inVertY = (L.frameSides === 4 ? frF : 0) + inVertH / 2;
+        const inTopW = Math.max(0.04, W - 2 * (frF + inT));
+        const inZ = frD / 2 - inD / 2;
+        addChaukhatBeam(18, { x: 0, y: 0, z: 0.14 }, { x: 0, y: 0, z: 0.2 }, 'अंदरूनी फ़्रेम (चौखट इनर)', `${cdRU(L.innerFrameThick)}×${cdRU(L.innerFrameDepth)} ${u}`, (g) => {
+          addPanel(g, inT, inVertH, inD, -W / 2 + frF + inT / 2, inVertY, inZ, coreWoodMat, { label: 'अंदरूनी फ़्रेम बायाँ', dims: `${cdRU(L.innerFrameDepth)}×${cdRU(L.innerFrameVertLen)} ${u}` });
+          addPanel(g, inT, inVertH, inD, W / 2 - frF - inT / 2, inVertY, inZ, coreWoodMat, { label: 'अंदरूनी फ़्रेम दायाँ', dims: `${cdRU(L.innerFrameDepth)}×${cdRU(L.innerFrameVertLen)} ${u}` });
+          addPanel(g, inTopW, inT, inD, 0, H - frF - inT / 2, inZ, coreWoodMat, { label: 'अंदरूनी फ़्रेम ऊपर', dims: `${cdRU(L.innerFrameDepth)}×${cdRU(L.innerFrameTopLen)} ${u}` });
+          if (L.frameSides === 4) {
+            addPanel(g, inTopW, inT, inD, 0, frF + inT / 2, inZ, coreWoodMat, { label: 'अंदरूनी फ़्रेम नीचे', dims: `${cdRU(L.innerFrameDepth)}×${cdRU(L.innerFrameTopLen)} ${u}` });
+          }
+        });
+      }
     }
 
-    // 2) Main Door Leaf(s) inside Pataam pocket with 3mm / 1cm gaps
+    // 2) Main Door Leaf(s) inside Pataam pocket / inner frame with gaps
     const sGap = L.sideGap * mScale;
     const tGap = L.topGap * mScale;
     const cGap = L.centerGap * mScale;
-    const openX0 = L.hasFrame ? (-W / 2 + frF - reb) : (-W / 2);
-    const openTopY = L.hasFrame ? (H - frF + reb) : H;
+    const inT3d = (L.hasFrame && L.hasInnerFrame) ? (L.innerFrameThick * mScale) : 0;
+    const openX0 = L.hasFrame ? (L.hasInnerFrame ? (-W / 2 + frF + inT3d) : (-W / 2 + frF - reb)) : (-W / 2);
+    const openTopY = L.hasFrame ? (L.hasInnerFrame ? (H - frF - inT3d) : (H - frF + reb)) : H;
     const leafTopY = openTopY - tGap;
     const leafCenterY = leafTopY - leafH / 2;
     const leafCenterZ = L.hasFrame ? (frD / 2 - doorT / 2 - 0.002) : 0;
@@ -38149,7 +38703,103 @@ function registerPWA(){
     ['खाँचे में', 'In Groove'],
     ['दराज़ तलिया', 'Drawer Bottom'],
     ['दराज़ बॉटम (तलिया)', 'Drawer Bottom'],
-    ['कब्ज़ा दूरी के बाद', 'after hinge clearance']
+    ['कब्ज़ा दूरी के बाद', 'after hinge clearance'],
+    ['आगे से शेल्फ़ छोटा', 'Shelf Front Setback'],
+    ['सिर्फ़ शेल्फ़ आगे से छोटी', 'Shelf-only Front Setback'],
+    ['शेल्फ़ आगे से कितनी अंदर/छोटी रहे', 'How far shelf stays inset from front'],
+    ['सिर्फ़ शेल्फ़ आगे से कितनी और छोटी रहे', 'Extra shelf-only setback from front'],
+    ['1.8 = शेल्फ़ व दराज़ दोनों की सेटबैक', '1.8 = Both shelf & drawer setback'],
+    ['1.9 = सिर्फ़ शेल्फ़ आगे से कितनी और छोटी रहे', '1.9 = Extra shelf-only front setback'],
+    ['1.8 = शेल्फ़ व दराज़ सेटबैक', '1.8 = Shelf & drawer setback'],
+    ['माथा ग्रेन (ऊपर-नीचे दराज़)', 'Front Grain (Stacked Drawers)'],
+    ['खड़ा ग्रेन (Vertical - डिफ़ॉल्ट)', 'Vertical Grain (Default)'],
+    ['आड़ा ग्रेन (Horizontal)', 'Horizontal Grain'],
+    ['फ्री (बिना ग्रेन / रोटेट)', 'Free (No Grain / Rotate)'],
+    ['माथा सेट (1 शीट पीस से)', 'Front Set (From 1 Sheet Piece)'],
+    ['अलग-अलग काटें', 'Cut Separately'],
+    ['हाँ — एक ही सेट में (ग्रेन मैच)', 'Yes — in one set (Grain Match)'],
+    ['फ्री एडिट टूल चालू है — पुरानी सेटिंग (2. जॉइनरी, 3. दराज़) वापस खोलें:', 'Free Edit tool active — restore previous settings (2. Joinery, 3. Drawers):'],
+    ['पुरानी सेटिंग (2, 3) पर वापस जाएँ', 'Back to Previous Settings (2, 3)'],
+    ['पुरानी सेटिंग (2, 3) में लौटें', 'Return to Previous Settings (2, 3)'],
+    ['पुरानी सेटिंग (2, 3) वापस खुल गई — आपके सभी मान सुरक्षित हैं', 'Previous settings (2, 3) restored — all your values are preserved'],
+    ['फ्री डिज़ाइन चालू', 'Free Design Active'],
+    ['ग्रेन हटाया हुआ — शीट पर फ्री रोटेट होगा (टैप करके बंद करें)', 'Grain ignored — free rotate on sheet (tap to lock)'],
+    ['ग्रेन का ध्यान रहेगा (टैप करके ग्रेन हटाएँ / फ्री रोटेट)', 'Grain respected (tap to ignore grain / free rotate)'],
+    ['↻ फ्री', '↻ Free'],
+    ['↻ लॉक', '↻ Lock'],
+    ['फ्री रोटेट', 'Free Rotate'],
+    ['-12mm हक', '-12mm allowance'],
+    ['खड़ा ग्रेन', 'Vertical Grain'],
+    ['आड़ा ग्रेन', 'Horizontal Grain'],
+    ['आगे से -', 'Front -'],
+    ['(आगे से', '(Front'],
+    ['पल्ला कोर प्रकार', 'Leaf Core Type'],
+    ['फ्रेम बत्तन / फ्लश (12/8cm)', 'Batten Frame / Flush (12/8cm)'],
+    ['ठोस बोर्ड / HDHMR (फ़ोटो अनुसार)', 'Solid Board / HDHMR (As Photo)'],
+    ['चपटी / लिपिंग जॉइंट', 'Lipping / Chapti Joint'],
+    ['सीधा बट (Butt)', 'Straight Butt'],
+    ['कलम 45° (Miter — फ़ोटो अनुसार)', '45° Miter (As Photo)'],
+    ['स्टॉपर व आर्किट्रेव पट्टी', 'Stopper & Architrave Trim'],
+    ['स्टॉपर नहीं', 'No Stopper'],
+    ['स्टॉपर 3 पट्टी', 'Stopper (3 pcs)'],
+    ['ट्रिम नहीं', 'No Trim'],
+    ['ट्रिम 1 साइड', 'Trim 1 Side'],
+    ['ट्रिम 2 साइड', 'Trim 2 Sides'],
+    ['कब्ज़े व फ़ेस फ़िनिश', 'Hinges & Face Finish'],
+    ['ऑटो कब्ज़े', 'Auto Hinges'],
+    ['4 कब्ज़े', '4 Hinges'],
+    ['3 कब्ज़े', '3 Hinges'],
+    ['बिना फ़िनिश', 'No Finish'],
+    ['समान दोनों', 'Same Both Sides'],
+    ['अंदर+बाहर अलग', 'Separate In+Out'],
+    ['HDHMR बोर्ड डोर + चौखट (45° कलम)', 'HDHMR Board Door + Frame (45° Miter)'],
+    ['स्टॉपर / पटाम खड़ी', 'Stopper / Pataam Vertical'],
+    ['स्टॉपर / पटाम ऊपर', 'Stopper / Pataam Top'],
+    ['स्टॉपर / पटाम पट्टी', 'Stopper / Pataam Strip'],
+    ['आर्किट्रेव खड़ी', 'Architrave Vertical'],
+    ['आर्किट्रेव ऊपर', 'Architrave Top'],
+    ['आर्किट्रेव ट्रिम', 'Architrave Trim'],
+    ['डोर कोर बोर्ड (HDHMR)', 'Door Core Board (HDHMR)'],
+    ['HDHMR कोर बोर्ड', 'HDHMR Core Board'],
+    ['ठोस HDHMR कोर', 'Solid HDHMR Core'],
+    ['दरवाज़ा फ़ेस फ़िनिश (बाहर)', 'Door Face Finish (Outer)'],
+    ['दरवाज़ा फ़ेस फ़िनिश (अंदर)', 'Door Face Finish (Inner)'],
+    ['दरवाज़ा फ़ेस फ़िनिश (दोनों तरफ़)', 'Door Face Finish (Both Sides)'],
+    ['बाहरी सनमाइका / विनियर', 'Outer Laminate / Veneer'],
+    ['अंदरूनी सनमाइका / विनियर', 'Inner Laminate / Veneer'],
+    ['45° कलम जॉइंट', '45° Miter Joint'],
+    ['सीधा बट जॉइंट', 'Straight Butt Joint'],
+    ['45° कलम', '45° Miter'],
+    ['2. पल्ला संरचना (ठोस बोर्ड + लिपिंग', '2. Leaf Structure (Solid Board + Lipping'],
+    ['नाप किसका दे रहे हैं?', 'Entering size for?'],
+    ['बाहरी चौखट साइज (Door Frame)', 'Outer Frame Size (Door Frame)'],
+    ['दरवाज़ा पल्ला साइज (Door Leaf)', 'Door Leaf Size (Calculate Frame)'],
+    ['बाहरी चौड़ाई — W', 'Outer Width — W'],
+    ['बाहरी ऊँचाई — H', 'Outer Height — H'],
+    ['पल्ला चौड़ाई — W', 'Leaf Width — W'],
+    ['पल्ला ऊँचाई — H', 'Leaf Height — H'],
+    ['मेन आउटर फ़्रेम मोटाई', 'Main Outer Frame Thickness'],
+    ['मेन फ़्रेम गहराई / दीवार', 'Main Frame Depth / Wall'],
+    ['अंदरूनी फ़्रेम मोटाई', 'Inner Frame Thickness'],
+    ['अंदरूनी फ़्रेम गहराई', 'Inner Frame Depth'],
+    ['पल्ले की शीट मटेरियल', 'Leaf Sheet Material'],
+    ['डिफ़ॉल्ट: 5mm साइड (2.5+2.5) • 1.2cm ऊपर+नीचे', 'Default: 5mm Sides (2.5+2.5) • 1.2cm Top+Bottom'],
+    ['बाहरी चौखट व दरवाज़ा पल्ला का आपसी नाप यहाँ दिखेगा...', 'Linked outer frame & door leaf size will appear here...'],
+    ['पल्ले से निकला बाहरी चौखट साइज:', 'Calculated Outer Frame Size:'],
+    ['चौखट से निकला तैयार दरवाज़ा पल्ला:', 'Calculated Door Leaf Size:'],
+    ['पल्ला इनपुट:', 'Leaf Input:'],
+    ['बाहरी साइज:', 'Outer Size:'],
+    ['बाहरी चौखट साइज:', 'Outer Frame Size:'],
+    ['अंदरूनी फ़्रेम खड़ी', 'Inner Frame Vertical'],
+    ['अंदरूनी फ़्रेम ऊपर', 'Inner Frame Top'],
+    ['अंदरूनी फ़्रेम नीचे', 'Inner Frame Bottom'],
+    ['अंदरूनी फ़्रेम बायाँ', 'Inner Frame Left'],
+    ['अंदरूनी फ़्रेम दायाँ', 'Inner Frame Right'],
+    ['अंदरूनी फ़्रेम (चौखट इनर)', 'Inner Frame (Sub-frame)'],
+    ['अंदरूनी फ़्रेम:', 'Inner Frame:'],
+    ['अंदरूनी फ़्रेम', 'Inner Frame'],
+    ['चारों ओर वुड पट्टी:', '4-Side Wood Patti:'],
+    ['वुड पट्टी', 'Wood Patti']
   ];
 
   // Comprehensive single-word Devanagari -> English dictionary (covers variants)
@@ -38421,7 +39071,13 @@ function registerPWA(){
     'बनाएंगे': 'will create', 'बल्कि': 'instead', 'स्टोर': 'store', 'करेंगे': 'will do', 'उठाना': 'pick',
     'सूची': 'list', 'जोड़ना': 'add', 'वर्जन': 'version', 'टकराए': 'collide',
     'पैडिंग': 'Padding', 'आपका': 'your', 'वैध': 'valid',
-    'विनियर': 'Veneer', 'बैलेंसर': 'Balancer', 'फ़ेस': 'Face', 'कहाँ': 'where', 'फ़ॉर्म': 'Form'
+    'विनियर': 'Veneer', 'बैलेंसर': 'Balancer', 'फ़ेस': 'Face', 'कहाँ': 'where', 'फ़ॉर्म': 'Form',
+    'कितनी': 'how much', 'रोटेट': 'Rotate', 'काटें': 'cut', 'लौटें': 'return', 'हक': 'allowance',
+    'लॉक': 'Lock', 'फ्री': 'Free', 'खोलें': 'open', 'खड़ा': 'vertical', 'आड़ा': 'horizontal',
+    'लौट': 'return', 'टाप': 'Top', 'चैनल': 'Channel',
+    'फ़ोटो': 'Photo', 'लिपिंग': 'Lipping', 'बट': 'Butt', 'कलम': 'Miter',
+    'आर्किट्रेव': 'Architrave', 'ट्रिम': 'Trim', 'फ़िनिश': 'Finish', 'संरचना': 'Structure',
+    'किसका': 'whose', 'आउटर': 'Outer', 'फ़्रेम': 'Frame', 'आपसी': 'mutual', 'निकला': 'calculated', 'इनर': 'Inner'
   };
 
   // Precompile phrase list (sorted longest first) with Devanagari word-boundary protection
