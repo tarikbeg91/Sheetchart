@@ -22991,13 +22991,12 @@ if (typeof window !== 'undefined') {
                 <h2 data-lang-key="addPieceTitle" style="text-align: left; margin: 0;">पीस जोड़ें</h2>
                 <div style="display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end;">
                     <button type="button" onclick="cdOpen()" style="background:linear-gradient(135deg,#e67e22,#d35400); color:#fff;">🏗️ अलमारी</button>
-                    <button type="button" id="toggleAddPieceFormBtn" onclick="toggleAddPieceForm()" style="background:#334155; color:#fff;">➕ पीस लिखें ▾</button>
                     <button id="addGrainMatchSetBtn" onclick="showGrainMatchModal()" data-lang-key="addSetBtn">सेट जोड़ें ➕</button>
                     <button id="toggleMultiSizeBtn" onclick="openMultiSizeModal()" style="background:#0f766e; color:#fff;">अलग साइज 📏</button>
                     <button id="toggleBulkAddBtn" onclick="toggleBulkAddSection()" data-lang-key="toggleBulkAddBtn">एक साथ जोड़ें ➕</button>
                 </div>
             </div>
-            <div id="addPieceFormBody" style="display:none;">
+            <div id="addPieceFormBody">
             <div>
                  <label for="partMaterial" data-lang-key="selectMaterialLabel" style="margin-top: 15px;">मटेरियल चुनें</label>
                  <select id="partMaterial" onchange="updateSheetSettingsBasedOnMaterial()"></select>
@@ -23022,7 +23021,10 @@ if (typeof window !== 'undefined') {
                     <input type="number" id="partQuantity" min="1" data-lang-placeholder-key="pieceQuantityLabel" style="margin-bottom: 0; width: 100%;">
                 </div>
             </div>
-            <div id="pieceShapeSection" style="margin-bottom: 12px; padding: 8px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <div style="margin-bottom: 8px;">
+                <button type="button" id="togglePieceShapeSectionBtn" onclick="togglePieceShapeSectionInline()" style="width:100%; background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; font-size:0.84em; font-weight:700; cursor:pointer;">📐 पीस का आकार (Shape) दिखाएँ ▾</button>
+            </div>
+            <div id="pieceShapeSection" style="display:none; margin-bottom: 12px; padding: 8px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
                     <span style="font-size:0.84em; font-weight:700; color:#334155;">📐 पीस का आकार (Shape):</span>
                     <span id="pieceShapeNetAreaBadge" style="font-size:0.75em; color:#0f766e; font-weight:600;"></span>
@@ -26791,6 +26793,16 @@ const langStrings = {
             const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : !isOpen;
             body.style.display = nextOpen ? 'block' : 'none';
             if (btn) btn.textContent = nextOpen ? '✖ पीस फ़ॉर्म छुपाएँ ▴' : '➕ पीस लिखें ▾';
+        }
+
+        function togglePieceShapeSectionInline(forceOpen) {
+            const sec = document.getElementById('pieceShapeSection');
+            const btn = document.getElementById('togglePieceShapeSectionBtn');
+            if (!sec) return;
+            const isOpen = sec.style.display !== 'none';
+            const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : !isOpen;
+            sec.style.display = nextOpen ? 'block' : 'none';
+            if (btn) btn.textContent = nextOpen ? '📐 पीस का आकार (Shape) छुपाएँ ▴' : '📐 पीस का आकार (Shape) दिखाएँ ▾';
         }
 
         function syncSunmicaToggleUI(visible) {
@@ -38799,7 +38811,9 @@ function registerPWA(){
     ['अंदरूनी फ़्रेम:', 'Inner Frame:'],
     ['अंदरूनी फ़्रेम', 'Inner Frame'],
     ['चारों ओर वुड पट्टी:', '4-Side Wood Patti:'],
-    ['वुड पट्टी', 'Wood Patti']
+    ['वुड पट्टी', 'Wood Patti'],
+    ['📐 पीस का आकार (Shape) दिखाएँ ▾', '📐 Show Piece Shape ▾'],
+    ['📐 पीस का आकार (Shape) छुपाएँ ▴', '📐 Hide Piece Shape ▴']
   ];
 
   // Comprehensive single-word Devanagari -> English dictionary (covers variants)
